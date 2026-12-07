@@ -26,12 +26,9 @@ targets:
         DEVELOPMENT_TEAM: ${OBD_TEAM_ID}
         CODE_SIGN_STYLE: Automatic
         INFOPLIST_FILE: App/Info.plist
-        # Device builds: empty entitlements until Apple assigns CarPlay Driving Task to the team
-        # (Xcode says "requires approval from Apple" otherwise). Then switch this line to
-        # App/OBD-CarPlay.entitlements and re-run xcodegen generate.
-        CODE_SIGN_ENTITLEMENTS: App/OBD.entitlements
-        # Simulator builds need no Apple approval, so they carry CarPlay for the CarPlay simulator.
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": App/OBD-CarPlay.entitlements
+        # Apple assigned CarPlay Driving Task to the team; the App ID must have it enabled under
+        # Additional Capabilities. A team without it signs with App/OBD.entitlements (empty).
+        CODE_SIGN_ENTITLEMENTS: App/OBD-CarPlay.entitlements
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
