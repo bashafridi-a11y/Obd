@@ -23,6 +23,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.bashafridi.obd.app
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/OBD.entitlements
+        # Simulator builds need no Apple approval, so they carry CarPlay for the CarPlay simulator.
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": App/OBD-CarPlay.entitlements
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
