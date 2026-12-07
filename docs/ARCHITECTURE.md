@@ -234,8 +234,9 @@ alert and action sheet. The car screen gets a tab bar: **Live** (`CPInformationT
 first dashboard page as text, refreshed once a second, plus connect/disconnect) and **Codes**
 (`CPListTemplate`, read DTCs). Gauge alarms show as `CPAlertTemplate`, at most once a minute per
 signal. Clearing codes, the terminal and the sniffer stay on the phone. The entitlement
-`com.apple.developer.carplay-driving-task` has to be requested from Apple; until it is granted, remove
-it from `App/OBD.entitlements` to run on a device.
+`com.apple.developer.carplay-driving-task` has to be requested from Apple. Until it is granted the app is
+signed with the empty `App/OBD.entitlements`; afterwards point `CODE_SIGN_ENTITLEMENTS` in `project.yml`
+at `App/OBD-CarPlay.entitlements`.
 
 ## 9. App integration notes
 

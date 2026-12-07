@@ -31,6 +31,10 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
+          git diff --exit-code App/   # xcodegen must not rewrite Info.plist / entitlements
           xcodebuild -project OBD.xcodeproj -scheme OBD -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40
           test ${PIPESTATUS[0]} -eq 0
+          plist=$(find build -name Info.plist -path "*OBD.app/Info.plist" | head -1)
+          plutil -p "$plist" | grep -E "NSBluetoothAlwaysUsageDescription|NSLocalNetworkUsageDescription|CarPlaySceneDelegate"
+          test $(plutil -p "$plist" | grep -cE "NSBluetoothAlwaysUsageDescription|NSLocalNetworkUsageDescription|CarPlaySceneDelegate") -eq 3

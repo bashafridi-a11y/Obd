@@ -1,4 +1,6 @@
 # XcodeGen spec for the iOS app: `brew install xcodegen && xcodegen generate`, then open OBD.xcodeproj.
+# Info.plist and the entitlements are referenced through build settings, not XcodeGen's `info:` /
+# `entitlements:` keys: those keys make XcodeGen regenerate (overwrite) the files on every run.
 name: OBD
 options:
   bundleIdPrefix: com.bashafridi.obd
@@ -11,16 +13,18 @@ targets:
   OBD:
     type: application
     platform: iOS
-    sources: [App]
-    info:
-      path: App/Info.plist
-    entitlements:
-      path: App/OBD.entitlements
+    sources:
+      - path: App
+        excludes:
+          - "Info.plist"
+          - "*.entitlements"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.bashafridi.obd.app
-        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/OBD.entitlements
         GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
     dependencies:
       - package: OBDKit

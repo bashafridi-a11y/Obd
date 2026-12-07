@@ -80,6 +80,7 @@ xcodegen generate          # creates OBD.xcodeproj from project.yml
 open OBD.xcodeproj         # set your team and bundle id, run on a device
 ```
 
-CarPlay needs the `com.apple.developer.carplay-driving-task` entitlement from Apple. Until it is
-granted, delete it from `App/OBD.entitlements`; the phone app works without it. Test the car screen
-in Xcode's CarPlay simulator (I/O → External Displays → CarPlay).
+CarPlay needs the `com.apple.developer.carplay-driving-task` entitlement from Apple. The app ships
+signed without it (`App/OBD.entitlements` is empty); once Apple grants it, set
+`CODE_SIGN_ENTITLEMENTS: App/OBD-CarPlay.entitlements` in `project.yml` and re-run `xcodegen generate`. Test the car screen
+in Xcode's CarPlay simulator (I/O → External Displays → CarPlay; *Device → CarPlay* in Xcode 27's Device Hub).

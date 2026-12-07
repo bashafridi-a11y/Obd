@@ -29,12 +29,8 @@ python3 tools/test_tools.py && python3 tools/test_emulator.py
 
 1. The bundle id is set to `com.bashafridi.obd.app` in `project.yml`. Use the same id in App Store
    Connect and the CarPlay request.
-2. Until Apple grants CarPlay, delete these lines from `App/OBD.entitlements` (a free or standard
-   account can't sign them for a real iPhone):
-   ```xml
-   <key>com.apple.developer.carplay-driving-task</key>
-   <true/>
-   ```
+2. Nothing to remove for CarPlay: the app is signed with the empty `App/OBD.entitlements` until
+   Apple grants the CarPlay entitlement (see section 7).
 3. Generate and open the project:
    ```bash
    xcodegen generate
@@ -55,9 +51,8 @@ Re-run `xcodegen generate` whenever `project.yml` changes (or after `git pull`).
 2. In Xcode pick an iPhone simulator at the top and press **⌘R**.
 3. In the app: **Settings** → profile *Toyota Land Cruiser 100…* → Connection **Wi-Fi** →
    Host `127.0.0.1`, Port `35000` → **Connect**. The Dashboard should start moving.
-4. CarPlay: in the Simulator menu **I/O → External Displays → CarPlay**. Keep the entitlement
-   lines for this (the Simulator doesn't need Apple's approval); remove them again before running
-   on the phone.
+4. CarPlay: in the Simulator menu **I/O → External Displays → CarPlay** (Xcode 27 renames the
+   Simulator to *Device Hub*; the item is under **Device**).
 
 ## 5. Run on your iPhone
 
@@ -86,8 +81,9 @@ Re-run `xcodegen generate` whenever `project.yml` changes (or after `git pull`).
 * **CarPlay entitlement:** request it at developer.apple.com/contact/carplay (category: *Driving
   Task*; describe it as a vehicle diagnostics read-out). Apple reviews it manually.
   Once approved, go to Certificates, Identifiers & Profiles → Identifiers → your app id →
-  *Additional Capabilities* and enable **CarPlay Driving Task**. Then put the two lines back in
-  `App/OBD.entitlements`, run `xcodegen generate`, and Xcode's automatic signing picks it up.
+  *Additional Capabilities* and enable **CarPlay Driving Task**. Then in `project.yml` change
+  `CODE_SIGN_ENTITLEMENTS: App/OBD.entitlements` to `App/OBD-CarPlay.entitlements`, run
+  `xcodegen generate`, and Xcode's automatic signing picks it up.
   The phone then shows the app on a real CarPlay head unit.
 * **TestFlight** (install without a cable, share with others): in App Store Connect create an app
   with the same bundle id; in Xcode choose *Any iOS Device*, then Product → **Archive** →
@@ -106,7 +102,8 @@ claude mcp add XcodeBuildMCP -- npx -y xcodebuildmcp@latest
 | Problem | Fix |
 |---|---|
 | "No such module OBDUI" | Run `xcodegen generate` again, then File → Packages → Reset Package Caches. |
-| Signing error mentioning CarPlay | Remove the CarPlay lines from `App/OBD.entitlements` (step 3.2). |
+| Signing error mentioning CarPlay | `CODE_SIGN_ENTITLEMENTS` in `project.yml` must be `App/OBD.entitlements` until Apple approves CarPlay. |
+| `git pull` refuses: local changes to `App/Info.plist` | An older `project.yml` let xcodegen rewrite it. Run `git checkout -- App` then `git pull`. |
 | "Failed to register bundle identifier" | The bundle id is taken; choose another in `project.yml`. |
 | Connect times out on Wi-Fi | Check the iPhone is on the adapter's Wi-Fi, and Local Network is allowed (Settings → Privacy → Local Network). |
 | `UNABLE TO CONNECT` / `BUS INIT ERROR` | Ignition on? Run the K-Line probe. Cheap "v2.1" clones can't do the Toyota 9600-baud init; the adapter report in Diagnostics says if yours is one. |
