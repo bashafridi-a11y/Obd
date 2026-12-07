@@ -36,8 +36,14 @@ python3 tools/test_tools.py && python3 tools/test_emulator.py
    xcodegen generate
    open OBD.xcodeproj
    ```
-4. Select the **OBD** target → **Signing & Capabilities** → tick *Automatically manage signing* →
-   choose your **Team**.
+4. Signing: put your Team ID (10 characters, from developer.apple.com → Account → Membership
+   details) in your shell profile once, so every `xcodegen generate` keeps it:
+   ```bash
+   echo 'export OBD_TEAM_ID=AB12CDE345' >> ~/.zprofile   # your own Team ID
+   source ~/.zprofile && xcodegen generate
+   ```
+   (Or pick the **Team** under the OBD target → **Signing & Capabilities**; that choice is lost
+   on the next `xcodegen generate`.)
 
 Re-run `xcodegen generate` whenever `project.yml` changes (or after `git pull`).
 
