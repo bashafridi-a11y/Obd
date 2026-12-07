@@ -119,7 +119,7 @@ public struct SettingsView: View {
 public struct RootView: View {
     @ObservedObject var model: AppModel
 
-    public init(model: AppModel = .shared) { self.model = model }
+    public init(model: AppModel) { self.model = model }
 
     public var body: some View {
         TabView {

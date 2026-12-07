@@ -29,7 +29,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
 
     public init() {}
 
-    public var converter: UnitConverter { UnitConverter(system: units, pressureInBar: pressureInBar) }
+    public var converter: DisplayUnitConverter { DisplayUnitConverter(system: units, pressureInBar: pressureInBar) }
 }
 
 /// A gauge crossing its warning threshold; observed by the dashboard banner and CarPlay.
@@ -119,7 +119,7 @@ public final class AppModel: ObservableObject {
     // MARK: Derived
 
     public var profile: VehicleProfile? { profiles.first { $0.id == settings.profileID } }
-    public var converter: UnitConverter { settings.converter }
+    public var converter: DisplayUnitConverter { settings.converter }
     public var isConnected: Bool {
         switch state {
         case .ready, .polling, .recovering: return true

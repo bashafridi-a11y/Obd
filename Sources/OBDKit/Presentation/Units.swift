@@ -16,7 +16,7 @@ public enum UnitSystem: String, Codable, Sendable, CaseIterable, Identifiable {
 }
 
 /// Converts a metric value/unit pair into the user's unit system.
-public struct UnitConverter: Sendable, Equatable {
+public struct DisplayUnitConverter: Sendable, Equatable {
     public var system: UnitSystem
     /// Pressure in psi rather than kPa/bar when imperial; bar is preferred for metric boost.
     public var pressureInBar: Bool

@@ -154,8 +154,9 @@ public enum FrameParser {
             return headerlessMessages(lines, bus: bus)
         }
 
+        let canFraming = bus.isCAN || (bus == .unknown && lines.first.map(looksLikeCAN11) == true)
         switch bus {
-        case .can11, .can29, .unknown where lines.first.map(looksLikeCAN11) == true:
+        case _ where canFraming:
             let idLen = bus == .can29 ? 8 : 3
             var assembler = ISOTPAssembler()
             for line in lines {
@@ -169,7 +170,7 @@ public enum FrameParser {
             issues.append(contentsOf: assembler.errors)
             return assembler.completed
 
-        case .kLine, .j1850, .unknown:
+        default:   // K-Line, J1850, or unknown without CAN-looking ids
             return lines.compactMap { line in
                 guard let bytes = Hex.bytes(line), bytes.count >= 4 else {
                     issues.append("short K-Line frame: \(line)"); return nil

@@ -221,7 +221,7 @@ The UI is split so most of it is testable without a Mac:
   `GaugeSpec`/`GaugeCatalog` (gauges from profile signals, default ranges and alarm thresholds),
   `DashboardLayout` (pages, order, style overrides; Codable, saved per profile), `DashboardState`
   (smoothing, min/max, sparkline history, staleness, alarm raise/clear), `PollPlanner` (dashboard
-  signals → requests, following derived-signal formulas), `UnitConverter` (metric / US / UK),
+  signals → requests, following derived-signal formulas), `DisplayUnitConverter` (metric / US / UK),
   `TerminalState` (transcript, history recall, disruptive-command check, macros), `SnifferState`
   (ATMA lines → one row per CAN id or K-Line header, changed bytes, change counts, rate).
 * `Sources/OBDUI/` (iOS only): `AppModel` (`@MainActor ObservableObject`, shared by phone and car,

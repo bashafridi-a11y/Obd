@@ -67,11 +67,11 @@ public final class TCPTransport: OBDTransport, @unchecked Sendable {
         }
         let conn = NWConnection(host: NWEndpoint.Host(host), port: nwPort, using: params)
 
-        lock.lock()
-        connection = conn
-        incomingContinuation = ic
-        _incoming = stream
-        lock.unlock()
+        lock.withLock {
+            connection = conn
+            incomingContinuation = ic
+            _incoming = stream
+        }
 
         try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
             let once = OneShot<Void>(c)
@@ -112,7 +112,7 @@ public final class TCPTransport: OBDTransport, @unchecked Sendable {
     }
 
     public func write(_ data: Data) async throws {
-        lock.lock(); let conn = connection; lock.unlock()
+        let conn = lock.withLock { connection }
         guard let conn, conn.state == .ready else { throw TransportError.notConnected }
         try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
             conn.send(content: data, completion: .contentProcessed { error in
@@ -126,7 +126,7 @@ public final class TCPTransport: OBDTransport, @unchecked Sendable {
     }
 
     public func disconnect() async {
-        lock.lock(); let conn = connection; lock.unlock()
+        let conn = lock.withLock { connection }
         conn?.cancel()
         if let conn { handleDrop(conn, reason: nil) }
     }

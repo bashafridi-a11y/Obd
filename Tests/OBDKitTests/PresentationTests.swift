@@ -15,14 +15,14 @@ final class PresentationTests: XCTestCase {
     // MARK: Units
 
     func testUnitConversion() {
-        let us = UnitConverter(system: .imperialUS)
+        let us = DisplayUnitConverter(system: .imperialUS)
         XCTAssertEqual(us.convert(100, unit: "km/h").value, 62.1371, accuracy: 1e-3)
         XCTAssertEqual(us.convert(100, unit: "°C").value, 212, accuracy: 1e-9)
         XCTAssertEqual(us.convert(100, unit: "kPa").unit, "psi")
         XCTAssertEqual(us.convert(10, unit: "L/100km").value, 23.52, accuracy: 0.01)
-        XCTAssertEqual(UnitConverter(system: .imperialUK).convert(10, unit: "L/100km").value, 28.25, accuracy: 0.01)
-        XCTAssertEqual(UnitConverter(pressureInBar: true).convert(150, unit: "kPa"), .init(value: 1.5, unit: "bar", decimalsDelta: 2))
-        XCTAssertEqual(UnitConverter().convert(5, unit: "rpm").unit, "rpm")
+        XCTAssertEqual(DisplayUnitConverter(system: .imperialUK).convert(10, unit: "L/100km").value, 28.25, accuracy: 0.01)
+        XCTAssertEqual(DisplayUnitConverter(pressureInBar: true).convert(150, unit: "kPa"), .init(value: 1.5, unit: "bar", decimalsDelta: 2))
+        XCTAssertEqual(DisplayUnitConverter().convert(5, unit: "rpm").unit, "rpm")
         XCTAssertEqual(us.format(90, unit: "°C", decimals: 0), "194 °F")
         // mpg inverts: low L/100km is high mpg, range must stay ordered
         let r = us.convertRange(5...20, unit: "L/100km")

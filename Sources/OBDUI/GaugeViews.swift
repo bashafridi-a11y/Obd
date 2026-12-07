@@ -15,7 +15,7 @@ struct GaugeDisplay {
     var stale: Bool
     var verified: Bool
 
-    init(spec: GaugeSpec, reading: GaugeReading?, converter: UnitConverter, stale: Bool) {
+    init(spec: GaugeSpec, reading: GaugeReading?, converter: DisplayUnitConverter, stale: Bool) {
         title = spec.name
         let unitOut = converter.convert(0, unit: spec.unit).unit
         unit = unitOut
