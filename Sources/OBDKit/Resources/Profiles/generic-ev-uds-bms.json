@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "generic-ev-uds-bms",
+  "name": "Generic EV – UDS BMS / Inverter / OBC (CAN 500k)",
+  "family": "uds_ev",
+  "vehicle": {
+    "make": "Generic",
+    "model": "Template",
+    "fuel": "bev",
+    "notes": "Template for EVs that expose battery data through UDS 0x22 over ISO 15765-4 CAN 11-bit 500 kbps. ECU ids and DID byte positions follow the layout commonly published by the community for Hyundai/Kia 64 kWh packs (BMS 7E4/7EC, DIDs 0101/0105). Every signal is unverified: copy this file per car, capture a session and confirm each offset before trusting it."
+  },
+  "adapter": {
+    "reset": { "cmd": "ATZ", "expect": "ELM", "timeoutMs": 3000, "delayAfterMs": 300 },
+    "commands": [
+      { "cmd": "ATE0", "expect": "OK" },
+      { "cmd": "ATL0", "expect": "OK" },
+      { "cmd": "ATS0", "expect": "OK", "note": "Spaces off: ~30% fewer bytes per multi-frame reply over BLE." },
+      { "cmd": "ATH1", "expect": "OK", "note": "Required: the ISO-TP assembler keys frames by CAN id and reads the PCI byte." },
+      { "cmd": "ATCAF1", "expect": "OK" }
+    ]
+  },
+  "connection": {
+    "variants": [
+      {
+        "name": "ISO 15765-4 CAN 11-bit 500 kbps",
+        "protocol": "6",
+        "setup": [
+          { "cmd": "ATSP6", "expect": "OK" },
+          { "cmd": "ATAT1", "expect": "OK", "optional": true },
+          { "cmd": "ATST32", "expect": "OK", "note": "200 ms response timeout; BMS replies typically arrive within 50 ms." },
+          { "cmd": "ATCFC1", "expect": "OK", "optional": true, "note": "Adapter sends ISO-TP flow control automatically." }
+        ],
+        "probe": "bms_0101"
+      }
+    ]
+  },
+  "timing": {
+    "defaultTimeoutMs": 1500,
+    "interRequestDelayMs": 0,
+    "maxConsecutiveFailures": 5,
+    "reinitBackoffMs": [500, 2000, 5000]
+  },
+  "keepAlive": {
+    "mode": "app",
+    "command": "3E 00",
+    "intervalMs": 1000,
+    "idleThresholdMs": 2000,
+    "acceptNoData": true
+  },
+  "ecus": [
+    {
+      "id": "bms",
+      "name": "Battery Management System",
+      "header": "7E4",
+      "receiveFilter": "7EC",
+      "flowControl": { "header": "7E4", "data": "30 00 00", "mode": 1 }
+    },
+    {
+      "id": "inverter",
+      "name": "Motor Control Unit / Inverter",
+      "header": "7E2",
+      "receiveFilter": "7EA",
+      "flowControl": { "header": "7E2", "data": "30 00 00", "mode": 1 }
+    },
+    {
+      "id": "obc",
+      "name": "On-Board Charger",
+      "header": "7E5",
+      "receiveFilter": "7ED",
+      "flowControl": { "header": "7E5", "data": "30 00 00", "mode": 1 }
+    }
+  ],
+  "requests": [
+    {
+      "id": "bms_0101",
+      "name": "BMS live pack data",
+      "ecu": "bms",
+      "command": "22 01 01",
+      "echoBytes": 2,
+      "pollMs": 500,
+      "minLength": 30,
+      "signals": [
+        { "id": "soc_bms", "name": "State of Charge (BMS)", "unit": "%", "formula": "E/2", "min": 0, "max": 100, "decimals": 1, "verified": false },
+        { "id": "hv_current", "name": "HV Battery Current", "unit": "A", "formula": "s16(10)/10", "min": -400, "max": 400, "decimals": 1, "verified": false, "note": "Positive = discharge, negative = charge/regen." },
+        { "id": "hv_voltage", "name": "HV Pack Voltage", "unit": "V", "formula": "u16(12)/10", "min": 200, "max": 450, "decimals": 1, "verified": false },
+        { "id": "batt_temp_max", "name": "Battery Temperature Max", "unit": "°C", "formula": "s8(O)", "min": -40, "max": 70, "verified": false },
+        { "id": "batt_temp_min", "name": "Battery Temperature Min", "unit": "°C", "formula": "s8(P)", "min": -40, "max": 70, "verified": false },
+        { "id": "batt_module1_temp", "name": "Module 1 Temperature", "unit": "°C", "formula": "s8(Q)", "min": -40, "max": 70, "verified": false },
+        { "id": "batt_module2_temp", "name": "Module 2 Temperature", "unit": "°C", "formula": "s8(R)", "min": -40, "max": 70, "verified": false },
+        { "id": "batt_module3_temp", "name": "Module 3 Temperature", "unit": "°C", "formula": "s8(S)", "min": -40, "max": 70, "verified": false },
+        { "id": "batt_module4_temp", "name": "Module 4 Temperature", "unit": "°C", "formula": "s8(T)", "min": -40, "max": 70, "verified": false },
+        { "id": "cell_v_max", "name": "Cell Voltage Max", "unit": "V", "formula": "X/50", "min": 2.5, "max": 4.3, "decimals": 2, "verified": false },
+        { "id": "cell_v_min", "name": "Cell Voltage Min", "unit": "V", "formula": "Z/50", "min": 2.5, "max": 4.3, "decimals": 2, "verified": false }
+      ]
+    },
+    {
+      "id": "bms_0105",
+      "name": "BMS health data",
+      "ecu": "bms",
+      "command": "22 01 05",
+      "echoBytes": 2,
+      "pollMs": 10000,
+      "signals": [
+        { "id": "soh", "name": "State of Health", "unit": "%", "formula": "u16(25)/10", "min": 0, "max": 110, "decimals": 1, "verified": false },
+        { "id": "soc_display", "name": "State of Charge (Display)", "unit": "%", "formula": "[31]/2", "min": 0, "max": 100, "decimals": 1, "verified": false }
+      ]
+    }
+  ],
+  "derived": [
+    { "id": "hv_power", "name": "HV Battery Power", "unit": "kW", "formula": "{hv_voltage}*{hv_current}/1000", "decimals": 1, "min": -150, "max": 250, "verified": false, "note": "Positive = discharge." },
+    { "id": "cell_delta_mv", "name": "Cell Voltage Spread", "unit": "mV", "formula": "({cell_v_max}-{cell_v_min})*1000", "decimals": 0, "min": 0, "max": 200, "verified": false }
+  ],
+  "dtc": {
+    "read": [
+      { "ecu": "bms", "command": "19 02 FF", "format": "uds19" }
+    ],
+    "clear": [
+      { "ecu": "bms", "command": "14 FF FF FF", "format": "ack" }
+    ]
+  }
+}

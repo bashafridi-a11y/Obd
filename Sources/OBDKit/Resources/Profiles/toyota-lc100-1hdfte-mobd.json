@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "id": "toyota-lc100-1hdfte-mobd",
+  "name": "Toyota Land Cruiser 100 1HD-FTE (M-OBD, K-Line)",
+  "family": "toyota_mobd",
+  "vehicle": {
+    "make": "Toyota",
+    "model": "Land Cruiser 100 (HDJ100)",
+    "years": "2000-2006",
+    "engine": "1HD-FTE 4.2L turbo diesel",
+    "fuel": "diesel",
+    "notes": "Non-EOBD market ECU. Answers Toyota M-OBD on K-Line (pin 7) only; standard 01 00 discovery fails. Connection variants and Mode 21 byte maps are starting points: confirm with the Raw Terminal + obd_log_analyzer before marking signals verified. Requests carry no 'ecu' on purpose: they use whatever header the winning connection variant set with ATSH."
+  },
+  "adapter": {
+    "reset": {
+      "cmd": "ATZ",
+      "expect": "ELM",
+      "timeoutMs": 3000,
+      "delayAfterMs": 300
+    },
+    "commands": [
+      {
+        "cmd": "ATE0",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATL0",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATS1",
+        "expect": "OK",
+        "note": "Spaces on: K-Line traffic is slow, readability wins."
+      },
+      {
+        "cmd": "ATH1",
+        "expect": "OK",
+        "note": "Headers on so the parser can verify source address and checksum."
+      },
+      {
+        "cmd": "ATAT1",
+        "expect": "OK",
+        "optional": true
+      }
+    ]
+  },
+  "connection": {
+    "variants": [
+      {
+        "name": "KWP2000 5-baud @ 0x13, 9600 baud, header 81 13 F1",
+        "protocol": "4",
+        "setup": [
+          {
+            "cmd": "ATSP4",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB96",
+            "expect": "OK",
+            "note": "ISO baud 9600 (Toyota M-OBD) instead of 10400."
+          },
+          {
+            "cmd": "ATIIA13",
+            "expect": "OK",
+            "note": "5-baud init address 0x13 (engine ECU)."
+          },
+          {
+            "cmd": "ATSH 81 13 F1",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true,
+            "note": "Do not reject non-standard key bytes."
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK",
+            "note": "Disable ELM wakeup messages; OBDKit keeps the link alive itself."
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK",
+            "note": "Max response timeout (~1 s) while the ECU warms up."
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "blk01"
+      },
+      {
+        "name": "KWP2000 5-baud @ 0x10, 9600 baud, header 82 13 F0",
+        "protocol": "4",
+        "setup": [
+          {
+            "cmd": "ATSP4",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB96",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIIA10",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 82 13 F0",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK"
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "blk01"
+      },
+      {
+        "name": "ISO 9141-2 5-baud @ 0x13, 9600 baud, header 81 13 F1",
+        "protocol": "3",
+        "setup": [
+          {
+            "cmd": "ATSP3",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB96",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIIA13",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 81 13 F1",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK"
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "blk01"
+      },
+      {
+        "name": "KWP2000 5-baud @ 0x13, standard 10400 baud",
+        "protocol": "4",
+        "setup": [
+          {
+            "cmd": "ATSP4",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB10",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIIA13",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 81 13 F1",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK"
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "blk01"
+      }
+    ]
+  },
+  "timing": {
+    "defaultTimeoutMs": 2500,
+    "interRequestDelayMs": 60,
+    "maxConsecutiveFailures": 3,
+    "reinitBackoffMs": [
+      1500,
+      4000,
+      10000
+    ]
+  },
+  "keepAlive": {
+    "mode": "app",
+    "command": "3E 01",
+    "intervalMs": 500,
+    "idleThresholdMs": 2000,
+    "acceptNoData": true
+  },
+  "requests": [
+    {
+      "id": "blk01",
+      "name": "Toyota Mode 21 block 01 (engine live data)",
+      "command": "21 01",
+      "echoBytes": 1,
+      "pollMs": 250,
+      "signals": [
+        {
+          "id": "engine_rpm",
+          "name": "Engine Speed",
+          "unit": "rpm",
+          "formula": "u16(0)/4",
+          "min": 0,
+          "max": 4500,
+          "decimals": 0,
+          "verified": false,
+          "note": "Candidate only. Confirm offset at idle (~650 rpm) vs. 2000 rpm with the analyzer."
+        },
+        {
+          "id": "coolant_temp",
+          "name": "Coolant Temperature",
+          "unit": "°C",
+          "formula": "C-40",
+          "min": -40,
+          "max": 130,
+          "decimals": 0,
+          "verified": false,
+          "note": "Candidate only."
+        }
+      ]
+    },
+    {
+      "id": "blk02",
+      "name": "Toyota Mode 21 block 02",
+      "command": "21 02",
+      "echoBytes": 1,
+      "pollMs": 1000,
+      "signals": []
+    },
+    {
+      "id": "blk03",
+      "name": "Toyota Mode 21 block 03",
+      "command": "21 03",
+      "echoBytes": 1,
+      "pollMs": 1000,
+      "signals": []
+    }
+  ],
+  "dtc": {
+    "read": [
+      {
+        "command": "13",
+        "format": "kwp13",
+        "note": "KWP2000 ReadDiagnosticTroubleCodes. Try 18 00 FF 00 if the ECU answers 7F 13 11."
+      },
+      {
+        "command": "18 00 FF 00",
+        "format": "kwp18"
+      }
+    ],
+    "clear": [
+      {
+        "command": "14 FF 00",
+        "format": "ack",
+        "note": "KWP2000 ClearDiagnosticInformation, all groups. Engine off, ignition on."
+      }
+    ]
+  }
+}

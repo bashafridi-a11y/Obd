@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "generic-obd2",
+  "name": "Standard OBD-II / EOBD (auto protocol)",
+  "family": "obd2",
+  "vehicle": {
+    "make": "Generic",
+    "model": "Any 1996+ OBD-II / 2001+ EOBD petrol, 2004+ EOBD diesel",
+    "fuel": "other",
+    "notes": "SAE J1979 Mode 01 formulas; these are standardised and marked verified."
+  },
+  "adapter": {
+    "reset": { "cmd": "ATZ", "expect": "ELM", "timeoutMs": 3000, "delayAfterMs": 300 },
+    "commands": [
+      { "cmd": "ATE0", "expect": "OK" },
+      { "cmd": "ATL0", "expect": "OK" },
+      { "cmd": "ATS1", "expect": "OK" },
+      { "cmd": "ATH1", "expect": "OK" },
+      { "cmd": "ATAT1", "expect": "OK", "optional": true }
+    ]
+  },
+  "connection": {
+    "variants": [
+      {
+        "name": "Automatic protocol search",
+        "protocol": "0",
+        "setup": [
+          { "cmd": "ATSP0", "expect": "OK" }
+        ],
+        "probe": "pids_00"
+      }
+    ]
+  },
+  "timing": {
+    "defaultTimeoutMs": 2000,
+    "interRequestDelayMs": 0,
+    "maxConsecutiveFailures": 5,
+    "reinitBackoffMs": [1000, 3000, 8000]
+  },
+  "keepAlive": { "mode": "none" },
+  "requests": [
+    { "id": "pids_00", "name": "Supported PIDs 01-20", "command": "01 00", "echoBytes": 1, "pollMs": 0, "timeoutMs": 15000, "signals": [] },
+    { "id": "load", "command": "01 04", "pollMs": 500, "signals": [
+      { "id": "engine_load", "name": "Calculated Engine Load", "unit": "%", "formula": "A*100/255", "min": 0, "max": 100, "decimals": 0, "verified": true } ] },
+    { "id": "ect", "command": "01 05", "pollMs": 2000, "signals": [
+      { "id": "coolant_temp", "name": "Coolant Temperature", "unit": "°C", "formula": "A-40", "min": -40, "max": 130, "decimals": 0, "verified": true } ] },
+    { "id": "stft1", "command": "01 06", "pollMs": 1000, "signals": [
+      { "id": "stft_b1", "name": "Short Term Fuel Trim B1", "unit": "%", "formula": "(A-128)*100/128", "min": -25, "max": 25, "decimals": 1, "verified": true } ] },
+    { "id": "ltft1", "command": "01 07", "pollMs": 5000, "signals": [
+      { "id": "ltft_b1", "name": "Long Term Fuel Trim B1", "unit": "%", "formula": "(A-128)*100/128", "min": -25, "max": 25, "decimals": 1, "verified": true } ] },
+    { "id": "map", "command": "01 0B", "pollMs": 250, "signals": [
+      { "id": "map_kpa", "name": "Intake Manifold Pressure", "unit": "kPa", "formula": "A", "min": 0, "max": 255, "decimals": 0, "verified": true } ] },
+    { "id": "rpm", "command": "01 0C", "pollMs": 150, "signals": [
+      { "id": "engine_rpm", "name": "Engine Speed", "unit": "rpm", "formula": "(A*256+B)/4", "min": 0, "max": 8000, "decimals": 0, "verified": true } ] },
+    { "id": "vss", "command": "01 0D", "pollMs": 250, "signals": [
+      { "id": "vehicle_speed", "name": "Vehicle Speed", "unit": "km/h", "formula": "A", "min": 0, "max": 255, "decimals": 0, "verified": true } ] },
+    { "id": "maf", "command": "01 10", "pollMs": 250, "signals": [
+      { "id": "maf_gs", "name": "Mass Air Flow", "unit": "g/s", "formula": "(A*256+B)/100", "min": 0, "max": 655, "decimals": 1, "verified": true } ] }
+  ],
+  "dtc": {
+    "read": [ { "command": "03", "format": "obd03" } ],
+    "readPending": [ { "command": "07", "format": "obd03" } ],
+    "clear": [ { "command": "04", "format": "ack" } ]
+  }
+}

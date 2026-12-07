@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://obdkit.local/schema/vehicle-profile.schema.json",
+  "title": "OBDKit Vehicle Profile",
+  "description": "Describes how to talk to one vehicle (or vehicle family) through an ELM327/STN adapter: adapter setup, bus-connection variants, ECUs, polled requests, signal formulas, keep-alive and DTC handling. Profiles are data, so new cars can be added without recompiling.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "family", "connection", "requests"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Stable identifier, used as the file name and in saved logs."
+    },
+    "name": { "type": "string" },
+    "family": {
+      "enum": ["toyota_mobd", "obd2", "uds_ev"],
+      "description": "Selects the ProtocolEngine strategy. toyota_mobd: fixed K-Line setup, explicit 5-baud slow init, Mode 21 blocks, app keep-alive. obd2: ATSP0 auto-search, Mode 01/03/04. uds_ev: CAN 500k, per-ECU header switching, UDS 0x22 with ISO-TP multi-frame."
+    },
+    "vehicle": { "$ref": "#/$defs/vehicle" },
+    "adapter": { "$ref": "#/$defs/adapter" },
+    "connection": { "$ref": "#/$defs/connection" },
+    "timing": { "$ref": "#/$defs/timing" },
+    "keepAlive": { "$ref": "#/$defs/keepAlive" },
+    "ecus": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ecu" },
+      "description": "Addressable ECUs. Requests reference them by id. Optional for obd2 (functional addressing is used)."
+    },
+    "requests": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/request" }
+    },
+    "derived": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/derivedSignal" },
+      "description": "Signals computed from other signals, e.g. HV power = V * I."
+    },
+    "dtc": { "$ref": "#/$defs/dtc" }
+  },
+  "$defs": {
+    "hexBytes": {
+      "type": "string",
+      "pattern": "^([0-9A-Fa-f]{2} ?)+$",
+      "description": "Space-separated (or packed) hex bytes, e.g. \"22 01 01\"."
+    },
+    "vehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "years": { "type": "string" },
+        "engine": { "type": "string" },
+        "fuel": { "enum": ["petrol", "diesel", "hybrid", "phev", "bev", "other"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "command": {
+      "type": "object",
+      "required": ["cmd"],
+      "additionalProperties": false,
+      "properties": {
+        "cmd": { "type": "string", "description": "AT/ST command or hex request, sent verbatim followed by CR." },
+        "expect": { "type": "string", "description": "Substring that must appear in the reply (e.g. \"OK\", \"ELM\"). Omit to accept any non-error reply." },
+        "timeoutMs": { "type": "integer", "minimum": 50, "maximum": 30000 },
+        "delayAfterMs": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "optional": { "type": "boolean", "default": false, "description": "If true, a '?' or error reply is logged but does not abort the sequence (useful for clone adapters that lack a command)." },
+        "note": { "type": "string" }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reset": { "$ref": "#/$defs/command" },
+        "commands": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/command" },
+          "description": "Run once after reset, before any bus-specific setup. Defaults: ATE0, ATL0, ATS1, ATH1."
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "required": ["variants"],
+      "additionalProperties": false,
+      "properties": {
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/variant" },
+          "description": "Tried in order until one passes busInit and probe. The winning index is remembered per vehicle."
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": ["name", "protocol", "setup"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "protocol": {
+          "type": "string",
+          "pattern": "^(0|[1-9A-Ca-c])$",
+          "description": "ELM327 protocol number (ATSP value). 0 = automatic search."
+        },
+        "setup": { "type": "array", "items": { "$ref": "#/$defs/command" } },
+        "busInit": { "$ref": "#/$defs/command", "description": "Explicit bus initialisation, e.g. ATSI (5-baud slow init) or ATFI (fast init). Omit for CAN or for auto-search." },
+        "postInit": { "type": "array", "items": { "$ref": "#/$defs/command" }, "description": "Commands sent after a successful bus init, e.g. a diagnostic session request." },
+        "probe": {
+          "type": "string",
+          "description": "Request id (or raw hex command) whose positive reply proves the link works."
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultTimeoutMs": { "type": "integer", "default": 2000 },
+        "interRequestDelayMs": { "type": "integer", "default": 0, "description": "Minimum gap between requests. K-Line ECUs need P3min (>=55 ms)." },
+        "maxConsecutiveFailures": { "type": "integer", "default": 4 },
+        "reinitBackoffMs": { "type": "array", "items": { "type": "integer" }, "default": [1000, 3000, 8000] }
+      }
+    },
+    "keepAlive": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": ["none", "app", "adapter"],
+          "description": "app: OBDKit sends `command` when the bus has been idle for idleThresholdMs (ATSW 00 must be set so the adapter does not send its own). adapter: the ELM sends ATWM message every ATSW period."
+        },
+        "command": { "type": "string", "description": "Hex request sent as keep-alive, e.g. \"3E 01\" (TesterPresent) or a cheap data request like \"21 01\"." },
+        "intervalMs": { "type": "integer", "description": "Check period." },
+        "idleThresholdMs": { "type": "integer", "description": "Send only if no request was sent within this time. Must stay below the ECU's P3max (5000 ms for KWP2000 default timing)." },
+        "acceptNoData": { "type": "boolean", "default": true, "description": "Some ECUs do not answer TesterPresent; treat NO DATA as success." },
+        "adapterWakeupMessage": { "$ref": "#/$defs/hexBytes", "description": "For mode=adapter: ATWM payload incl. header." },
+        "adapterWakeupPeriod": { "type": "string", "pattern": "^[0-9A-Fa-f]{2}$", "description": "For mode=adapter: ATSW value (hex x 20 ms)." }
+      }
+    },
+    "ecu": {
+      "type": "object",
+      "required": ["id", "header"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "header": { "type": "string", "description": "ATSH value: 3 hex digits (CAN 11-bit), 6/8 hex digits (CAN 29-bit) or 3 bytes for K-Line (format, target, source)." },
+        "receiveFilter": { "type": "string", "description": "ATCRA value for CAN; restricts replies to this ECU's response id." },
+        "flowControl": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "header": { "type": "string", "description": "ATFCSH value." },
+            "data": { "$ref": "#/$defs/hexBytes", "description": "ATFCSD value, e.g. \"30 00 00\" (ContinueToSend, BS=0, STmin=0)." },
+            "mode": { "enum": [0, 1, 2], "description": "ATFCSM value. 1 = user header + data." }
+          }
+        },
+        "session": { "type": "string", "description": "Optional request sent after switching to this ECU, e.g. \"10 03\" (extended diagnostic session)." }
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": ["id", "command"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "ecu": { "type": "string", "description": "ECU id. Omit to use the bus's current/functional header." },
+        "command": { "$ref": "#/$defs/hexBytes" },
+        "echoBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many request bytes after the SID are echoed in the positive reply (01 0C -> 1, 22 01 01 -> 2, 21 01 -> 1). Formula byte A is the first byte after the echo. Defaults to (request length - 1)."
+        },
+        "pollMs": { "type": "integer", "minimum": 0, "description": "Desired poll period. 0 = on demand only." },
+        "timeoutMs": { "type": "integer" },
+        "minLength": { "type": "integer", "description": "Reject replies whose data part is shorter." },
+        "signals": { "type": "array", "items": { "$ref": "#/$defs/signal" } }
+      }
+    },
+    "signal": {
+      "type": "object",
+      "required": ["id", "name", "formula"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "unit": { "type": "string" },
+        "formula": {
+          "type": "string",
+          "description": "Expression over reply bytes. A..Z = data bytes 0..25, [n] = data byte n. Operators + - * / % & | ^(xor) << >> ~ and parentheses. Functions: u16(i) s16(i) u16le(i) s16le(i) u24(i) u32(i) s8(x) bit(x,n) min max abs pow round."
+        },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "decimals": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "verified": { "type": "boolean", "default": false, "description": "false = candidate/unconfirmed mapping; UI shows a warning badge." },
+        "note": { "type": "string" }
+      }
+    },
+    "derivedSignal": {
+      "type": "object",
+      "required": ["id", "name", "formula"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "unit": { "type": "string" },
+        "formula": { "type": "string", "description": "Expression over other signals, referenced as {signal_id}." },
+        "decimals": { "type": "integer" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "dtcOperation": {
+      "type": "object",
+      "required": ["command", "format"],
+      "additionalProperties": false,
+      "properties": {
+        "ecu": { "type": "string" },
+        "command": { "$ref": "#/$defs/hexBytes" },
+        "format": {
+          "enum": ["obd03", "kwp13", "kwp18", "uds19", "ack"],
+          "description": "How to decode the reply. obd03: SAE J1979 Mode 03/07/0A. kwp13: KWP2000 0x13 (53 n [hi lo]...). kwp18: KWP2000 0x18 (58 n [hi lo status]...). uds19: UDS 19 02 (59 02 mask [3-byte DTC status]...). ack: clear operations, positive response only."
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "dtc": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "read": { "type": "array", "items": { "$ref": "#/$defs/dtcOperation" } },
+        "readPending": { "type": "array", "items": { "$ref": "#/$defs/dtcOperation" } },
+        "clear": { "type": "array", "items": { "$ref": "#/$defs/dtcOperation" } }
+      }
+    }
+  }
+}

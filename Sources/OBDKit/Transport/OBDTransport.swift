@@ -1,0 +1,70 @@
+import Foundation
+
+/// Byte pipe to an ELM327/STN adapter. Implementations know nothing about AT
+/// commands or prompts: framing, queuing and timeouts live in `ELMCommandChannel`.
+public protocol OBDTransport: AnyObject, Sendable {
+    /// Human-readable endpoint, e.g. "192.168.0.10:35000" or "OBDII (BLE)".
+    var endpointDescription: String { get }
+
+    /// Raw inbound bytes. Single consumer (the command channel).
+    /// Finishes when the link drops; a new stream is created on every `connect()`.
+    var incoming: AsyncStream<Data> { get }
+
+    /// Link state changes, for UI and for the session manager's reconnect logic.
+    var stateUpdates: AsyncStream<TransportState> { get }
+
+    func connect() async throws
+    func write(_ data: Data) async throws
+    func disconnect() async
+}
+
+public enum TransportState: Sendable, Equatable {
+    case idle
+    case connecting
+    case connected
+    case disconnected(reason: String?)
+}
+
+public enum TransportError: Error, Sendable, Equatable, CustomStringConvertible {
+    case notConnected
+    case connectTimeout
+    case connectionFailed(String)
+    case writeFailed(String)
+    case bluetoothUnavailable(String)
+    case adapterNotFound
+    case noUsableCharacteristics
+
+    public var description: String {
+        switch self {
+        case .notConnected: return "Adapter not connected"
+        case .connectTimeout: return "Timed out connecting to adapter"
+        case .connectionFailed(let s): return "Connection failed: \(s)"
+        case .writeFailed(let s): return "Write failed: \(s)"
+        case .bluetoothUnavailable(let s): return "Bluetooth unavailable: \(s)"
+        case .adapterNotFound: return "No OBD adapter found"
+        case .noUsableCharacteristics: return "Adapter exposes no write/notify characteristic pair"
+        }
+    }
+}
+
+/// Thread-safe one-shot box used to bridge callback APIs into `CheckedContinuation`s
+/// without double-resume crashes (timeouts race with completion callbacks).
+final class OneShot<T: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<T, Error>?
+
+    init(_ c: CheckedContinuation<T, Error>) { continuation = c }
+
+    func resume(with result: Result<T, Error>) {
+        lock.lock()
+        let c = continuation
+        continuation = nil
+        lock.unlock()
+        c?.resume(with: result)
+    }
+
+    var isPending: Bool {
+        lock.lock(); defer { lock.unlock() }
+        return continuation != nil
+    }
+}
