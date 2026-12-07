@@ -1,7 +1,7 @@
 # XcodeGen spec for the iOS app: `brew install xcodegen && xcodegen generate`, then open OBD.xcodeproj.
 name: OBD
 options:
-  bundleIdPrefix: com.example.obd
+  bundleIdPrefix: com.bashafridi.obd
   deploymentTarget:
     iOS: "16.0"
 packages:
@@ -18,7 +18,7 @@ targets:
       path: App/OBD.entitlements
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.obd.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.bashafridi.obd.app
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "5.0"
