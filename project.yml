@@ -1,0 +1,29 @@
+# XcodeGen spec for the iOS app: `brew install xcodegen && xcodegen generate`, then open OBD.xcodeproj.
+name: OBD
+options:
+  bundleIdPrefix: com.example.obd
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  OBDKit:
+    path: .
+targets:
+  OBD:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+    entitlements:
+      path: App/OBD.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.obd.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - package: OBDKit
+        product: OBDKit
+      - package: OBDKit
+        product: OBDUI

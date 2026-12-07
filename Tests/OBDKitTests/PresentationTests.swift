@@ -178,4 +178,14 @@ final class PresentationTests: XCTestCase {
         s.muted = []; s.filter = "2a"
         XCTAssertEqual(s.visibleRows.map(\.id), ["2A0"])
     }
+
+    // MARK: Display text
+
+    func testDisplayText() {
+        XCTAssertEqual(ELM327SessionManager.State.polling.displayText, "Live")
+        XCTAssertTrue(ELM327SessionManager.State.initializingBus(variant: "SP4", index: 0).displayText.contains("(1)"))
+        let a = KLineAttempt(protocolNumber: "4", baud: "96", initAddress: "13", header: "81 13 F1")
+        XCTAssertEqual(KLineProbeEvent.initAttempt(a).displayText, "→ ATSP4 9600 baud, 5-baud init @0x13, header 81 13 F1")
+        XCTAssertEqual(KLineProbeEvent.probeReply(header: "81 13 F1", lines: []).displayText, "  [81 13 F1] (no reply)")
+    }
 }

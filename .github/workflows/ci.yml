@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.0.3"
+      - run: swift test
+      - run: python3 tools/test_tools.py && python3 tools/test_emulator.py
+
+  apple:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package tests on macOS (compiles TCP/BLE transports)
+        run: swift test --skip EmulatorIntegrationTests
+      - name: Build OBDKit + OBDUI for iOS
+        run: |
+          xcodebuild -scheme OBDKit-Package -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation build | tail -n 40
+          test ${PIPESTATUS[0]} -eq 0
+      - name: Build the app
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project OBD.xcodeproj -scheme OBD -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          test ${PIPESTATUS[0]} -eq 0
