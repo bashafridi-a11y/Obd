@@ -86,11 +86,11 @@ public final class TCPTransport: OBDTransport, @unchecked Sendable {
                 case .waiting(let error):
                     // Connection refused / no route: fail fast instead of waiting forever.
                     if once.isPending {
-                        once.resume(with: .failure(TransportError.connectionFailed(error.debugDescription)))
+                        once.resume(with: .failure(TransportError.connectionFailed(self.explain(error))))
                         conn.cancel()
                     }
                 case .failed(let error):
-                    once.resume(with: .failure(TransportError.connectionFailed(error.debugDescription)))
+                    once.resume(with: .failure(TransportError.connectionFailed(self.explain(error))))
                     self.handleDrop(conn, reason: error.debugDescription)
                 case .cancelled:
                     once.resume(with: .failure(TransportError.notConnected))
@@ -110,6 +110,14 @@ public final class TCPTransport: OBDTransport, @unchecked Sendable {
                 }
             }
         }
+    }
+
+    /// Plain-language reason for the common socket errors, instead of "POSIXErrorCode(rawValue: 61)".
+    func explain(_ error: NWError) -> String {
+        if case .posix(let code) = error {
+            return TransportAddress.explain(posixCode: code.rawValue, host: host, port: port) ?? error.debugDescription
+        }
+        return error.debugDescription
     }
 
     public func write(_ data: Data) async throws {

@@ -76,4 +76,18 @@ public enum TransportAddress {
         let h = host.trimmingCharacters(in: .whitespaces).lowercased()
         return h == "localhost" || h == "::1" || h.hasPrefix("127.")
     }
+
+    /// Plain-language reason for common connect errors (Darwin errno values).
+    public static func explain(posixCode: Int32, host: String, port: UInt16) -> String? {
+        switch posixCode {
+        case 61:   // ECONNREFUSED
+            return "Nothing is accepting connections at \(host):\(port). Is the adapter (or emulator, started with --host 0.0.0.0) running at that address?"
+        case 50, 51, 65:   // ENETDOWN, ENETUNREACH, EHOSTUNREACH
+            return "Can't reach \(host). Join the adapter's Wi-Fi network (usually WiFi_OBDII) and check the address."
+        case 60:   // ETIMEDOUT
+            return "No answer from \(host):\(port). Check the adapter is powered (ignition on) and the address."
+        default:
+            return nil
+        }
+    }
 }

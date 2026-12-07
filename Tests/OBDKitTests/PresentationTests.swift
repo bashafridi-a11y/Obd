@@ -195,4 +195,10 @@ final class PresentationTests: XCTestCase {
         XCTAssertTrue(TransportAddress.isLoopback("::1"))
         XCTAssertFalse(TransportAddress.isLoopback("192.168.0.10"))
     }
+
+    func testConnectErrorsAreExplained() {
+        XCTAssertTrue(TransportAddress.explain(posixCode: 61, host: "192.168.1.5", port: 35000)!.contains("192.168.1.5:35000"))
+        XCTAssertTrue(TransportAddress.explain(posixCode: 50, host: "192.168.0.10", port: 35000)!.contains("WiFi_OBDII"))
+        XCTAssertNil(TransportAddress.explain(posixCode: 1, host: "x", port: 1))
+    }
 }
