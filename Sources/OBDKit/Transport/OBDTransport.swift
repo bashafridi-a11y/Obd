@@ -68,3 +68,12 @@ final class OneShot<T: Sendable>: @unchecked Sendable {
         return continuation != nil
     }
 }
+
+/// Address helpers shared by the transports (kept platform-neutral so they are unit-tested).
+public enum TransportAddress {
+    /// True for this machine's own addresses, which are never reached over Wi-Fi.
+    public static func isLoopback(_ host: String) -> Bool {
+        let h = host.trimmingCharacters(in: .whitespaces).lowercased()
+        return h == "localhost" || h == "::1" || h.hasPrefix("127.")
+    }
+}

@@ -188,4 +188,11 @@ final class PresentationTests: XCTestCase {
         XCTAssertEqual(KLineProbeEvent.initAttempt(a).displayText, "→ ATSP4 9600 baud, 5-baud init @0x13, header 81 13 F1")
         XCTAssertEqual(KLineProbeEvent.probeReply(header: "81 13 F1", lines: []).displayText, "  [81 13 F1] (no reply)")
     }
+
+    func testLoopbackHostsSkipWiFiRequirement() {
+        XCTAssertTrue(TransportAddress.isLoopback("127.0.0.1"))
+        XCTAssertTrue(TransportAddress.isLoopback(" localhost "))
+        XCTAssertTrue(TransportAddress.isLoopback("::1"))
+        XCTAssertFalse(TransportAddress.isLoopback("192.168.0.10"))
+    }
 }

@@ -60,7 +60,8 @@ public final class TCPTransport: OBDTransport, @unchecked Sendable {
         tcp.enableKeepalive = true
         tcp.keepaliveIdle = 5
         let params = NWParameters(tls: nil, tcp: tcp)
-        if requireWiFi { params.requiredInterfaceType = .wifi }
+        // Loopback (simulator + tools/elm327_emulator.py on the Mac) never runs over Wi-Fi.
+        if requireWiFi && !TransportAddress.isLoopback(host) { params.requiredInterfaceType = .wifi }
 
         guard let nwPort = NWEndpoint.Port(rawValue: port) else {
             throw TransportError.connectionFailed("invalid port \(port)")
