@@ -17,7 +17,7 @@ jobs:
       - run: python3 tools/test_tools.py && python3 tools/test_emulator.py
 
   apple:
-    runs-on: macos-15
+    runs-on: macos-15-intel   # arm64 macOS runners were out of capacity
     steps:
       - uses: actions/checkout@v4
       - name: Package tests on macOS (compiles TCP/BLE transports)
