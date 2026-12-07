@@ -72,6 +72,8 @@ swift test                                                         # on macOS
 
 ## Building the app
 
+Step-by-step for a new Mac: **[docs/MAC_SETUP.md](docs/MAC_SETUP.md)**.
+
 ```bash
 brew install xcodegen
 xcodegen generate          # creates OBD.xcodeproj from project.yml
