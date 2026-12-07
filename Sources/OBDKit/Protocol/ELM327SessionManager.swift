@@ -117,6 +117,7 @@ public actor ELM327SessionManager {
 
     // Bus lock (FIFO)
     private var busBusy = false
+    private var monitorActive = false
     private var busWaiters: [CheckedContinuation<Void, Never>] = []
 
     // Background loops
@@ -698,18 +699,28 @@ public actor ELM327SessionManager {
 
     /// Starts ATMA (or another monitor command). Stop polling first; the bus lock is held until `stopMonitor()`.
     public func startMonitor(_ command: String = "ATMA") async throws -> AsyncStream<String> {
+        guard !monitorActive else { throw SessionError.unsupportedOperation("Monitor already running") }
         stopPolling()
         await acquireBus()
         do {
-            return try await channel.startMonitor(command)
+            let stream = try await channel.startMonitor(command)
+            monitorActive = true
+            return stream
         } catch {
             releaseBus()
             throw error
         }
     }
 
+    /// Ends the monitor and releases the bus. Safe to call more than once, and required even when
+    /// the adapter ended the monitor itself (`?`, BUFFER FULL): until then the bus stays locked.
     public func stopMonitor() async {
+        guard monitorActive else { return }
+        monitorActive = false
         await channel.stopMonitor()
+        // A K-Line ECU drops the session after P3 without a request (no keep-alive ran while
+        // monitoring), and ATMA may have changed the adapter's search state: re-initialise.
+        if bus == .kLine || bus == .unknown { busSessionValid = false }
         releaseBus()
     }
 

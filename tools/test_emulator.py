@@ -181,6 +181,19 @@ class CANTests(EmulatorCase):
         self.assertEqual(len(data), 40)
         self.assertEqual(data[4], 156)  # SoC 78 % * 2
 
+    def test_atma_streams_until_any_byte(self):
+        c = self.start("v15", "obd2")
+        for cmd in ("ATE0", "ATH1", "ATSP6"):
+            c.send(cmd)
+        c.s.sendall(b"ATMA\r")
+        time.sleep(0.3)
+        c.s.sendall(b"\r")
+        text = c._read_prompt(5)
+        lines = [l.strip() for l in text.split("\r") if l.strip()]
+        self.assertEqual(lines[-1], "STOPPED")
+        self.assertTrue(any(l.startswith("0C9") for l in lines))
+        self.assertEqual(c.send("ATI"), ["ELM327 v1.5"])    # back in command mode
+
     def test_obd2_auto_search_and_vin(self):
         c = self.start("v21", "obd2")
         for cmd in ("ATE0", "ATH1", "ATSP0"):

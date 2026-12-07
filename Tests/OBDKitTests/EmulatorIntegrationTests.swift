@@ -162,6 +162,45 @@ final class EmulatorIntegrationTests: XCTestCase {
         _ = emu
     }
 
+    func testSnifferCapturesCANBroadcastAndSessionRecovers() async throws {
+        let (s, emu) = try session("v15", "obd2", profile: "generic-obd2")
+        _ = try await s.connect()
+        var sniffer = SnifferState(bus: await s.busKind)
+        let lines = try await s.startMonitor("ATMA")
+        let collector = Task { () -> [String] in
+            var got: [String] = []
+            for await l in lines { got.append(l); if got.count >= 40 { break } }
+            return got
+        }
+        let got = await collector.value
+        await s.stopMonitor()
+        await s.stopMonitor()                       // second call must be harmless
+        for l in got { sniffer.ingest(l) }
+        XCTAssertEqual(sniffer.unparsedLines, 0, "\(got.prefix(5))")
+        XCTAssertTrue(sniffer.rows.keys.contains("0C9"))
+        XCTAssertFalse(sniffer.rows["0C9"]!.activeBytes.isEmpty)
+        // The adapter is usable again after the monitor.
+        let rpm = try await s.read(requestID: "rpm")
+        XCTAssertEqual(rpm.first?.signalID, "engine_rpm")
+        await s.disconnect()
+        _ = emu
+    }
+
+    func testMonitorOnSilentKLineThenLiveDataStillWorks() async throws {
+        let (s, emu) = try session("v15", "toyota", profile: "toyota-lc100-1hdfte-mobd")
+        _ = try await s.connect()
+        let lines = try await s.startMonitor("ATMA")
+        let collector = Task { () -> Int in var n = 0; for await _ in lines { n += 1 }; return n }
+        try await Task.sleep(for: .milliseconds(600))
+        await s.stopMonitor()
+        let frames = await collector.value
+        XCTAssertEqual(frames, 1)                    // only "STOPPED": K-Line is quiet without a tester
+        let samples = try await s.read(requestID: "blk01")
+        XCTAssertNotNil(samples.first { $0.signalID == "engine_rpm" })
+        await s.disconnect()
+        _ = emu
+    }
+
     func testPollingStreamsSamplesAndDropsUnsupportedPIDs() async throws {
         let (s, emu) = try session("stn", "obd2", profile: "generic-obd2")
         _ = try await s.connect()

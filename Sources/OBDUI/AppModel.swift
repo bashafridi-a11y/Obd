@@ -371,9 +371,16 @@ public final class AppModel: ObservableObject {
             sniffRecording = []
             let lines = try await session.startMonitor(command)
             isSniffing = true
+            lastError = nil
             sniffTask = Task { [weak self] in
-                for await line in lines { self?.bufferSniff(line) }
-                self?.isSniffing = false
+                var firstLines: [String] = []
+                for await line in lines {
+                    if firstLines.count < 3 { firstLines.append(line.uppercased()) }
+                    self?.bufferSniff(line)
+                }
+                // Stream ended without the user pressing Stop: the adapter ended the monitor.
+                guard let self, !Task.isCancelled else { return }
+                await self.monitorEndedByAdapter(command: command, firstLines: firstLines)
             }
         } catch {
             lastError = "Monitor failed: \(error)"
@@ -387,6 +394,21 @@ public final class AppModel: ObservableObject {
         if let session { await session.stopMonitor() }
         isSniffing = false
         flushSniff()
+        if isConnected { restartPolling() }
+    }
+
+    private func monitorEndedByAdapter(command: String, firstLines: [String]) async {
+        sniffTask = nil
+        if let session { await session.stopMonitor() }
+        isSniffing = false
+        flushSniff()
+        if firstLines.first == "?" {
+            lastError = "This adapter does not support \(command) (bus monitoring)."
+        } else if firstLines.contains(where: { $0.contains("BUFFER FULL") }) || sniffer.bufferOverflows > 0 {
+            lastError = "The adapter's buffer overflowed and it stopped monitoring. Use a filter (ATMR/ATMT) or Bluetooth/Wi-Fi closer to the adapter, then Start again."
+        } else {
+            lastError = "The adapter stopped monitoring."
+        }
         if isConnected { restartPolling() }
     }
 

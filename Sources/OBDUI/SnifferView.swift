@@ -45,6 +45,20 @@ public struct SnifferView: View {
                          + ". Polling pauses while monitoring. Changed bytes are highlighted; the number under each byte counts its changes.")
                 }
 
+                if model.sniffer.totalFrames == 0 {
+                    Section {
+                        Text(model.isSniffing
+                             ? "Listening… no frames yet."
+                             : "No frames captured.")
+                            .font(.subheadline.weight(.semibold))
+                        Text("K-Line buses, like the Land Cruiser 100's, are silent unless another diagnostic tool is talking, so the sniffer shows nothing there; use the Terminal instead. CAN cars usually show broadcast frames.")
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                        if let e = model.lastError {
+                            Text(e).font(.footnote).foregroundColor(.red)
+                        }
+                    }
+                }
                 Section("Frames") {
                     ForEach(model.sniffer.visibleRows) { row in
                         SnifferRowView(row: row)

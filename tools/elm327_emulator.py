@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import math
 import random
+import socket
 import socketserver
 import sys
 import threading
@@ -85,6 +86,36 @@ class Adapter:
         out = ["%03X" % len(payload)]
         for i, f in enumerate(frames):
             out.append("%X: %s" % (i, self.fmt(f[2:] if i == 0 else f[1:])))
+        return out
+
+    # ------------------------------------------------------------------ monitor (ATMA / ATMR / ATMT)
+    def is_monitor(self, cmd: str) -> bool:
+        return cmd in ("ATMA",) or (cmd.startswith(("ATMR", "ATMT")) and len(cmd) == 6)
+
+    def monitor_frames(self, tick: int):
+        """Frames seen on the bus during one 20 ms tick. K-Line is request/response: with no other
+        tester talking, a real Land Cruiser bus is silent, so the Toyota emulation emits nothing."""
+        if self.vehicle == "toyota":
+            return []
+        t = time.time() - self.t0
+        out = []
+
+        def frame(cid, data):
+            return (cid + (" " if self.spaces else "") if self.headers else "") + self.fmt(data)
+
+        if self.vehicle == "obd2":
+            rpm = int((800 + 400 * abs(((t * 0.3) % 2) - 1)) * 4)
+            speed = int(40 + 20 * abs(((t * 0.1) % 2) - 1))
+            out.append(frame("0C9", [0x80, rpm >> 8, rpm & 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00]))      # 50 Hz
+            if tick % 5 == 0:
+                out.append(frame("3E9", [speed, 0x00, speed, 0x00, tick & 0xFF, 0x00, 0x00, 0x00]))
+            if tick % 50 == 0:
+                out.append(frame("4C1", [0x00, 0x00, 0x82, 0x00, 0x00, 0x1E, 0x00, 0x00]))           # constant
+        else:
+            cur = int(500 + 300 * abs(((t * 0.5) % 2) - 1))
+            out.append(frame("2D5", [cur >> 8, cur & 0xFF, 0x0F, 0x3C, 0x00, 0x00, 0x00, tick & 0x0F]))
+            if tick % 25 == 0:
+                out.append(frame("5D7", [0x9C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]))
         return out
 
     def kline_line(self, src, payload):
@@ -304,6 +335,10 @@ class Handler(socketserver.BaseRequestHandler):
             while b"\r" in buf:
                 line, buf = buf.split(b"\r", 1)
                 text = line.decode(errors="replace").strip()
+                cmd = text.upper().replace(" ", "")
+                if a.is_monitor(cmd) and not any(cmd.startswith(u) for u in a.unsupported):
+                    buf = self.monitor(a, text)
+                    continue
                 lines = a.handle(text) if text else []
                 eol = "\r\n" if a.linefeeds else "\r"
                 out = ""
@@ -317,6 +352,34 @@ class Handler(socketserver.BaseRequestHandler):
                     print(f"[emu] {text!r} -> {lines}")
                 self.request.sendall(payload)
         print("[emu] client disconnected")
+
+
+    def monitor(self, a, text):
+        """Streams bus frames until any byte arrives (as a real ELM327 does), then STOPPED + prompt."""
+        eol = "\r\n" if a.linefeeds else "\r"
+        if a.echo:
+            self.request.sendall((text + eol).encode())
+        self.request.settimeout(0.02)
+        tick = 0
+        leftover = b""
+        try:
+            while True:
+                try:
+                    data = self.request.recv(1024)
+                    if not data:
+                        return b""
+                    leftover = data.split(b"\r", 1)[1] if b"\r" in data else b""   # the stop byte is swallowed
+                    break
+                except socket.timeout:
+                    pass
+                lines = a.monitor_frames(tick)
+                if lines:
+                    self.request.sendall((eol.join(lines) + eol).encode())
+                tick += 1
+        finally:
+            self.request.settimeout(None)
+        self.request.sendall(("STOPPED" + eol + eol + ">").encode())
+        return leftover
 
 
 class Server(socketserver.ThreadingTCPServer):
