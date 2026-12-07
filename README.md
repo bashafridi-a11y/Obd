@@ -63,4 +63,20 @@ swift test                                                         # on macOS
 * 21 Python tests pass (analyzer, formulas, emulator).
 * The Toyota Mode 21 and EV DID byte positions in the bundled profiles are **unverified
   candidates**. Capture a session with `REF` values and confirm them with the analyzer.
-* Next: Phase 2b DashboardUI (SwiftUI gauges, Raw Terminal/Sniffer views) and CarPlay templates.
+* Phase 2b UI: dashboard (dial/bar/digital/graph gauges, pages, alarms, trip computer),
+  diagnostics (DTCs, VIN, readiness, Mode 06), Raw Terminal with macros and the 1-click K-Line
+  probe, CAN/K-Line sniffer, settings, and a CarPlay driving-task scene. The view logic lives in
+  `OBDKit/Presentation` and is unit-tested; the SwiftUI/CarPlay layer (`OBDUI`) is iOS-only and is
+  compiled by the macOS job in `.github/workflows/ci.yml`.
+
+## Building the app
+
+```bash
+brew install xcodegen
+xcodegen generate          # creates OBD.xcodeproj from project.yml
+open OBD.xcodeproj         # set your team and bundle id, run on a device
+```
+
+CarPlay needs the `com.apple.developer.carplay-driving-task` entitlement from Apple. Until it is
+granted, delete it from `App/OBD.entitlements`; the phone app works without it. Test the car screen
+in Xcode's CarPlay simulator (I/O → External Displays → CarPlay).

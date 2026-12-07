@@ -208,22 +208,40 @@ PIDs come from your own JSON profiles.
 | Fuel economy (fuel-rate PID, diesel injection volume, MAF+λ), trip computer, cost | ✅ |
 | Data logging → CSV export | ✅ `DataLogger` |
 | Multi-ECU / manufacturer modes (Toyota 21, UDS 22) | ✅ |
-| Raw terminal, bus monitor, protocol logs | ✅ API; UI in Phase 2b |
-| Dashboards (gauges, graphs, layouts), CarPlay | ⏳ Phase 2b |
+| Raw terminal (history, macros, decoded frames), bus sniffer, protocol logs | ✅ `TerminalView`, `SnifferView` |
+| Dashboards (dial/bar/digital/graph gauges, pages, alarms), unit systems | ✅ `DashboardView` |
+| CarPlay read-out (live values, DTC read, alarms) | ✅ `CarPlaySceneDelegate` (needs Apple entitlement) |
 | Performance timing (0–100 km/h), graph playback | ⏳ Phase 3 |
 
-## 8. CarPlay
+## 8. UI layer (Phase 2b) and CarPlay
 
-CarPlay only allows Apple's templates (no custom drawing on the car screen). It also needs an
-entitlement from Apple, most likely the *driving task* category. Plan: `CPListTemplate` and
-`CPInformationTemplate` rows bound to `SignalSample` streams, with gauge images rendered on the phone
-into `CPListItem` images at a low refresh rate. DTC and settings screens stay on the phone.
+The UI is split so most of it is testable without a Mac:
+
+* `Sources/OBDKit/Presentation/` (platform-neutral, unit-tested on Linux):
+  `GaugeSpec`/`GaugeCatalog` (gauges from profile signals, default ranges and alarm thresholds),
+  `DashboardLayout` (pages, order, style overrides; Codable, saved per profile), `DashboardState`
+  (smoothing, min/max, sparkline history, staleness, alarm raise/clear), `PollPlanner` (dashboard
+  signals → requests, following derived-signal formulas), `UnitConverter` (metric / US / UK),
+  `TerminalState` (transcript, history recall, disruptive-command check, macros), `SnifferState`
+  (ATMA lines → one row per CAN id or K-Line header, changed bytes, change counts, rate).
+* `Sources/OBDUI/` (iOS only): `AppModel` (`@MainActor ObservableObject`, shared by phone and car,
+  coalesces samples to ~10 Hz), SwiftUI views (Dashboard, Diagnostics, Terminal + K-Line probe,
+  Sniffer, Settings) and `CarPlaySceneDelegate`.
+* `App/` + `project.yml`: the iOS app target (`xcodegen generate`).
+
+CarPlay only allows Apple's templates, and driving-task apps only list, grid, information, tab bar,
+alert and action sheet. The car screen gets a tab bar: **Live** (`CPInformationTemplate` with the
+first dashboard page as text, refreshed once a second, plus connect/disconnect) and **Codes**
+(`CPListTemplate`, read DTCs). Gauge alarms show as `CPAlertTemplate`, at most once a minute per
+signal. Clearing codes, the terminal and the sniffer stay on the phone. The entitlement
+`com.apple.developer.carplay-driving-task` has to be requested from Apple; until it is granted, remove
+it from `App/OBD.entitlements` to run on a device.
 
 ## 9. App integration notes
 
 * Info.plist: `NSLocalNetworkUsageDescription`, `NSBluetoothAlwaysUsageDescription`,
   `UIBackgroundModes: bluetooth-central` (if logging continues in the background).
-* SwiftUI: wrap `ELM327SessionManager` in a `@MainActor @Observable` view model that consumes
-  `stateUpdates()` and `samples()`. Both are multicast, so dashboard, logger and CarPlay can all subscribe.
+* `AppModel` consumes `stateUpdates()` and `samples()`. Both are multicast, so the dashboard,
+  `DataLogger` and CarPlay can all subscribe.
 * All Toyota Mode 21 and EV DID signal positions in the bundled profiles are **candidates**
   (`verified: false`). Confirm them on the real vehicle with the analyzer before relying on them.

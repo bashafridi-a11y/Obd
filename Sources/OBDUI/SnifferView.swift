@@ -8,10 +8,16 @@ public struct SnifferView: View {
 
     public init(model: AppModel) { self.model = model }
 
+    private struct MonitorMode: Identifiable {
+        let title: String
+        let command: String
+        var id: String { command }
+    }
+
     private static let commands = [
-        ("All traffic (ATMA)", "ATMA"),
-        ("Replies to tester (ATMR F1)", "ATMRF1"),
-        ("Transmitted by tester (ATMT F1)", "ATMTF1"),
+        MonitorMode(title: "All traffic (ATMA)", command: "ATMA"),
+        MonitorMode(title: "Replies to tester (ATMR F1)", command: "ATMRF1"),
+        MonitorMode(title: "Sent by tester (ATMT F1)", command: "ATMTF1"),
     ]
 
     public var body: some View {
@@ -19,7 +25,7 @@ public struct SnifferView: View {
             List {
                 Section {
                     Picker("Monitor", selection: $monitorCommand) {
-                        ForEach(Self.commands, id: \.1) { Text($0.0).tag($0.1) }
+                        ForEach(Self.commands) { Text($0.title).tag($0.command) }
                     }
                     .disabled(model.isSniffing)
                     Button {

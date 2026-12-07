@@ -81,7 +81,9 @@ public struct SettingsView: View {
 
                 Section {
                     Stepper("Cylinders: \(model.settings.cylinders)", value: $model.settings.cylinders, in: 1...12)
-                    TextField("Fuel price per litre", value: $model.settings.fuelPricePerLitre, format: .number)
+                    TextField("Fuel price per litre", value: Binding(get: { model.settings.fuelPricePerLitre ?? 0 },
+                                                                     set: { model.settings.fuelPricePerLitre = $0 > 0 ? $0 : nil }),
+                              format: .number)
                         .keyboardType(.decimalPad)
                     Toggle("Vibrate on gauge alarms", isOn: $model.settings.hapticAlarms)
                 } header: {
