@@ -16,6 +16,9 @@ public struct VehicleProfile: Codable, Sendable, Identifiable, Hashable {
     public var vehicle: VehicleInfo?
     public var adapter: AdapterSetup?
     public var connection: Connection
+    /// Toyota/legacy K-Line auto-probe search space; used when all variants fail
+    /// and by the Raw Terminal's 1-click probe.
+    public var kLineProbe: KLineProbeConfig?
     public var timing: Timing?
     public var keepAlive: KeepAlive?
     public var ecus: [ECU]?

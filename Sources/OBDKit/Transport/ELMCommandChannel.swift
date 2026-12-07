@@ -55,6 +55,17 @@ public actor ELMCommandChannel {
     /// Last time a command completed. Used by the keep-alive scheduler.
     public private(set) var lastActivity: ContinuousClock.Instant = .now
 
+    // Clone pacing: some Wi-Fi/BLE clones lose bytes if a command follows the prompt too quickly.
+    private var minCommandGap: Duration = .zero
+    private var extraTimeout: Duration = .zero
+    private var lastPromptAt: ContinuousClock.Instant = .now
+
+    /// Apply adapter quirks (see `AdapterQuirks`).
+    public func configure(minCommandGap: Duration, extraTimeout: Duration) {
+        self.minCommandGap = minCommandGap
+        self.extraTimeout = extraTimeout
+    }
+
     public init(transport: OBDTransport, log: TrafficLog? = nil) {
         self.transport = transport
         self.log = log
@@ -93,10 +104,13 @@ public actor ELMCommandChannel {
     }
 
     private func sendLocked(_ command: String, timeout: Duration) async throws -> ELMRawReply {
+        let sinceLast = ContinuousClock.now - lastPromptAt
+        if sinceLast < minCommandGap { try await Task.sleep(for: minCommandGap - sinceLast) }
+
         buffer.removeAll(keepingCapacity: true)
         completedReply = nil
         expecting = true
-        defer { expecting = false }
+        defer { expecting = false; lastPromptAt = .now }
 
         let startedAt = ContinuousClock.now
         await log?.record(.tx, command)
@@ -104,7 +118,7 @@ public actor ELMCommandChannel {
 
         let text: String
         do {
-            text = try await waitForPrompt(timeout: timeout)
+            text = try await waitForPrompt(timeout: timeout + extraTimeout)
         } catch ChannelError.timeout(_, let partial) {
             await log?.record(.event, "timeout after '\(command)', resyncing")
             await resync()

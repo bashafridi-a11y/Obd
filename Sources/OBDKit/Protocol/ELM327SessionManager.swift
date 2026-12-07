@@ -19,19 +19,8 @@ public struct SignalSample: Sendable, Hashable, Identifiable {
     }
 }
 
-public struct AdapterInfo: Sendable, Equatable {
-    public var identity: String = ""        // ATI   e.g. "ELM327 v1.5"
-    public var stnIdentity: String?         // STI   e.g. "STN2120 r4.3" (nil for plain ELM)
-    public var voltage: String?             // ATRV  e.g. "12.6V"
-    public var unsupportedCommands: [String] = []
-
-    public var isSTN: Bool { stnIdentity != nil }
-
-    /// ELM Electronics never released a v1.5 firmware; "v1.5" identifies clone
-    /// firmware (commonly on PIC18F25K80). Usually fine, but some K-Line/CAN
-    /// fine-tuning commands may be missing, so we probe instead of assuming.
-    public var isLikelyClone: Bool { !isSTN && identity.contains("v1.5") }
-}
+/// Kept for source compatibility; the probed capability set replaced the old banner-only info.
+public typealias AdapterInfo = AdapterCapabilities
 
 public struct ConnectionReport: Sendable, Equatable {
     public var adapter: AdapterInfo
@@ -39,6 +28,8 @@ public struct ConnectionReport: Sendable, Equatable {
     public var protocolNumber: String
     public var protocolDescription: String
     public var bus: BusKind
+    /// K-Line key bytes captured during init (nil for CAN / when ATKW is unavailable).
+    public var keyBytes: KeyBytes? = nil
 }
 
 public enum SessionError: Error, Sendable, Equatable, CustomStringConvertible {
@@ -112,7 +103,10 @@ public actor ELM327SessionManager {
 
     // Adapter / bus bookkeeping
     private var settings = ELMSettings()
-    private var adapterInfo = AdapterInfo()
+    public private(set) var capabilities = AdapterCapabilities()
+    /// Winner of a K-Line auto-probe, tried first on reconnect/recovery.
+    private var learnedVariant: VehicleProfile.Variant?
+    private var lastKeyBytes: KeyBytes?
     private var bus: BusKind = .unknown
     private var busSessionValid = false
     private var winningVariant: Int?
@@ -213,39 +207,48 @@ public actor ELM327SessionManager {
         // 1. Reset (retry once: the first byte may only have interrupted a stale ATMA).
         setState(.resettingAdapter)
         let reset = profile.adapter?.reset ?? .init("ATZ", expect: "ELM", timeoutMs: 3000, delayAfterMs: 300)
+        capabilities = AdapterCapabilities()   // forget probes from a previous adapter
         do {
             _ = try await run(reset)
-        } catch {
-            await log.record(.event, "reset failed (\(error)), retrying")
+        } catch where !Self.isLinkLoss(error) {
+            // Clones can take several seconds to reboot, or the first byte only stopped a stale ATMA.
+            await log.record(.event, "reset failed (\(error)), retrying with a longer timeout")
             try await Task.sleep(for: .milliseconds(500))
-            _ = try await run(reset)
+            var slow = reset
+            slow.timeoutMs = max(reset.timeoutMs ?? 3000, 6000)
+            _ = try await run(slow)
         }
 
-        // 2. Adapter configuration.
+        // 2. Identify the adapter and probe its real command set (clones lie in ATI).
         setState(.configuringAdapter)
+        capabilities = try await AdapterProfiler().profile(using: executor)
+        await channel.configure(minCommandGap: capabilities.quirks.minCommandGap,
+                                extraTimeout: capabilities.quirks.extraTimeout)
+
+        // 3. Adapter configuration from the profile (unsupported commands are skipped or substituted).
         let defaults: [VehicleProfile.Command] = [.init("ATE0", expect: "OK"), .init("ATL0", expect: "OK"),
                                                    .init("ATS1", expect: "OK"), .init("ATH1", expect: "OK")]
         for cmd in profile.adapter?.commands ?? defaults {
             _ = try await run(cmd)
         }
-        adapterInfo = await probeAdapter()
 
-        // 3. Bus variants, last winner first.
-        var order = Array(profile.connection.variants.indices)
+        // 4. Bus variants: learned auto-probe winner, then last winner, then profile order.
+        var order: [Int?] = Array(profile.connection.variants.indices)
         if let w = winningVariant, let pos = order.firstIndex(of: w) { order.insert(order.remove(at: pos), at: 0) }
+        if learnedVariant != nil { order.insert(nil, at: 0) }
 
         var failures: [String] = []
         for (attempt, index) in order.enumerated() {
-            let variant = profile.connection.variants[index]
-            setState(.initializingBus(variant: variant.name, index: index))
-            await log.record(.event, "trying variant \(index): \(variant.name)")
+            guard let variant = index.map({ profile.connection.variants[$0] }) ?? learnedVariant else { continue }
+            setState(.initializingBus(variant: variant.name, index: index ?? -1))
+            await log.record(.event, "trying variant \(index ?? -1): \(variant.name)")
             if attempt > 0 {
                 _ = try? await channel.send("ATPC", timeout: .seconds(1))
                 settings.apply("ATPC")
             }
             do {
                 let report = try await connectVariant(variant)
-                winningVariant = index
+                if let index { winningVariant = index }
                 busSessionValid = true
                 consecutiveFailures = 0
                 lastBusRequest = .now
@@ -258,7 +261,63 @@ public actor ELM327SessionManager {
                 await log.record(.event, "variant failed: \(error)")
             }
         }
+
+        // 5. Toyota / legacy K-Line: fall back to the full auto-probe matrix.
+        if let probeConfig = profile.kLineProbe ?? (profile.family == .toyotaMOBD ? KLineProbeConfig() : nil) {
+            setState(.initializingBus(variant: "K-Line auto-probe", index: -1))
+            if let report = try await runKLineProbeLocked(probeConfig, progress: { _ in }) {
+                return report
+            }
+            failures.append("• K-Line auto-probe: no combination answered \(probeConfig.probeRequest)")
+        }
         throw SessionError.noVariantConnected(failures)
+    }
+
+    // MARK: Toyota K-Line auto-probe
+
+    /// 1-click probe for the Raw Terminal: cycles ATSP 4/3/5 × baud × init address × header
+    /// until `21 01` returns `61 01`, logging key bytes and raw replies via `progress`.
+    /// On success the winner is remembered and the session is ready for polling.
+    public func runKLineAutoProbe(config: KLineProbeConfig? = nil,
+                                  progress: @escaping @Sendable (KLineProbeEvent) -> Void = { _ in }) async throws -> KLineProbeResult? {
+        stopPolling()
+        let cfg = config ?? profile.kLineProbe ?? KLineProbeConfig()
+        return try await withBusLock {
+            if self.capabilities.banner.isEmpty {
+                self.capabilities = try await AdapterProfiler().profile(using: self.executor)
+                await self.channel.configure(minCommandGap: self.capabilities.quirks.minCommandGap,
+                                             extraTimeout: self.capabilities.quirks.extraTimeout)
+            }
+            _ = try await self.run(.init("ATH1", expect: "OK"))
+            let previous = self.learnedVariant
+            guard let report = try await self.runKLineProbeLocked(cfg, progress: progress) else {
+                self.learnedVariant = previous
+                return nil
+            }
+            self.report = report
+            self.setState(.ready)
+            self.startKeepAlive()
+            return self.lastProbeResult
+        }
+    }
+
+    private var lastProbeResult: KLineProbeResult?
+
+    private func runKLineProbeLocked(_ cfg: KLineProbeConfig,
+                                     progress: @Sendable (KLineProbeEvent) -> Void) async throws -> ConnectionReport? {
+        let initializer = ToyotaKLineInitializer(config: cfg, capabilities: capabilities)
+        guard let result = try await initializer.run(using: executor, progress: progress) else { return nil }
+        lastProbeResult = result
+        learnedVariant = result.asVariant(responseTimeout: cfg.responseTimeout, probe: cfg.probeRequest)
+        lastKeyBytes = result.keyBytes
+        bus = .kLine
+        busSessionValid = true
+        consecutiveFailures = 0
+        lastBusRequest = .now
+        return ConnectionReport(adapter: capabilities, variantName: learnedVariant?.name ?? "\(result.attempt)",
+                                protocolNumber: result.attempt.protocolNumber,
+                                protocolDescription: "K-Line \(result.attempt)", bus: .kLine,
+                                keyBytes: result.keyBytes)
     }
 
     private func connectVariant(_ variant: VehicleProfile.Variant) async throws -> ConnectionReport {
@@ -266,11 +325,17 @@ public actor ELM327SessionManager {
         settings.protocolNumber = variant.protocol
         bus = BusKind(elmProtocol: variant.protocol)
 
+        var keyBytes: KeyBytes?
         if let busInit = variant.busInit {
             // ATSI / ATFI: 5-baud init takes ~2 s for the address byte alone, plus W1-W4 and key bytes.
             var cmd = busInit
             if cmd.timeoutMs == nil { cmd.timeoutMs = 12_000 }
             _ = try await run(cmd)
+            if bus == .kLine, capabilities.supports(.keyBytes) {
+                let kw = try await run(.init("ATKW", timeoutMs: 1000, optional: true))
+                keyBytes = KeyBytes.parse((kw.info + kw.dataLines).joined(separator: " "))
+                if let keyBytes { await log.record(.event, "key bytes \(keyBytes)") }
+            }
         }
 
         for cmd in variant.postInit ?? [] {
@@ -308,25 +373,9 @@ public actor ELM327SessionManager {
             _ = try await run(.init("ATSW " + (profile.keepAlive?.adapterWakeupPeriod ?? "92"), expect: "OK"))
         }
 
-        return ConnectionReport(adapter: adapterInfo, variantName: variant.name, protocolNumber: number,
+        return ConnectionReport(adapter: capabilities, variantName: variant.name, protocolNumber: number,
                                 protocolDescription: dp.map { ($0.info + $0.dataLines).joined(separator: " ") } ?? "",
-                                bus: bus)
-    }
-
-    private func probeAdapter() async -> AdapterInfo {
-        var info = AdapterInfo()
-        if let r = try? await run(.init("ATI", timeoutMs: 1000, optional: true)) {
-            info.identity = (r.info + r.dataLines).joined(separator: " ")
-        }
-        if let r = try? await channel.send("STI", timeout: .milliseconds(800)) {
-            let reply = ELMReply(r)
-            if reply.status == nil, let line = reply.info.first, !line.isEmpty { info.stnIdentity = line }
-        }
-        if let r = try? await run(.init("ATRV", timeoutMs: 1000, optional: true)) {
-            info.voltage = (r.info + r.dataLines).first
-        }
-        info.unsupportedCommands = adapterInfo.unsupportedCommands
-        return info
+                                bus: bus, keyBytes: keyBytes ?? lastKeyBytes)
     }
 
     // MARK: Command primitives (caller holds the bus lock)
@@ -334,6 +383,10 @@ public actor ELM327SessionManager {
     /// Runs a profile command: sends, tracks settings, validates `expect`, honours `optional`.
     @discardableResult
     private func run(_ cmd: VehicleProfile.Command) async throws -> ELMReply {
+        // Clone handling: never send a command the adapter is known to reject.
+        if let feature = Self.feature(for: cmd.cmd), capabilities.unsupported.contains(feature) {
+            return try await substitute(cmd, missing: feature)
+        }
         let timeout: Duration = .milliseconds(cmd.timeoutMs ?? 1500)
         let raw: ELMRawReply
         do {
@@ -352,9 +405,14 @@ public actor ELM327SessionManager {
             return false
         }()
 
+        if failed, reply.status == .unknownCommand, let feature = Self.feature(for: cmd.cmd) {
+            // Discovered at runtime (clones sometimes pass the probe but reject real arguments).
+            capabilities.unsupported.insert(feature)
+            capabilities.supported.remove(feature)
+            return try await substitute(cmd, missing: feature)
+        }
         if failed {
             if cmd.optional == true {
-                if reply.status == .unknownCommand { adapterInfo.unsupportedCommands.append(cmd.cmd) }
                 await log.record(.event, "optional '\(cmd.cmd)' not accepted: \(raw.lines.joined(separator: " "))")
             } else {
                 throw SessionError.commandFailed(command: cmd.cmd, reply: raw.lines.joined(separator: " "))
@@ -362,6 +420,68 @@ public actor ELM327SessionManager {
         }
         if let delay = cmd.delayAfterMs, delay > 0 { try await Task.sleep(for: .milliseconds(delay)) }
         return reply
+    }
+
+    /// Fallback for a command the adapter lacks. Settings are still mirrored so the
+    /// engine does not retry the command on every ECU switch.
+    private func substitute(_ cmd: VehicleProfile.Command, missing feature: AdapterCapabilities.Feature) async throws -> ELMReply {
+        settings.apply(cmd.cmd)
+        switch feature {
+        case .canReceiveAddress where capabilities.supports(.canFilterMask):
+            // Older filter/mask pair does the same job: accept exactly this id.
+            let id = String(ELMSettings.normalize(cmd.cmd).dropFirst(5))
+            let mask = id.count > 3 ? "1FFFFFFF" : "7FF"
+            if !id.isEmpty {
+                _ = try await channel.send("ATCF " + id, timeout: .seconds(1))
+                _ = try await channel.send("ATCM " + mask, timeout: .seconds(1))
+            }
+            await log.record(.event, "\(cmd.cmd) unsupported: using ATCF/ATCM")
+        case .canReceiveAddress:
+            await log.record(.event, "\(cmd.cmd) unsupported: filtering ECU replies in software")
+        case .isoBaud9600:
+            await log.record(.event, "\(cmd.cmd) unsupported: adapter stays at 10400 baud (Toyota 9600-baud ECUs may not answer)")
+        case .slowInitCommand:
+            await log.record(.event, "\(cmd.cmd) unsupported: bus will initialise implicitly on the first request")
+        default:
+            await log.record(.event, "\(cmd.cmd) unsupported by this adapter: skipped")
+        }
+        return ELMReply(lines: ["OK"])
+    }
+
+    /// Maps a command to the capability that governs it.
+    static func feature(for command: String) -> AdapterCapabilities.Feature? {
+        let c = ELMSettings.normalize(command)
+        typealias F = AdapterCapabilities.Feature
+        let table: [(String, F)] = [
+            ("ATIB", .isoBaud9600), ("ATIIA", .slowInitAddress), ("ATKW0", .keyWordCheckOff),
+            ("ATKW1", .keyWordCheckOff), ("ATSW", .wakeupInterval), ("ATWM", .wakeupMessage),
+            ("ATSI", .slowInitCommand), ("ATFI", .slowInitCommand),
+            ("ATCRA", .canReceiveAddress), ("ATCF", .canFilterMask), ("ATCM", .canFilterMask),
+            ("ATFCSH", .flowControlHeader), ("ATFCSD", .flowControlData), ("ATFCSM", .flowControlMode),
+            ("ATCAF", .canAutoFormat), ("ATAT", .adaptiveTiming), ("ATS0", .spacesOff),
+            ("ATPC", .protocolClose), ("ATDPN", .describeProtocolNumber), ("ATRV", .readVoltage),
+        ]
+        if c == "ATKW" { return .keyBytes }
+        if c.hasPrefix("ATCFC") { return nil }   // CAN flow control on/off, not the ATCF filter
+        return table.first { c.hasPrefix($0.0) }?.1
+    }
+
+    // MARK: Executor bridge (used by AdapterProfiler / ToyotaKLineInitializer; caller holds the bus lock)
+
+    private var executor: SessionExecutor { SessionExecutor(manager: self) }
+
+    func executorAT(_ command: String, timeout: Duration) async throws -> ELMReply {
+        let raw = try await channel.send(command, timeout: timeout)
+        let effect = settings.apply(command)
+        if effect == .busInvalidated { busSessionValid = false }
+        if ELMSettings.normalize(command).hasPrefix("ATSP") {
+            bus = BusKind(elmProtocol: settings.protocolNumber ?? "0")
+        }
+        return ELMReply(raw)
+    }
+
+    func executorRequest(_ hex: String, timeout: Duration) async throws -> ELMReply {
+        try await busRequestRaw(hex, timeout: timeout)
     }
 
     /// Sends a hex request on the bus, honouring the inter-request gap (K-Line P3min).
@@ -414,7 +534,7 @@ public actor ELM327SessionManager {
         }
     }
 
-    private func parseMessages(_ reply: ELMReply) -> [ECUMessage] {
+    func parseMessages(_ reply: ELMReply) -> [ECUMessage] {
         var issues: [String] = []
         let msgs = FrameParser.messages(from: reply.dataLines, bus: bus, headersOn: settings.headersOn, issues: &issues)
         if !issues.isEmpty {
@@ -439,7 +559,14 @@ public actor ELM327SessionManager {
                 if status.requiresBusReinit { busSessionValid = false }
                 throw SessionError.decode(requestID: req.id, .adapter(status))
             }
-            let messages = parseMessages(reply)
+            var messages = parseMessages(reply)
+            if let rx = ecu?.receiveFilter {
+                // Clones without ATCRA hear every ECU; physical addressing usually suffices,
+                // but filter strictly by the expected response id anyway.
+                let id = ELMSettings.normalize(rx)
+                let own = messages.filter { $0.source == id }
+                if !own.isEmpty || capabilities.quirks.softwareCANFilter { messages = own }
+            }
             let result = ResponseMatcher.match(request: req.commandBytes, echoBytes: req.resolvedEchoBytes,
                                                messages: messages, preferredSource: ecu?.receiveFilter)
             switch result {
@@ -548,6 +675,24 @@ public actor ELM327SessionManager {
         }
     }
 
+    /// Generic request for services that are not profile signals (VIN, readiness,
+    /// freeze frame, Mode 06 ...). Returns every ECU message in the reply.
+    public func query(_ hex: String, ecuID: String? = nil, timeout: Duration? = nil) async throws -> [ECUMessage] {
+        try await withBusLock {
+            try await self.ensureBusSession()
+            try await self.selectECU(self.profile.ecu(id: ecuID))
+            let reply = try await self.busRequestRaw(hex, timeout: timeout ?? self.profile.resolvedTiming.defaultTimeout)
+            if let status = reply.status, reply.dataLines.isEmpty {
+                if status.requiresBusReinit { self.busSessionValid = false }
+                throw SessionError.decode(requestID: hex, .adapter(status))
+            }
+            return self.parseMessages(reply)
+        }
+    }
+
+    /// Link-layer family of the active session (Mode 03 framing differs on CAN).
+    public var busKind: BusKind { bus }
+
     /// Decode helper for the Raw Terminal / sniffer view.
     public func frames(of reply: ELMReply) -> [ECUMessage] { parseMessages(reply) }
 
@@ -599,7 +744,15 @@ public actor ELM327SessionManager {
         guard !ops.isEmpty else { throw SessionError.unsupportedOperation("Profile defines no DTC clear") }
         try await withBusLock {
             try await self.ensureBusSession()
-            for op in ops { _ = try await self.performDTCOperation(op) }
+            // Alternatives per ECU: first operation that gets a positive reply wins.
+            for ecuKey in Self.orderedUnique(ops.map { $0.ecu ?? "" }) {
+                var lastError: Error?
+                for op in ops where (op.ecu ?? "") == ecuKey {
+                    do { _ = try await self.performDTCOperation(op); lastError = nil; break }
+                    catch { lastError = error }
+                }
+                if let lastError { throw lastError }
+            }
         }
     }
 
@@ -643,6 +796,7 @@ public actor ELM327SessionManager {
 
     private func pollLoop(_ requests: [VehicleProfile.Request]) async {
         var due: [String: ContinuousClock.Instant] = Dictionary(uniqueKeysWithValues: requests.map { ($0.id, .now) })
+        var answered = Set<String>()
         let byID = Dictionary(uniqueKeysWithValues: requests.map { ($0.id, $0) })
 
         while !Task.isCancelled {
@@ -663,9 +817,16 @@ public actor ELM327SessionManager {
                     return self.decodeSignals(req, m)
                 }
                 consecutiveFailures = 0
+                answered.insert(id)
                 samples.forEach(sampleBroadcaster.yield)
             } catch is CancellationError {
                 return
+            } catch let error as SessionError where !answered.contains(id) && Self.isUnsupportedReply(error) {
+                // Never answered and the ECU says "no such data": the vehicle does not support
+                // this request. Drop it instead of treating it as a link failure.
+                due[id] = nil
+                await log.record(.event, "request \(id) not supported by the vehicle (\(error)); removed from polling")
+                if due.isEmpty { return }
             } catch {
                 consecutiveFailures += 1
                 await log.record(.event, "poll \(req.id) failed (\(consecutiveFailures)): \(error)")
@@ -813,6 +974,15 @@ public actor ELM327SessionManager {
         if busWaiters.isEmpty { busBusy = false } else { busWaiters.removeFirst().resume() }
     }
 
+    static func isUnsupportedReply(_ error: SessionError) -> Bool {
+        guard case .decode(_, let d) = error else { return false }
+        switch d {
+        case .adapter(.noData): return true
+        case .negative(let n): return [0x11, 0x12, 0x31].contains(n.code)
+        default: return false
+        }
+    }
+
     private static func isLinkLoss(_ error: Error) -> Bool {
         if let c = error as? ChannelError, c == .transportClosed || c == .notStarted { return true }
         return error is TransportError
@@ -821,5 +991,23 @@ public actor ELM327SessionManager {
     private static func orderedUnique(_ xs: [String]) -> [String] {
         var seen = Set<String>()
         return xs.filter { seen.insert($0).inserted }
+    }
+}
+
+/// Bridges `ELMExecutor` calls back into the actor (reentrant: the caller already holds the bus lock).
+struct SessionExecutor: ELMExecutor {
+    let manager: ELM327SessionManager
+
+    func at(_ command: String, timeout: Duration) async throws -> ELMReply {
+        try await manager.executorAT(command, timeout: timeout)
+    }
+    func request(_ hex: String, timeout: Duration) async throws -> ELMReply {
+        try await manager.executorRequest(hex, timeout: timeout)
+    }
+    func messages(of reply: ELMReply) async -> [ECUMessage] {
+        await manager.parseMessages(reply)
+    }
+    func note(_ text: String) async {
+        await manager.log.record(.event, text)
     }
 }

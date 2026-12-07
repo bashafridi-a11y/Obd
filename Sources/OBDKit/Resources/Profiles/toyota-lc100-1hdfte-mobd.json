@@ -28,14 +28,15 @@
         "expect": "OK"
       },
       {
-        "cmd": "ATS1",
+        "cmd": "ATS0",
         "expect": "OK",
-        "note": "Spaces on: K-Line traffic is slow, readability wins."
+        "optional": true,
+        "note": "Spaces off; parser accepts both forms, so clones without ATS0 still work."
       },
       {
         "cmd": "ATH1",
         "expect": "OK",
-        "note": "Headers on so the parser can verify source address and checksum."
+        "note": "Headers on: the parser verifies source address and the K-Line checksum."
       },
       {
         "cmd": "ATAT1",
@@ -47,7 +48,7 @@
   "connection": {
     "variants": [
       {
-        "name": "KWP2000 5-baud @ 0x13, 9600 baud, header 81 13 F1",
+        "name": "KWP2000 5-baud @0x13, 9600 baud, header 81 13 F1",
         "protocol": "4",
         "setup": [
           {
@@ -56,13 +57,11 @@
           },
           {
             "cmd": "ATIB96",
-            "expect": "OK",
-            "note": "ISO baud 9600 (Toyota M-OBD) instead of 10400."
+            "expect": "OK"
           },
           {
             "cmd": "ATIIA13",
-            "expect": "OK",
-            "note": "5-baud init address 0x13 (engine ECU)."
+            "expect": "OK"
           },
           {
             "cmd": "ATSH 81 13 F1",
@@ -72,17 +71,18 @@
             "cmd": "ATKW0",
             "expect": "OK",
             "optional": true,
-            "note": "Do not reject non-standard key bytes."
+            "note": "Accept Toyota's non-standard key bytes."
           },
           {
             "cmd": "ATSW00",
             "expect": "OK",
-            "note": "Disable ELM wakeup messages; OBDKit keeps the link alive itself."
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
           },
           {
             "cmd": "ATSTFF",
             "expect": "OK",
-            "note": "Max response timeout (~1 s) while the ECU warms up."
+            "note": "~1 s response timeout while the ECU warms up."
           }
         ],
         "busInit": {
@@ -93,7 +93,7 @@
         "probe": "blk01"
       },
       {
-        "name": "KWP2000 5-baud @ 0x10, 9600 baud, header 82 13 F0",
+        "name": "KWP2000 5-baud @0x10, 9600 baud, header 82 13 F0",
         "protocol": "4",
         "setup": [
           {
@@ -115,15 +115,19 @@
           {
             "cmd": "ATKW0",
             "expect": "OK",
-            "optional": true
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
           },
           {
             "cmd": "ATSW00",
-            "expect": "OK"
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
           },
           {
             "cmd": "ATSTFF",
-            "expect": "OK"
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
           }
         ],
         "busInit": {
@@ -134,7 +138,7 @@
         "probe": "blk01"
       },
       {
-        "name": "ISO 9141-2 5-baud @ 0x13, 9600 baud, header 81 13 F1",
+        "name": "ISO 9141-2 5-baud @0x13, 9600 baud, header 68 6A F1",
         "protocol": "3",
         "setup": [
           {
@@ -150,21 +154,25 @@
             "expect": "OK"
           },
           {
-            "cmd": "ATSH 81 13 F1",
+            "cmd": "ATSH 68 6A F1",
             "expect": "OK"
           },
           {
             "cmd": "ATKW0",
             "expect": "OK",
-            "optional": true
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
           },
           {
             "cmd": "ATSW00",
-            "expect": "OK"
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
           },
           {
             "cmd": "ATSTFF",
-            "expect": "OK"
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
           }
         ],
         "busInit": {
@@ -175,19 +183,15 @@
         "probe": "blk01"
       },
       {
-        "name": "KWP2000 5-baud @ 0x13, standard 10400 baud",
-        "protocol": "4",
+        "name": "KWP2000 fast init, 10400 baud, header 81 13 F1 (newer K-Line Toyotas)",
+        "protocol": "5",
         "setup": [
           {
-            "cmd": "ATSP4",
+            "cmd": "ATSP5",
             "expect": "OK"
           },
           {
             "cmd": "ATIB10",
-            "expect": "OK"
-          },
-          {
-            "cmd": "ATIIA13",
             "expect": "OK"
           },
           {
@@ -197,19 +201,23 @@
           {
             "cmd": "ATKW0",
             "expect": "OK",
-            "optional": true
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
           },
           {
             "cmd": "ATSW00",
-            "expect": "OK"
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
           },
           {
             "cmd": "ATSTFF",
-            "expect": "OK"
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
           }
         ],
         "busInit": {
-          "cmd": "ATSI",
+          "cmd": "ATFI",
           "expect": "OK",
           "timeoutMs": 12000
         },
@@ -230,9 +238,11 @@
   "keepAlive": {
     "mode": "app",
     "command": "3E 01",
-    "intervalMs": 500,
-    "idleThresholdMs": 2000,
-    "acceptNoData": true
+    "intervalMs": 250,
+    "idleThresholdMs": 1500,
+    "acceptNoData": true,
+    "adapterWakeupMessage": "81 13 F1 3E",
+    "adapterWakeupPeriod": "4B"
   },
   "requests": [
     {
@@ -251,7 +261,7 @@
           "max": 4500,
           "decimals": 0,
           "verified": false,
-          "note": "Candidate only. Confirm offset at idle (~650 rpm) vs. 2000 rpm with the analyzer."
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
           "id": "coolant_temp",
@@ -262,17 +272,117 @@
           "max": 130,
           "decimals": 0,
           "verified": false,
-          "note": "Candidate only."
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        },
+        {
+          "id": "intake_air_temp",
+          "name": "Intake Air Temperature",
+          "unit": "°C",
+          "formula": "D-40",
+          "min": -40,
+          "max": 100,
+          "decimals": 0,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        },
+        {
+          "id": "boost_map",
+          "name": "Boost / Manifold Pressure",
+          "unit": "kPa",
+          "formula": "E",
+          "min": 0,
+          "max": 255,
+          "decimals": 0,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        },
+        {
+          "id": "vehicle_speed",
+          "name": "Vehicle Speed",
+          "unit": "km/h",
+          "formula": "F",
+          "min": 0,
+          "max": 200,
+          "decimals": 0,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        },
+        {
+          "id": "accel_pedal",
+          "name": "Accelerator Pedal Position",
+          "unit": "%",
+          "formula": "G*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        },
+        {
+          "id": "battery_voltage",
+          "name": "Battery Voltage",
+          "unit": "V",
+          "formula": "H/10",
+          "min": 8,
+          "max": 16,
+          "decimals": 1,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         }
       ]
     },
     {
       "id": "blk02",
-      "name": "Toyota Mode 21 block 02",
+      "name": "Toyota Mode 21 block 02 (injection)",
       "command": "21 02",
       "echoBytes": 1,
-      "pollMs": 1000,
-      "signals": []
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "injection_volume",
+          "name": "Injection Volume",
+          "unit": "mm³/st",
+          "formula": "u16(0)/100",
+          "min": 0,
+          "max": 100,
+          "decimals": 2,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        },
+        {
+          "id": "spill_valve_duty",
+          "name": "Spill Control Valve",
+          "unit": "°CA",
+          "formula": "s16(2)/100",
+          "min": -20,
+          "max": 20,
+          "decimals": 2,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        },
+        {
+          "id": "tcv_duty",
+          "name": "Timing Control Valve Duty",
+          "unit": "%",
+          "formula": "E*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        },
+        {
+          "id": "injection_timing",
+          "name": "Injection Timing",
+          "unit": "°CA",
+          "formula": "s8(F)/2",
+          "min": -20,
+          "max": 30,
+          "decimals": 1,
+          "verified": false,
+          "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
+        }
+      ]
     },
     {
       "id": "blk03",
@@ -288,19 +398,56 @@
       {
         "command": "13",
         "format": "kwp13",
-        "note": "KWP2000 ReadDiagnosticTroubleCodes. Try 18 00 FF 00 if the ECU answers 7F 13 11."
+        "note": "KWP2000 ReadDiagnosticTroubleCodes."
       },
       {
         "command": "18 00 FF 00",
-        "format": "kwp18"
+        "format": "kwp18",
+        "note": "KWP2000 ReadDTCByStatus, all groups."
+      },
+      {
+        "command": "03",
+        "format": "obd03",
+        "note": "Some K-Line Toyotas also answer the generic service."
       }
     ],
     "clear": [
       {
         "command": "14 FF 00",
         "format": "ack",
-        "note": "KWP2000 ClearDiagnosticInformation, all groups. Engine off, ignition on."
+        "note": "KWP2000 ClearDiagnosticInformation. Engine off, ignition on."
+      },
+      {
+        "command": "04",
+        "format": "ack",
+        "note": "Generic clear (fallback)."
       }
     ]
+  },
+  "kLineProbe": {
+    "protocols": [
+      "4",
+      "3",
+      "5"
+    ],
+    "baudRates": [
+      "96",
+      "10"
+    ],
+    "initAddresses": [
+      "13",
+      "10",
+      "01"
+    ],
+    "headers": [
+      "81 13 F1",
+      "82 13 F0",
+      "68 6A F1"
+    ],
+    "probeRequest": "21 01",
+    "expectResponse": "61 01",
+    "responseTimeout": "FF",
+    "settleMs": 400,
+    "initTimeoutMs": 12000
   }
 }
