@@ -19,6 +19,17 @@ final class ParsingTests: XCTestCase {
                        ["83 F1 13 61 01 00 F9"])
     }
 
+    func testStaleReplyDetection() {
+        // Connect greeting ("\r\r>") arriving after ATZ was sent.
+        XCTAssertTrue(ELMCommandChannel.isStale("\r\r", command: "ATZ", previous: nil))
+        // Late reply to the previous command (echo of the wrong command).
+        XCTAssertTrue(ELMCommandChannel.isStale("ATZ\rELM327 v2.1", command: "ATE0", previous: "ATZ"))
+        XCTAssertFalse(ELMCommandChannel.isStale("ATE0\rOK", command: "ATE0", previous: "ATZ"))
+        XCTAssertFalse(ELMCommandChannel.isStale("OK", command: "ATE0", previous: "ATZ"))
+        // Repeating the same request is legitimate.
+        XCTAssertFalse(ELMCommandChannel.isStale("21 01\r83 F1 13 61 01 00 F9", command: "21 01", previous: "21 01"))
+    }
+
     func testKLineChecksumAndLength() {
         var b: [UInt8] = [0x84, 0xF1, 0x13, 0x61, 0x01, 0x0A, 0x8C]
         b.append(b.reduce(0, &+))

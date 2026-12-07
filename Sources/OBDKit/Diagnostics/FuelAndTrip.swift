@@ -64,6 +64,9 @@ public struct TripComputer: Sendable, Equatable {
     public private(set) var idleDuration: TimeInterval = 0
     public private(set) var maxSpeedKmh: Double = 0
     public var fuelPricePerLitre: Double?
+    /// Updates further apart than this are treated as a gap (adapter dropped, app suspended)
+    /// and not integrated, rather than extrapolating across them.
+    public var maxGap: TimeInterval = 10
 
     private var last: (time: Date, speed: Double, lph: Double)?
 
@@ -74,7 +77,7 @@ public struct TripComputer: Sendable, Equatable {
         if let l = last {
             let dt = time.timeIntervalSince(l.time)
             // Ignore gaps (adapter dropped, app suspended) instead of extrapolating across them.
-            if dt > 0, dt < 10 {
+            if dt > 0, dt <= maxGap {
                 distanceKm += (l.speed + speedKmh) / 2 * dt / 3600
                 fuelLitres += (l.lph + lph) / 2 * dt / 3600
                 duration += dt
@@ -85,7 +88,11 @@ public struct TripComputer: Sendable, Equatable {
         last = (time, speedKmh, lph)
     }
 
-    public mutating func reset() { self = TripComputer(fuelPricePerLitre: fuelPricePerLitre) }
+    public mutating func reset() {
+        let gap = maxGap
+        self = TripComputer(fuelPricePerLitre: fuelPricePerLitre)
+        maxGap = gap
+    }
 
     public var averageSpeedKmh: Double { duration > 0 ? distanceKm / (duration / 3600) : 0 }
     public var averageLitresPer100km: Double? { distanceKm > 0.1 ? fuelLitres / distanceKm * 100 : nil }

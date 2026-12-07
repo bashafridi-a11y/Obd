@@ -21,8 +21,11 @@ final class ServicesTests: XCTestCase {
         let can = [ECUMessage(source: "7E8", payload: [0x49, 0x02, 0x01] + Array("JTEBU11J105012345".utf8))]
         XCTAssertEqual(OBD2Services.decodeVIN(can), "JTEBU11J105012345")
         let chars = Array("\0\0\0JTEBU11J105012345".utf8)
-        let kline = (0..<5).map { i in
-            ECUMessage(source: "10", payload: [0x49, 0x02, UInt8(i + 1)] + Array(chars[(i * 4)..<(i * 4 + 4)]))
+        var kline: [ECUMessage] = []
+        for i in 0..<5 {
+            let header: [UInt8] = [0x49, 0x02, UInt8(i + 1)]
+            let chunk: [UInt8] = Array(chars[(i * 4)..<(i * 4 + 4)])
+            kline.append(ECUMessage(source: "10", payload: header + chunk))
         }
         XCTAssertEqual(OBD2Services.decodeVIN(kline), "JTEBU11J105012345")
     }
@@ -46,6 +49,7 @@ final class ServicesTests: XCTestCase {
 
     func testTripComputer() {
         var trip = TripComputer(fuelPricePerLitre: 2)
+        trip.maxGap = 120          // one coarse 60 s step for easy arithmetic
         let t0 = Date()
         trip.update(speedKmh: 60, litresPerHour: 6, at: t0)
         trip.update(speedKmh: 60, litresPerHour: 6, at: t0.addingTimeInterval(60))

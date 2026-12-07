@@ -16,7 +16,10 @@ final class ScriptedAdapter: ELMExecutor, @unchecked Sendable {
     }
 
     func at(_ command: String, timeout: Duration) async throws -> ELMReply {
-        lock.lock(); defer { lock.unlock() }
+        lock.withLock { atSync(command) }
+    }
+
+    private func atSync(_ command: String) -> ELMReply {
         let c = ELMSettings.normalize(command)
         sent.append(c)
         if unsupported.contains(where: { c.hasPrefix($0) }) || c.hasPrefix("ST") { return ELMReply(lines: ["?"]) }
@@ -42,7 +45,10 @@ final class ScriptedAdapter: ELMExecutor, @unchecked Sendable {
     }
 
     func request(_ hex: String, timeout: Duration) async throws -> ELMReply {
-        lock.lock(); defer { lock.unlock() }
+        lock.withLock { requestSync(hex) }
+    }
+
+    private func requestSync(_ hex: String) -> ELMReply {
         sent.append(ELMSettings.normalize(hex))
         guard up, header == "8113F1", ELMSettings.normalize(hex) == "2101" else { return ELMReply(lines: ["NO DATA"]) }
         var b: [UInt8] = [0x84, 0xF1, 0x13, 0x61, 0x01, 0x0A, 0x8C]

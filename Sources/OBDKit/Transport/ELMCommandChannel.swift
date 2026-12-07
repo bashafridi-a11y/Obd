@@ -39,7 +39,10 @@ public actor ELMCommandChannel {
 
     // In-flight reply bookkeeping.
     private var expecting = false
-    private var completedReply: String?
+    /// Prompts that arrived while a command was in flight but before its waiter was installed.
+    private var completedReplies: [String] = []
+    /// Previous command, to recognise a late reply to it (echo of the wrong command).
+    private var previousCommand: String?
     private var waiter: (token: UInt64, continuation: CheckedContinuation<String, Error>)?
     private var timeoutTask: Task<Void, Never>?
     private var nextToken: UInt64 = 0
@@ -75,7 +78,7 @@ public actor ELMCommandChannel {
     public func start() {
         readerTask?.cancel()
         buffer.removeAll()
-        completedReply = nil
+        completedReplies.removeAll()
         started = true
         let stream = transport.incoming
         readerTask = Task { [weak self] in
@@ -108,7 +111,7 @@ public actor ELMCommandChannel {
         if sinceLast < minCommandGap { try await Task.sleep(for: minCommandGap - sinceLast) }
 
         buffer.removeAll(keepingCapacity: true)
-        completedReply = nil
+        completedReplies.removeAll()
         expecting = true
         defer { expecting = false; lastPromptAt = .now }
 
@@ -116,14 +119,24 @@ public actor ELMCommandChannel {
         await log?.record(.tx, command)
         try await transport.write(Data((command + "\r").utf8))
 
-        let text: String
+        var text: String
         do {
             text = try await waitForPrompt(timeout: timeout + extraTimeout)
+            // Skip stale prompts: an adapter's connect greeting, or a late reply to the previous
+            // command after a timeout. Without this every later reply is shifted by one.
+            var skipped = 0
+            while skipped < 3, Self.isStale(text, command: command, previous: previousCommand) {
+                skipped += 1
+                await log?.record(.event, "discarded stale reply before '\(command)': \(Self.oneLine(text))")
+                text = try await waitForPrompt(timeout: timeout + extraTimeout)
+            }
         } catch ChannelError.timeout(_, let partial) {
             await log?.record(.event, "timeout after '\(command)', resyncing")
+            previousCommand = command
             await resync()
             throw ChannelError.timeout(command: command, partial: partial)
         }
+        previousCommand = command
 
         lastActivity = .now
         let lines = Self.splitLines(text, echo: command)
@@ -140,7 +153,7 @@ public actor ELMCommandChannel {
         await acquire()
         monitoring = true
         buffer.removeAll()
-        completedReply = nil
+        completedReplies.removeAll()
         expecting = true
         var c: AsyncStream<String>.Continuation!
         let stream = AsyncStream<String>(bufferingPolicy: .bufferingNewest(5000)) { c = $0 }
@@ -173,7 +186,7 @@ public actor ELMCommandChannel {
         monitorContinuation = nil
         monitoring = false
         expecting = false
-        completedReply = nil
+        completedReplies.removeAll()
         buffer.removeAll()
     }
 
@@ -222,7 +235,7 @@ public actor ELMCommandChannel {
             timeoutTask?.cancel()
             w.continuation.resume(returning: text)
         } else if expecting {
-            completedReply = text
+            completedReplies.append(text)
         } else {
             let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
             if !trimmed.isEmpty {
@@ -233,9 +246,8 @@ public actor ELMCommandChannel {
     }
 
     private func waitForPrompt(timeout: Duration) async throws -> String {
-        if let done = completedReply {
-            completedReply = nil
-            return done
+        if !completedReplies.isEmpty {
+            return completedReplies.removeFirst()
         }
         guard started else { throw ChannelError.transportClosed }
         nextToken &+= 1
@@ -269,7 +281,7 @@ public actor ELMCommandChannel {
         // 3. Drain prompts until the line goes quiet.
         while (try? await waitForPrompt(timeout: .milliseconds(400))) != nil {}
         buffer.removeAll()
-        completedReply = nil
+        completedReplies.removeAll()
     }
 
     private func transportClosed() {
@@ -309,6 +321,22 @@ public actor ELMCommandChannel {
             lines.removeFirst()   // echo still on (before ATE0) or clone ignoring ATE0
         }
         return lines
+    }
+
+    /// A real ELM reply is never empty (it prints OK, ?, data or a status), and with echo on it
+    /// starts with *this* command, not the previous one.
+    static func isStale(_ text: String, command: String, previous: String?) -> Bool {
+        let lines = text.split(whereSeparator: { $0 == "\r" || $0 == "\n" })
+            .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard let first = lines.first else { return true }
+        if let previous, normalize(previous) != normalize(command), normalize(first) == normalize(previous) {
+            return true
+        }
+        return false
+    }
+
+    static func oneLine(_ text: String) -> String {
+        text.split(whereSeparator: { $0 == "\r" || $0 == "\n" }).joined(separator: " | ")
     }
 
     static func normalize(_ s: String) -> String {

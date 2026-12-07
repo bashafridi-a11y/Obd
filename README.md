@@ -52,9 +52,15 @@ swift test                                                         # on macOS
 
 * Phase 1 and the Phase 2 core are implemented: the transport layer, ProtocolEngine, K-Line
   initializer, PIDParser, the diagnostic services, and the Python tooling.
-* The Python tooling is tested here: 21 tests, including end-to-end runs against the emulator.
-* The Swift sources and XCTest suites were written without a Swift compiler available. Run
-  `swift build && swift test` on a Mac first and expect a few compile fixes.
+* `swift build` / `swift test` pass on Linux (Swift 6.0.3) with zero warnings, 32 XCTests:
+  * unit tests for the formula engine, parsers, ISO-TP, DTCs, clone profiling, the K-Line probe,
+    and the OBD-II services;
+  * end-to-end tests that run the real `ELM327SessionManager` over TCP against
+    `tools/elm327_emulator.py`: Toyota K-Line on a v1.5 clone, the auto-probe on a genuine chip,
+    a stripped v2.1 clone on CAN, the EV multi-frame path, and polling.
+* Not yet compiled: `TCPTransport` (Network.framework) and `BLETransport` (CoreBluetooth) are
+  Apple-only. Build them on macOS/Xcode.
+* 21 Python tests pass (analyzer, formulas, emulator).
 * The Toyota Mode 21 and EV DID byte positions in the bundled profiles are **unverified
   candidates**. Capture a session with `REF` values and confirm them with the analyzer.
 * Next: Phase 2b DashboardUI (SwiftUI gauges, Raw Terminal/Sniffer views) and CarPlay templates.

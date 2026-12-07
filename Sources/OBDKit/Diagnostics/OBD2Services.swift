@@ -16,7 +16,9 @@ public struct OBD2Services: Sendable {
         var result = Set<UInt8>()
         var base: UInt8 = 0x00
         while true {
-            let msgs = try await session.query(String(format: "%02X %02X", mode, base), timeout: .seconds(5))
+            // Some ECUs advertise the next range but answer it with NO DATA: stop there.
+            guard let msgs = try await Self.rangeQuery(session, String(format: "%02X %02X", mode, base), first: base == 0)
+            else { break }
             var more = false
             for m in msgs {
                 guard let data = Self.positiveData(m.payload, sid: mode, echo: [base]), data.count >= 4 else { continue }
@@ -198,7 +200,8 @@ public struct OBD2Services: Sendable {
         var mids = Set<UInt8>()
         var base: UInt8 = 0
         while true {
-            let msgs = try await session.query(String(format: "06 %02X", base))
+            guard let msgs = try await Self.rangeQuery(session, String(format: "06 %02X", base), first: base == 0)
+            else { break }
             var more = false
             for m in msgs {
                 guard let d = Self.positiveData(m.payload, sid: 0x06, echo: [base]), d.count >= 4 else { continue }
@@ -270,6 +273,15 @@ public struct OBD2Services: Sendable {
     }
 
     // MARK: Helpers
+
+    /// First range query errors propagate; later ranges that answer NO DATA / NRC end discovery.
+    static func rangeQuery(_ session: ELM327SessionManager, _ hex: String, first: Bool) async throws -> [ECUMessage]? {
+        do {
+            return try await session.query(hex, timeout: .seconds(5))
+        } catch let e as SessionError where !first && ELM327SessionManager.isUnsupportedReply(e) {
+            return nil
+        }
+    }
 
     static func positiveData(_ p: [UInt8], sid: UInt8, echo: [UInt8]) -> [UInt8]? {
         guard p.first == sid &+ 0x40, p.count >= 1 + echo.count, Array(p[1..<(1 + echo.count)]) == echo else { return nil }
