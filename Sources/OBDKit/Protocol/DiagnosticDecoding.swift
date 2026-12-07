@@ -5,6 +5,14 @@ public struct NegativeResponse: Sendable, Equatable, CustomStringConvertible {
     public let service: UInt8
     public let code: UInt8
 
+    public init(service: UInt8, code: UInt8) { self.service = service; self.code = code }
+
+    /// Parses a `7F sid nrc` payload; nil for anything else.
+    public init?(payload p: [UInt8]) {
+        guard p.count >= 3, p[0] == 0x7F else { return nil }
+        self.init(service: p[1], code: p[2])
+    }
+
     public var isResponsePending: Bool { code == 0x78 }
     public var isBusy: Bool { code == 0x21 }
 
