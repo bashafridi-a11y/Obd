@@ -12,8 +12,7 @@
    brew install xcodegen
    ```
 3. Add your Apple ID: Xcode → Settings → Accounts → **+** → Apple ID. A free account works (apps
-   installed with it expire after 7 days); the paid developer programme is needed for longer
-   installs, TestFlight and the CarPlay entitlement.
+   installed with it expire after 7 days); with the paid developer programme see section 7.
 
 ## 2. Get the code
 
@@ -81,7 +80,21 @@ Re-run `xcodegen generate` whenever `project.yml` changes (or after `git pull`).
 5. To confirm the Toyota byte positions, drive a few minutes with the dashboard open, then
    Settings → **Prepare traffic log** → **Share**, and send the log back for analysis.
 
-## 7. Optional: let Claude Code build on this Mac
+## 7. With a paid developer account
+
+* Apps you install don't expire after 7 days, and step 5.4 (trusting the profile) isn't needed.
+* **CarPlay entitlement:** request it at developer.apple.com/contact/carplay (category: *Driving
+  Task*; describe it as a vehicle diagnostics read-out). Apple reviews it manually.
+  Once approved, go to Certificates, Identifiers & Profiles → Identifiers → your app id →
+  *Additional Capabilities* and enable **CarPlay Driving Task**. Then put the two lines back in
+  `App/OBD.entitlements`, run `xcodegen generate`, and Xcode's automatic signing picks it up.
+  The phone then shows the app on a real CarPlay head unit.
+* **TestFlight** (install without a cable, share with others): in App Store Connect create an app
+  with the same bundle id; in Xcode choose *Any iOS Device*, then Product → **Archive** →
+  Distribute App → TestFlight & App Store. The build appears in the TestFlight app on your iPhone
+  after processing.
+
+## 8. Optional: let Claude Code build on this Mac
 
 ```bash
 brew install node
