@@ -26,9 +26,9 @@ targets:
         DEVELOPMENT_TEAM: ${OBD_TEAM_ID}
         CODE_SIGN_STYLE: Automatic
         INFOPLIST_FILE: App/Info.plist
-        CODE_SIGN_ENTITLEMENTS: App/OBD.entitlements
-        # Simulator builds need no Apple approval, so they carry CarPlay for the CarPlay simulator.
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": App/OBD-CarPlay.entitlements
+        # CarPlay Driving Task is enabled on the App ID. Without that entitlement, use
+        # App/OBD.entitlements (empty) so the app still signs for a real iPhone.
+        CODE_SIGN_ENTITLEMENTS: App/OBD-CarPlay.entitlements
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
