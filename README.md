@@ -58,16 +58,17 @@ swift test                                                         # on macOS
   * end-to-end tests that run the real `ELM327SessionManager` over TCP against
     `tools/elm327_emulator.py`: Toyota K-Line on a v1.5 clone, the auto-probe on a genuine chip,
     a stripped v2.1 clone on CAN, the EV multi-frame path, and polling.
-* Not yet compiled: `TCPTransport` (Network.framework) and `BLETransport` (CoreBluetooth) are
-  Apple-only. Build them on macOS/Xcode.
+* CI (`.github/workflows/ci.yml`) also builds on macOS: the package tests, `TCPTransport` and
+  `BLETransport`, `OBDUI` for iOS, and the full app from `project.yml`. All pass with no
+  warnings in our code. Not yet run on a real phone or in the car.
 * 21 Python tests pass (analyzer, formulas, emulator).
 * The Toyota Mode 21 and EV DID byte positions in the bundled profiles are **unverified
   candidates**. Capture a session with `REF` values and confirm them with the analyzer.
 * Phase 2b UI: dashboard (dial/bar/digital/graph gauges, pages, alarms, trip computer),
   diagnostics (DTCs, VIN, readiness, Mode 06), Raw Terminal with macros and the 1-click K-Line
   probe, CAN/K-Line sniffer, settings, and a CarPlay driving-task scene. The view logic lives in
-  `OBDKit/Presentation` and is unit-tested; the SwiftUI/CarPlay layer (`OBDUI`) is iOS-only and is
-  compiled by the macOS job in `.github/workflows/ci.yml`.
+  `OBDKit/Presentation` and is unit-tested (43 XCTests in total); the SwiftUI/CarPlay layer
+  (`OBDUI`) is iOS-only.
 
 ## Building the app
 
