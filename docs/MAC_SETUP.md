@@ -27,8 +27,8 @@ python3 tools/test_tools.py && python3 tools/test_emulator.py
 
 ## 3. Make it yours
 
-1. In `project.yml`, change both `com.example.obd…` values to something unique, for example
-   `com.yourname.obd` and `com.yourname.obd.app`.
+1. The bundle id is set to `com.bashafridi.obd.app` in `project.yml`. Use the same id in App Store
+   Connect and the CarPlay request.
 2. Until Apple grants CarPlay, delete these lines from `App/OBD.entitlements` (a free or standard
    account can't sign them for a real iPhone):
    ```xml
