@@ -90,7 +90,10 @@ public struct AdapterCapabilities: Sendable, Equatable {
             return "ELM327-compatible\(v), all required commands present.\(cloneNote)"
         case .strippedClone:
             let missing = unsupported.map(\.rawValue).sorted().joined(separator: ", ")
-            return "Clone adapter with a reduced command set (missing: \(missing)). Fallbacks active; Toyota 9600-baud K-Line may not work."
+            let baud = unsupported.contains(.isoBaud9600)
+                ? " It cannot switch the K-Line to 9600 baud, which Toyota M-OBD engines such as the 1HD-FTE need."
+                : ""
+            return "Clone adapter with a reduced command set (missing: \(missing)). Fallbacks active.\(baud)"
         case .unknown:
             return "Unrecognised adapter (\(banner.isEmpty ? "no banner" : banner))."
         }
@@ -162,7 +165,8 @@ public struct AdapterProfiler: Sendable {
 
         for f in AdapterCapabilities.Feature.probed {
             let r = try await x.at(f.rawValue, timeout: t)
-            let ok = r.status == nil || r.status == .noData   // ATRV/ATDPN reply with data, not OK
+            let ok = (r.status == nil || r.status == .noData)   // ATRV/ATDPN reply with data, not OK
+                && !Self.fakesAcceptance(f, Self.text(r))
             if ok { caps.supported.insert(f) } else { caps.unsupported.insert(f) }
         }
         // ATCF was only a fallback probe; it is irrelevant if ATCRA works.
@@ -184,6 +188,24 @@ public struct AdapterProfiler: Sendable {
         caps.quirks.allowSpacesOff = caps.supports(.spacesOff)
         await x.note("adapter: \(caps.summary)")
         return caps
+    }
+
+    /// Some clones answer a command they do not implement with something other than "?".
+    /// v2.1 clones reply "KBusBaud=10400 OK" to ATIB96 and stay at 10400 baud, and print
+    /// the key bytes ("1:-- 2:--") for ATKW0 instead of turning the check off.
+    static func fakesAcceptance(_ f: AdapterCapabilities.Feature, _ text: String) -> Bool {
+        let u = text.uppercased().replacingOccurrences(of: " ", with: "")
+        switch f {
+        case .isoBaud9600:
+            if let r = u.range(of: "KBUSBAUD=") {
+                return !u[r.upperBound...].hasPrefix("9600")
+            }
+            return false
+        case .keyWordCheckOff:
+            return u.contains("1:") && u.contains("2:")
+        default:
+            return false
+        }
     }
 
     static func classify(_ c: AdapterCapabilities) -> AdapterCapabilities.ChipClass {

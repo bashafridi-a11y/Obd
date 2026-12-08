@@ -85,6 +85,33 @@ final class CloneAndKLineTests: XCTestCase {
         XCTAssertTrue(adapter.sent.contains("ATD"))
     }
 
+    /// Real v2.1 clone from a Land Cruiser log: it answers ATIB96 with "KBusBaud=10400 OK"
+    /// and ATKW0 with the key bytes, and never actually changes either.
+    func testCloneThatFakesBaudAndKeyWordCommands() async throws {
+        final class FakingClone: ELMExecutor, @unchecked Sendable {
+            let base = ScriptedAdapter(banner: "ELM327 v2.1")
+            func at(_ command: String, timeout: Duration) async throws -> ELMReply {
+                let c = ELMSettings.normalize(command)
+                if c.hasPrefix("ATIB") { return ELMReply(lines: ["KBusBaud=10400 OK"]) }
+                if c == "ATKW0" { return ELMReply(lines: ["1:-- 2:--"]) }
+                return try await base.at(command, timeout: timeout)
+            }
+            func request(_ hex: String, timeout: Duration) async throws -> ELMReply {
+                try await base.request(hex, timeout: timeout)
+            }
+            func messages(of reply: ELMReply) async -> [ECUMessage] { await base.messages(of: reply) }
+            func note(_ text: String) async {}
+        }
+        let caps = try await AdapterProfiler().profile(using: FakingClone())
+        XCTAssertEqual(caps.chip, .strippedClone)
+        XCTAssertFalse(caps.supports(.isoBaud9600))
+        XCTAssertFalse(caps.supports(.keyWordCheckOff))
+        XCTAssertTrue(caps.quirks.skipBaud9600)
+        XCTAssertTrue(caps.summary.contains("9600 baud"))
+        XCTAssertFalse(AdapterProfiler.fakesAcceptance(.isoBaud9600, "KBusBaud=9600 OK"))
+        XCTAssertFalse(AdapterProfiler.fakesAcceptance(.isoBaud9600, "OK"))
+    }
+
     func testFeatureMappingForFallbacks() {
         XCTAssertEqual(ELM327SessionManager.feature(for: "ATCRA 7EC"), .canReceiveAddress)
         XCTAssertEqual(ELM327SessionManager.feature(for: "AT IB 96"), .isoBaud9600)

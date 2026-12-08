@@ -160,8 +160,12 @@ public actor ELM327SessionManager {
             return report
         } catch {
             setState(.failed("\(error)"))
-            await channel.stop()
-            await transport.disconnect()
+            // The adapter is fine when only the vehicle did not answer: keep the link so the
+            // Raw Terminal and the K-Line probe can still talk to it.
+            if case SessionError.noVariantConnected = error {} else {
+                await channel.stop()
+                await transport.disconnect()
+            }
             throw error
         }
     }
@@ -270,6 +274,12 @@ public actor ELM327SessionManager {
                 return report
             }
             failures.append("• K-Line auto-probe: no combination answered \(probeConfig.probeRequest)")
+        }
+        if capabilities.quirks.skipBaud9600,
+           profile.connection.variants.contains(where: { v in v.setup.contains { ELMSettings.normalize($0.cmd) == "ATIB96" } }) {
+            failures.insert("• Your adapter (\(capabilities.banner.isEmpty ? "unknown" : capabilities.banner)) cannot switch "
+                            + "the K-Line to 9600 baud, which this vehicle needs. Use an adapter with a genuine ELM327 "
+                            + "or STN chip (for example OBDLink CX).", at: 0)
         }
         throw SessionError.noVariantConnected(failures)
     }
