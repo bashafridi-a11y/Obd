@@ -952,7 +952,9 @@ public actor ELM327SessionManager {
         busSessionValid = false
         settings = ELMSettings()
         // The poll loop notices via ChannelError.transportClosed and runs recovery.
-        if pollTask == nil, state != .disconnected { setState(.failed("Adapter disconnected")) }
+        if pollTask == nil, state != .disconnected {
+            setState(.failed("Adapter disconnected" + (reason.map { " (\($0))" } ?? "")))
+        }
     }
 
     // MARK: Helpers
