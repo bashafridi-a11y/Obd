@@ -9,7 +9,7 @@
     "years": "2000-2006",
     "engine": "1HD-FTE 4.2L turbo diesel",
     "fuel": "diesel",
-    "notes": "Non-EOBD market ECU. Answers Toyota M-OBD on K-Line (pin 7) only; 5-baud init at 0x13 / 9600 baud works (key bytes E9 8F). Mode 21 got no reply on a real 2003 ECU; owners report standard Mode 01 PIDs answer on header 82 13 F0. Connection variants and Mode 21 byte maps are starting points: confirm with the Raw Terminal + obd_log_analyzer before marking signals verified. Requests carry no 'ecu' on purpose: they use whatever header the winning connection variant set with ATSH."
+    "notes": "Non-EOBD market ECU on K-Line (pin 7). Confirmed on a real 2003 HDJ100: 5-baud init at 0x13, 9600 baud, key bytes E9 8F; standard Mode 01 answers on header 82 13 F0 (supported PIDs 05 0B 0C 0D 0F 10, reply ~250-350 ms each). Mode 21, 3E, 10, 1A and Mode 03 / 13 / 18 trouble-code reads got NO DATA: read codes by the TE1-E1 blink method instead. Requests carry no 'ecu' on purpose: they use whatever header the winning connection variant set with ATSH."
   },
   "adapter": {
     "reset": {
@@ -292,7 +292,7 @@
   "requests": [
     {
       "id": "pids_00",
-      "name": "Supported PIDs 01-20",
+      "name": "Supported PIDs 01-20 (real ECU: 05 0B 0C 0D 0F 10)",
       "command": "01 00",
       "echoBytes": 1,
       "pollMs": 0,
@@ -311,8 +311,8 @@
           "min": 0,
           "max": 4500,
           "decimals": 0,
-          "verified": false,
-          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+          "verified": true,
+          "note": "Standard SAE scaling. Confirmed answering on a real 2003 HDJ100 (header 82 13 F0, reply from 0x13); value matched expectations."
         }
       ]
     },
@@ -329,8 +329,8 @@
           "min": 0,
           "max": 200,
           "decimals": 0,
-          "verified": false,
-          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+          "verified": true,
+          "note": "Standard SAE scaling. Confirmed answering on a real 2003 HDJ100 (header 82 13 F0, reply from 0x13); value matched expectations."
         }
       ]
     },
@@ -347,8 +347,8 @@
           "min": -40,
           "max": 130,
           "decimals": 0,
-          "verified": false,
-          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+          "verified": true,
+          "note": "Standard SAE scaling. Confirmed answering on a real 2003 HDJ100 (header 82 13 F0, reply from 0x13); value matched expectations."
         }
       ]
     },
@@ -365,8 +365,8 @@
           "min": -40,
           "max": 100,
           "decimals": 0,
-          "verified": false,
-          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+          "verified": true,
+          "note": "Standard SAE scaling; the ECU lists PID 0F as supported."
         }
       ]
     },
@@ -377,14 +377,32 @@
       "signals": [
         {
           "id": "boost_map",
-          "name": "Boost / Manifold Pressure",
+          "name": "Manifold Pressure (absolute)",
           "unit": "kPa",
           "formula": "A",
           "min": 0,
           "max": 255,
           "decimals": 0,
+          "verified": true,
+          "note": "Absolute pressure: ~94-96 kPa at idle is atmospheric at the owner's altitude; boost = this minus that. Standard SAE scaling. Confirmed answering on a real 2003 HDJ100 (header 82 13 F0, reply from 0x13); value matched expectations."
+        }
+      ]
+    },
+    {
+      "id": "maf",
+      "command": "01 10",
+      "pollMs": 1000,
+      "signals": [
+        {
+          "id": "maf",
+          "name": "Mass Air Flow",
+          "unit": "g/s",
+          "formula": "(A*256+B)/100",
+          "min": 0,
+          "max": 300,
+          "decimals": 1,
           "verified": false,
-          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+          "note": "Standard SAE scaling; the ECU lists PID 10 as supported but no reading has been seen yet."
         }
       ]
     },

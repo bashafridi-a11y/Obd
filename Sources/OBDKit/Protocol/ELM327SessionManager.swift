@@ -742,6 +742,7 @@ public actor ELM327SessionManager {
             try await self.ensureBusSession()
             var codes: [DiagnosticTroubleCode] = []
             var lastError: Error?
+            var allUnsupported = true
             // Operations for the same ECU are alternatives: first one that works wins.
             for ecuKey in Self.orderedUnique(ops.map { $0.ecu ?? "" }) {
                 for op in ops where (op.ecu ?? "") == ecuKey {
@@ -752,8 +753,16 @@ public actor ELM327SessionManager {
                         break
                     } catch {
                         lastError = error
+                        if let e = error as? SessionError, Self.isUnsupportedReply(e) {} else { allUnsupported = false }
                     }
                 }
+            }
+            if codes.isEmpty, lastError != nil, allUnsupported {
+                throw SessionError.unsupportedOperation(
+                    "The engine computer did not answer any trouble-code request ("
+                    + ops.map(\.command).joined(separator: ", ")
+                    + "). It is connected, but it does not report codes over OBD; on older Toyotas use the "
+                    + "check-engine-light blink codes (bridge TE1 and E1 in the diagnostic box) instead.")
             }
             if codes.isEmpty, let lastError { throw lastError }
             return codes

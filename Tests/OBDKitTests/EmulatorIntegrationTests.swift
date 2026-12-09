@@ -121,8 +121,13 @@ final class EmulatorIntegrationTests: XCTestCase {
         XCTAssert((700...1400).contains(v.value), "rpm \(v.value)")
         let ect = try await s.read(requestID: "ect")
         XCTAssertEqual(ect.first?.value, 84)
-        let dtcs = try await s.readDTCs()
-        XCTAssertEqual(dtcs.map(\.code), ["P0110"])
+        // The real ECU answers no trouble-code service: the user gets the blink-code hint.
+        do {
+            _ = try await s.readDTCs()
+            XCTFail("expected an unsupported error")
+        } catch let SessionError.unsupportedOperation(msg) {
+            XCTAssertTrue(msg.contains("TE1"), msg)
+        }
         await s.disconnect()
         _ = emu
     }
