@@ -37,7 +37,10 @@ public enum TransportError: Error, Sendable, Equatable, CustomStringConvertible 
     public var description: String {
         switch self {
         case .notConnected: return "Adapter not connected"
-        case .connectTimeout: return "Timed out connecting to adapter"
+        case .connectTimeout:
+            return "Timed out connecting to the adapter. Check that the adapter has power, the iPhone is on its Wi-Fi, "
+                + "Host is the adapter's address (the Router address in the iPhone's Wi-Fi details), and Local Network "
+                + "is on for this app (Settings → Privacy & Security → Local Network)."
         case .connectionFailed(let s): return "Connection failed: \(s)"
         case .writeFailed(let s): return "Write failed: \(s)"
         case .bluetoothUnavailable(let s): return "Bluetooth unavailable: \(s)"
