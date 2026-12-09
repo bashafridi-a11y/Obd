@@ -71,6 +71,14 @@ public struct SettingsView: View {
                     ConnectButton(model: model)
                 }
 
+                Section("CarPlay") {
+                    NavigationLink {
+                        CarPlayGaugesView(model: model)
+                    } label: {
+                        LabeledContent("CarPlay gauges", value: "\(model.layout.carPlaySignalIDs.count) shown")
+                    }
+                }
+
                 AISettingsSection(ai: model.ai)
 
                 Section("Units") {

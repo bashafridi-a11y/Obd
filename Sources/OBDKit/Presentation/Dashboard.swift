@@ -113,18 +113,72 @@ public enum GaugeCatalog {
 
 /// User-arranged gauge pages, persisted per profile.
 public struct DashboardLayout: Codable, Sendable, Equatable {
+    /// CarPlay shows at most this many gauges: a glanceable list, not a full dashboard.
+    public static let carPlayLimit = 8
+
     public var profileID: String
     public var pages: [[String]]
     public var styleOverrides: [String: GaugeSpec.Style] = [:]
+    /// Gauges chosen for CarPlay, in order. Empty means "follow the first dashboard page".
+    public var carPlay: [String] = []
 
-    public init(profileID: String, pages: [[String]], styleOverrides: [String: GaugeSpec.Style] = [:]) {
+    public init(profileID: String, pages: [[String]], styleOverrides: [String: GaugeSpec.Style] = [:],
+                carPlay: [String] = []) {
         self.profileID = profileID; self.pages = pages; self.styleOverrides = styleOverrides
+        self.carPlay = carPlay
     }
 
-    /// Every signal shown on any page, in display order (drives what gets polled).
+    // Keys added later are optional, so layouts saved by older builds still load.
+    enum CodingKeys: String, CodingKey { case profileID, pages, styleOverrides, carPlay }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        profileID = try c.decode(String.self, forKey: .profileID)
+        pages = try c.decode([[String]].self, forKey: .pages)
+        styleOverrides = try c.decodeIfPresent([String: GaugeSpec.Style].self, forKey: .styleOverrides) ?? [:]
+        carPlay = try c.decodeIfPresent([String].self, forKey: .carPlay) ?? []
+    }
+
+    /// What CarPlay shows: the custom choice, or else the first page.
+    public var carPlaySignalIDs: [String] {
+        Array((carPlay.isEmpty ? (pages.first ?? []) : carPlay).prefix(Self.carPlayLimit))
+    }
+
+    /// Every signal shown on any page or on CarPlay, in display order (drives what gets polled).
     public var allSignalIDs: [String] {
         var seen = Set<String>()
-        return pages.flatMap { $0 }.filter { seen.insert($0).inserted }
+        return (pages.flatMap { $0 } + carPlay).filter { seen.insert($0).inserted }
+    }
+
+    /// Adds or removes a CarPlay gauge. Starting from "follow page 1", the first edit copies
+    /// that page so the user edits what they already see. Returns false when the list is full.
+    @discardableResult
+    public mutating func toggleCarPlay(_ id: String) -> Bool {
+        if carPlay.isEmpty { carPlay = carPlaySignalIDs }
+        if let i = carPlay.firstIndex(of: id) {
+            carPlay.remove(at: i)
+            return true
+        }
+        guard carPlay.count < Self.carPlayLimit else { return false }
+        carPlay.append(id)
+        return true
+    }
+
+    public mutating func moveCarPlay(from: IndexSet, to: Int) {
+        if carPlay.isEmpty { carPlay = carPlaySignalIDs }
+        let moving = from.sorted().map { carPlay[$0] }
+        for i in from.sorted(by: >) { carPlay.remove(at: i) }
+        let dest = to - from.filter { $0 < to }.count
+        carPlay.insert(contentsOf: moving, at: Swift.max(0, Swift.min(dest, carPlay.count)))
+    }
+
+    /// Drops ids the profile no longer defines (signals get renamed between profile versions).
+    public func pruned(keeping valid: Set<String>) -> DashboardLayout {
+        var l = self
+        l.pages = pages.map { $0.filter(valid.contains) }
+        l.carPlay = carPlay.filter(valid.contains)
+        l.styleOverrides = styleOverrides.filter { valid.contains($0.key) }
+        return l
     }
 
     public mutating func toggle(_ id: String, page: Int = 0) {

@@ -201,4 +201,24 @@ final class PresentationTests: XCTestCase {
         XCTAssertTrue(TransportAddress.explain(posixCode: 50, host: "192.168.0.10", port: 35000)!.contains("WiFi_OBDII"))
         XCTAssertNil(TransportAddress.explain(posixCode: 1, host: "x", port: 1))
     }
+
+    func testCarPlayGaugesFollowPageOneUntilCustomised() throws {
+        var l = DashboardLayout(profileID: "x", pages: [["rpm", "speed", "ect"]])
+        XCTAssertEqual(l.carPlaySignalIDs, ["rpm", "speed", "ect"])
+        XCTAssertTrue(l.toggleCarPlay("speed"))           // first edit copies page 1, then removes
+        XCTAssertEqual(l.carPlay, ["rpm", "ect"])
+        XCTAssertTrue(l.toggleCarPlay("boost"))
+        l.moveCarPlay(from: [2], to: 0)
+        XCTAssertEqual(l.carPlaySignalIDs, ["boost", "rpm", "ect"])
+        XCTAssertEqual(l.allSignalIDs, ["rpm", "speed", "ect", "boost"])   // CarPlay-only gauges get polled
+        for i in 0..<10 { l.toggleCarPlay("g\(i)") }
+        XCTAssertEqual(l.carPlay.count, DashboardLayout.carPlayLimit)
+        XCTAssertFalse(l.toggleCarPlay("one_more"))
+
+        // Old saved layouts (no carPlay key) still decode; renamed signals are pruned.
+        let old = #"{"profileID":"x","pages":[["engine_rpm","injection_volume"]],"styleOverrides":{}}"#
+        let decoded = try JSONDecoder().decode(DashboardLayout.self, from: Data(old.utf8))
+        XCTAssertEqual(decoded.carPlay, [])
+        XCTAssertEqual(decoded.pruned(keeping: ["engine_rpm"]).pages, [["engine_rpm"]])
+    }
 }

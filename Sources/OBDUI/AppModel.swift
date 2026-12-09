@@ -529,9 +529,11 @@ public final class AppModel: ObservableObject {
     }
 
     private static func loadLayout(_ p: VehicleProfile, defaults: UserDefaults) -> DashboardLayout {
+        let valid = Set(GaugeCatalog.specs(for: p).map(\.id))
         if let d = defaults.data(forKey: "layout." + p.id),
-           let l = try? JSONDecoder().decode(DashboardLayout.self, from: d), !l.allSignalIDs.isEmpty {
-            return l
+           let saved = try? JSONDecoder().decode(DashboardLayout.self, from: d) {
+            let l = saved.pruned(keeping: valid)
+            if !(l.pages.first ?? []).isEmpty { return l }
         }
         return GaugeCatalog.defaultLayout(for: p)
     }

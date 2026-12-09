@@ -9,7 +9,7 @@ Toyota K-Line M-OBD, standard OBD-II, and EV UDS.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ DashboardUI (Phase 2b)  SwiftUI gauges · Raw Terminal · Sniffer · DTC · Trip │
-│                         CarPlay scene (CPListTemplate / CPInformationTemplate)│
+│                         CarPlay scene (CPListTemplate / CPTabBarTemplate)     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ Diagnostics             OBD2Services (supported PIDs, readiness, freeze frame,│
 │                         VIN/CalID/CVN, Mode 06) · FuelEconomy · TripComputer │
@@ -230,10 +230,14 @@ The UI is split so most of it is testable without a Mac:
 * `App/` + `project.yml`: the iOS app target (`xcodegen generate`).
 
 CarPlay only allows Apple's templates, and driving-task apps only list, grid, information, tab bar,
-alert and action sheet. The car screen gets a tab bar: **Live** (`CPInformationTemplate` with the
-first dashboard page as text, refreshed once a second, plus connect/disconnect) and **Codes**
+alert and action sheet. The car screen gets a tab bar: **Live** (`CPListTemplate`: one row per gauge
+with a rendered mini-dial image and the value, refreshed once a second, plus economy, connect/disconnect
+and **Choose gauges**) and **Codes**
 (`CPListTemplate`, read DTCs). Gauge alarms show as `CPAlertTemplate`, at most once a minute per
-signal. Clearing codes, the terminal and the sniffer stay on the phone. The entitlement
+signal. The CarPlay gauges are customisable: `DashboardLayout.carPlay` holds up to 8 signal ids
+(empty = follow the first dashboard page). They are chosen and reordered on the phone (Settings →
+CarPlay gauges) or shown/hidden on CarPlay itself, and CarPlay-only gauges are polled too.
+Clearing codes, the terminal and the sniffer stay on the phone. The entitlement
 `com.apple.developer.carplay-driving-task` has to be requested from Apple. Until it is granted the app is
 signed with the empty `App/OBD.entitlements`; afterwards point `CODE_SIGN_ENTITLEMENTS` in `project.yml`
 at `App/OBD-CarPlay.entitlements`.

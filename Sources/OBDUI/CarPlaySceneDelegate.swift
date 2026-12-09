@@ -5,9 +5,11 @@ import UIKit
 import OBDKit
 
 /// CarPlay "driving task" scene. Driving-task apps may only use list, grid, information,
-/// tab bar, alert and action-sheet templates, so the CarPlay UI is a glanceable read-out:
-/// a Live tab with the first dashboard page as text, and a Codes tab that can read DTCs.
-/// Clearing codes and the terminal/sniffer stay on the phone on purpose.
+/// tab bar, alert and action-sheet templates (no custom drawing), so each gauge is a list
+/// row with a rendered mini-dial image and the live value. The gauges are the user's
+/// CarPlay selection (Settings → CarPlay gauges, or "Choose gauges" on CarPlay itself),
+/// falling back to the first dashboard page. A Codes tab reads DTCs. Clearing codes and
+/// the terminal/sniffer stay on the phone on purpose.
 ///
 /// Info.plist: declare this class for `CPTemplateApplicationSceneSessionRoleApplication`
 /// as `OBDUI.CarPlaySceneDelegate`; entitlement `com.apple.developer.carplay-driving-task`.
@@ -16,9 +18,13 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
     private var cancellables = Set<AnyCancellable>()
     private var model: AppModel { AppModel.shared }
 
-    private let live = CPInformationTemplate(title: "Live", layout: .twoColumn, items: [], actions: [])
+    private let live = CPListTemplate(title: "Live", sections: [])
+    private var gaugeItems: [String: CPListItem] = [:]
+    private var shownIDs: [String] = []
+    private var economyItem: CPListItem?
+    private let statusItem = CPListItem(text: "Connect", detailText: nil)
+    private var picker: CPListTemplate?
     private let codes = CPListTemplate(title: "Codes", sections: [])
-    private var actionTitle = ""
     private var lastAlertAt: [String: Date] = [:]
 
     public func templateApplicationScene(_ templateApplicationScene: CPTemplateApplicationScene,
@@ -46,6 +52,14 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
             .receive(on: RunLoop.main)
             .sink { [weak self] in self?.refreshCodes() }
             .store(in: &cancellables)
+        model.$layout.map { _ in () }
+            .receive(on: RunLoop.main)
+            .sink { [weak self] in
+                guard let self else { return }
+                self.refreshLive()
+                self.picker?.updateSections(self.pickerSections())
+            }
+            .store(in: &cancellables)
         model.$lastWarning.compactMap { $0 }
             .receive(on: RunLoop.main)
             .sink { [weak self] w in self?.showWarning(w) }
@@ -55,33 +69,104 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
     public func templateApplicationScene(_ templateApplicationScene: CPTemplateApplicationScene,
                                          didDisconnectInterfaceController interfaceController: CPInterfaceController) {
         cancellables.removeAll()
+        shownIDs = []
+        picker = nil
         self.interfaceController = nil
     }
 
     // MARK: Live
 
     private func refreshLive() {
-        let ids = model.layout.pages.first ?? []
-        var items = ids.prefix(8).compactMap { id -> CPInformationItem? in
-            guard let spec = model.specs[id] else { return nil }
-            return CPInformationItem(title: spec.name, detail: model.formatted(id))
+        let ids = model.layout.carPlaySignalIDs.filter { model.specs[$0] != nil }
+        let economy = model.instantLitresPer100km
+        if ids != shownIDs || (economy != nil) != (economyItem != nil) {
+            rebuildLive(ids, economy: economy != nil)
         }
-        if let l100 = model.instantLitresPer100km {
-            items.append(CPInformationItem(title: "Economy", detail: model.converter.format(l100, unit: "L/100km", decimals: 1)))
+        for id in ids {
+            guard let item = gaugeItems[id], let spec = model.spec(id) else { continue }
+            let reading = model.dashboard.readings[id]
+            item.setDetailText(model.formatted(id) + (reading.map { spec.isWarning($0.value) } == true ? "  ⚠︎" : ""))
+            item.setImage(GaugeImage.render(spec: spec, value: reading?.value))
         }
-        items.append(CPInformationItem(title: "Status", detail: model.activity ?? model.state.displayText))
-        live.items = items
+        if let economy, let item = economyItem {
+            item.setDetailText(model.converter.format(economy, unit: "L/100km", decimals: 1))
+        }
+        statusItem.setText(model.session == nil ? "Connect" : "Disconnect")
+        statusItem.setDetailText(model.activity ?? model.state.displayText)
+    }
 
-        let title = model.session == nil ? "Connect" : "Disconnect"
-        if title != actionTitle {
-            actionTitle = title
-            live.actions = [CPTextButton(title: title, textStyle: model.session == nil ? .confirm : .normal) { [weak self] _ in
-                guard let self else { return }
-                Task { @MainActor in
-                    if self.model.session == nil { await self.model.connect() } else { await self.model.disconnect() }
-                }
-            }]
+    private func rebuildLive(_ ids: [String], economy: Bool) {
+        shownIDs = ids
+        gaugeItems = [:]
+        let rows: [CPListItem] = ids.compactMap { id in
+            guard let spec = model.spec(id) else { return nil }
+            let item = CPListItem(text: spec.name, detailText: "—",
+                                  image: GaugeImage.render(spec: spec, value: nil))
+            gaugeItems[id] = item
+            return item
         }
+        var more: [CPListItem] = []
+        if economy {
+            let e = CPListItem(text: "Economy", detailText: "—", image: UIImage(systemName: "fuelpump"))
+            economyItem = e
+            more.append(e)
+        } else {
+            economyItem = nil
+        }
+        let choose = CPListItem(text: "Choose gauges", detailText: "\(ids.count) of \(DashboardLayout.carPlayLimit) shown",
+                                image: UIImage(systemName: "slider.horizontal.3"))
+        choose.accessoryType = .disclosureIndicator
+        choose.handler = { [weak self] _, completion in
+            self?.showPicker()
+            completion()
+        }
+        statusItem.handler = { [weak self] _, completion in
+            guard let self else { completion(); return }
+            Task { @MainActor in
+                if self.model.session == nil { await self.model.connect() } else { await self.model.disconnect() }
+                completion()
+            }
+        }
+        live.updateSections([
+            CPListSection(items: rows.isEmpty ? [CPListItem(text: "No gauges chosen", detailText: "Tap Choose gauges")] : rows),
+            CPListSection(items: more + [statusItem, choose]),
+        ])
+    }
+
+    // MARK: Gauge picker
+
+    private func showPicker() {
+        let t = CPListTemplate(title: "Choose gauges", sections: pickerSections())
+        picker = t
+        interfaceController?.pushTemplate(t, animated: true, completion: nil)
+    }
+
+    private func pickerSections() -> [CPListSection] {
+        let chosen = model.layout.carPlaySignalIDs
+        let items = model.allSpecs.map { spec -> CPListItem in
+            let on = chosen.contains(spec.id)
+            let item = CPListItem(text: spec.name,
+                                  detailText: on ? "Shown (\((chosen.firstIndex(of: spec.id) ?? 0) + 1))" : nil,
+                                  image: UIImage(systemName: on ? "checkmark.circle.fill" : "circle"))
+            item.handler = { [weak self] _, completion in
+                guard let self else { completion(); return }
+                var l = self.model.layout
+                if !l.toggleCarPlay(spec.id) {
+                    self.showNotice("Up to \(DashboardLayout.carPlayLimit) gauges fit on CarPlay. Remove one first.")
+                }
+                self.model.layout = l
+                completion()
+            }
+            return item
+        }
+        return [CPListSection(items: items, header: "Tap to show or hide. Reorder on the phone in Settings.",
+                              sectionIndexTitle: nil)]
+    }
+
+    private func showNotice(_ text: String) {
+        guard let ic = interfaceController else { return }
+        let ok = CPAlertAction(title: "OK", style: .default) { [weak ic] _ in ic?.dismissTemplate(animated: true, completion: nil) }
+        ic.presentTemplate(CPAlertTemplate(titleVariants: [text], actions: [ok]), animated: true, completion: nil)
     }
 
     // MARK: Codes
@@ -120,6 +205,31 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
         let alert = CPAlertTemplate(titleVariants: [w.text, w.name], actions: [ok])
         if ic.presentedTemplate != nil { ic.dismissTemplate(animated: false, completion: nil) }
         ic.presentTemplate(alert, animated: true, completion: nil)
+    }
+}
+
+/// Mini-dial for a CarPlay list row: a 270° track with the value arc, red when warning.
+enum GaugeImage {
+    static func render(spec: GaugeSpec, value: Double?) -> UIImage {
+        let size = CPListItem.maximumImageSize
+        let side = min(size.width, size.height)
+        return UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { ctx in
+            let c = ctx.cgContext
+            let center = CGPoint(x: side / 2, y: side / 2)
+            let radius = side / 2 - side * 0.12
+            let start = CGFloat.pi * 0.75, sweep = CGFloat.pi * 1.5
+            c.setLineWidth(side * 0.14)
+            c.setLineCap(.round)
+            c.setStrokeColor(UIColor.systemGray.withAlphaComponent(0.45).cgColor)
+            c.addArc(center: center, radius: radius, startAngle: start, endAngle: start + sweep, clockwise: false)
+            c.strokePath()
+            guard let value else { return }
+            let f = CGFloat(spec.fraction(value))
+            let color: UIColor = spec.isWarning(value) ? .systemRed : (f > 0.85 ? .systemOrange : .systemGreen)
+            c.setStrokeColor(color.cgColor)
+            c.addArc(center: center, radius: radius, startAngle: start, endAngle: start + max(0.02, sweep * f), clockwise: false)
+            c.strokePath()
+        }
     }
 }
 #endif
