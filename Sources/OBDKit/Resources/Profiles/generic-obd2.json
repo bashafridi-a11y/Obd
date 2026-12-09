@@ -5,9 +5,9 @@
   "family": "obd2",
   "vehicle": {
     "make": "Generic",
-    "model": "Any 1996+ OBD-II / 2001+ EOBD petrol, 2004+ EOBD diesel",
+    "model": "Any 1996+ OBD-II / 2001+ EOBD petrol, 2004+ EOBD diesel, and the engine side of hybrids (Toyota, Lexus, Nissan, Suzuki, Honda, Mazda, Subaru, Mitsubishi, Chinese brands...)",
     "fuel": "other",
-    "notes": "SAE J1979 Mode 01 formulas; these are standardised and marked verified."
+    "notes": "SAE J1979 Mode 01 formulas; these are standardised and marked verified. Standard PIDs work on every brand; a car answers only the PIDs it lists in 01 00/20/40/... Hybrid PID 5B and odometer A6 exist only on newer cars. Manufacturer data (EV/hybrid battery cells, gearbox, ABS) needs a brand profile."
   },
   "adapter": {
     "reset": {
@@ -533,6 +533,41 @@
           "min": 0,
           "max": 100,
           "decimals": 2,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hybrid_batt",
+      "name": "Hybrid battery pack remaining life",
+      "command": "01 5B",
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "hybrid_battery_life",
+          "name": "Hybrid Battery Remaining Life",
+          "unit": "%",
+          "formula": "A*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "odometer",
+      "command": "01 A6",
+      "pollMs": 30000,
+      "signals": [
+        {
+          "id": "odometer",
+          "name": "Odometer",
+          "unit": "km",
+          "formula": "u32(0)/10",
+          "min": 0,
+          "max": 999999,
+          "decimals": 1,
           "verified": true
         }
       ]

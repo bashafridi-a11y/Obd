@@ -78,6 +78,10 @@ public struct DiagnosticsView: View {
                     if let info = model.vehicleInfo {
                         Section("Vehicle") {
                             LabeledContent("VIN", value: info.vin ?? "—")
+                            if let vin = info.vin {
+                                let d = VINDecoder.decode(vin)
+                                if !d.text.isEmpty { LabeledContent("Vehicle", value: d.text) }
+                            }
                             ForEach(info.calibrationIDs, id: \.self) { LabeledContent("Calibration ID", value: $0) }
                             ForEach(info.ecuNames.sorted(by: { $0.key < $1.key }), id: \.key) { LabeledContent("ECU \($0.key)", value: $0.value) }
                         }

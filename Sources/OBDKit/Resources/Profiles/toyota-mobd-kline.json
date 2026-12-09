@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "id": "toyota-mobd-kline",
+  "name": "Toyota pre-OBD2 K-Line (M-OBD: Hilux, Prado, Land Cruiser, HiAce...)",
+  "family": "toyota_mobd",
+  "vehicle": {
+    "make": "Toyota",
+    "model": "Non-EOBD market Toyotas with the K-Line on pin 7, about 1996-2008",
+    "fuel": "other",
+    "notes": "Built from the setup confirmed on a 2003 Land Cruiser 100 1HD-FTE: 5-baud init at 0x13, 9600 baud, standard Mode 01 on header 82 13 F0. Other Toyota M-OBD engines are expected to answer the same way but are not confirmed: signals start unverified, and the K-Line auto-probe searches further if the first setup fails."
+  },
+  "adapter": {
+    "reset": {
+      "cmd": "ATZ",
+      "expect": "ELM",
+      "timeoutMs": 3000,
+      "delayAfterMs": 300
+    },
+    "commands": [
+      {
+        "cmd": "ATE0",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATL0",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATS0",
+        "expect": "OK",
+        "optional": true,
+        "note": "Spaces off; parser accepts both forms, so clones without ATS0 still work."
+      },
+      {
+        "cmd": "ATH1",
+        "expect": "OK",
+        "note": "Headers on: the parser verifies source address and the K-Line checksum."
+      },
+      {
+        "cmd": "ATAT1",
+        "expect": "OK",
+        "optional": true
+      }
+    ]
+  },
+  "connection": {
+    "variants": [
+      {
+        "name": "KWP2000 5-baud @0x13, 9600 baud, header 82 13 F0, standard OBD (owners' setting)",
+        "protocol": "4",
+        "setup": [
+          {
+            "cmd": "ATSP4",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB96",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIIA13",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 82 13 F0",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "01 00"
+      },
+      {
+        "name": "KWP2000 5-baud @0x13, 9600 baud, header 81 13 F1",
+        "protocol": "4",
+        "setup": [
+          {
+            "cmd": "ATSP4",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB96",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIIA13",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 81 13 F1",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "blk01"
+      },
+      {
+        "name": "KWP2000 5-baud @0x10, 9600 baud, header 82 13 F0",
+        "protocol": "4",
+        "setup": [
+          {
+            "cmd": "ATSP4",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB96",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIIA10",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 82 13 F0",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "blk01"
+      },
+      {
+        "name": "ISO 9141-2 5-baud @0x13, 9600 baud, header 68 6A F1",
+        "protocol": "3",
+        "setup": [
+          {
+            "cmd": "ATSP3",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB96",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIIA13",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 68 6A F1",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "blk01"
+      },
+      {
+        "name": "KWP2000 fast init, 10400 baud, header 81 13 F1 (newer K-Line Toyotas)",
+        "protocol": "5",
+        "setup": [
+          {
+            "cmd": "ATSP5",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB10",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 81 13 F1",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
+          }
+        ],
+        "busInit": {
+          "cmd": "ATFI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "blk01"
+      }
+    ]
+  },
+  "timing": {
+    "defaultTimeoutMs": 2500,
+    "interRequestDelayMs": 60,
+    "maxConsecutiveFailures": 3,
+    "reinitBackoffMs": [
+      1500,
+      4000,
+      10000
+    ]
+  },
+  "keepAlive": {
+    "mode": "app",
+    "command": "3E 01",
+    "intervalMs": 250,
+    "idleThresholdMs": 1500,
+    "acceptNoData": true,
+    "adapterWakeupMessage": "81 13 F1 3E",
+    "adapterWakeupPeriod": "4B"
+  },
+  "requests": [
+    {
+      "id": "pids_00",
+      "name": "Supported PIDs 01-20 (real ECU: 05 0B 0C 0D 0F 10)",
+      "command": "01 00",
+      "echoBytes": 1,
+      "pollMs": 0,
+      "signals": []
+    },
+    {
+      "id": "rpm",
+      "command": "01 0C",
+      "pollMs": 250,
+      "signals": [
+        {
+          "id": "engine_rpm",
+          "name": "Engine Speed",
+          "unit": "rpm",
+          "formula": "(A*256+B)/4",
+          "min": 0,
+          "max": 4500,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        }
+      ]
+    },
+    {
+      "id": "vss",
+      "command": "01 0D",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "vehicle_speed",
+          "name": "Vehicle Speed",
+          "unit": "km/h",
+          "formula": "A",
+          "min": 0,
+          "max": 200,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        }
+      ]
+    },
+    {
+      "id": "ect",
+      "command": "01 05",
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "coolant_temp",
+          "name": "Coolant Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 130,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        }
+      ]
+    },
+    {
+      "id": "iat",
+      "command": "01 0F",
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "intake_air_temp",
+          "name": "Intake Air Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 100,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "command": "01 0B",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "boost_map",
+          "name": "Manifold Pressure (absolute)",
+          "unit": "kPa",
+          "formula": "A",
+          "min": 0,
+          "max": 255,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        }
+      ]
+    },
+    {
+      "id": "maf",
+      "command": "01 10",
+      "pollMs": 1000,
+      "signals": [
+        {
+          "id": "maf",
+          "name": "Mass Air Flow",
+          "unit": "g/s",
+          "formula": "(A*256+B)/100",
+          "min": 0,
+          "max": 300,
+          "decimals": 1,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        }
+      ]
+    },
+    {
+      "id": "blk01",
+      "name": "Toyota Mode 21 block 01 (engine live data) (not polled: no reply seen on a real 2003 ECU)",
+      "command": "21 01",
+      "echoBytes": 1,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "m21_engine_rpm",
+          "name": "Engine Speed (Toyota block)",
+          "unit": "rpm",
+          "formula": "u16(0)/4",
+          "min": 0,
+          "max": 4500,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_coolant_temp",
+          "name": "Coolant Temperature (Toyota block)",
+          "unit": "°C",
+          "formula": "C-40",
+          "min": -40,
+          "max": 130,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_intake_air_temp",
+          "name": "Intake Air Temperature (Toyota block)",
+          "unit": "°C",
+          "formula": "D-40",
+          "min": -40,
+          "max": 100,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_boost_map",
+          "name": "Boost / Manifold Pressure (Toyota block)",
+          "unit": "kPa",
+          "formula": "E",
+          "min": 0,
+          "max": 255,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_vehicle_speed",
+          "name": "Vehicle Speed (Toyota block)",
+          "unit": "km/h",
+          "formula": "F",
+          "min": 0,
+          "max": 200,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_accel_pedal",
+          "name": "Accelerator Pedal Position (Toyota block)",
+          "unit": "%",
+          "formula": "G*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_battery_voltage",
+          "name": "Battery Voltage (Toyota block)",
+          "unit": "V",
+          "formula": "H/10",
+          "min": 8,
+          "max": 16,
+          "decimals": 1,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        }
+      ]
+    },
+    {
+      "id": "blk02",
+      "name": "Toyota Mode 21 block 02 (injection) (not polled: no reply seen on a real 2003 ECU)",
+      "command": "21 02",
+      "echoBytes": 1,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "m21_injection_volume",
+          "name": "Injection Volume (Toyota block)",
+          "unit": "mm³/st",
+          "formula": "u16(0)/100",
+          "min": 0,
+          "max": 100,
+          "decimals": 2,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_spill_valve_duty",
+          "name": "Spill Control Valve (Toyota block)",
+          "unit": "°CA",
+          "formula": "s16(2)/100",
+          "min": -20,
+          "max": 20,
+          "decimals": 2,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_tcv_duty",
+          "name": "Timing Control Valve Duty (Toyota block)",
+          "unit": "%",
+          "formula": "E*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        },
+        {
+          "id": "m21_injection_timing",
+          "name": "Injection Timing (Toyota block)",
+          "unit": "°CA",
+          "formula": "s8(F)/2",
+          "min": -20,
+          "max": 30,
+          "decimals": 1,
+          "verified": false,
+          "note": "Standard SAE scaling; confirmed on a 2003 Land Cruiser 100 only."
+        }
+      ]
+    },
+    {
+      "id": "blk03",
+      "name": "Toyota Mode 21 block 03 (not polled: no reply seen on a real 2003 ECU)",
+      "command": "21 03",
+      "echoBytes": 1,
+      "pollMs": 0,
+      "signals": []
+    }
+  ],
+  "dtc": {
+    "read": [
+      {
+        "command": "03",
+        "format": "obd03",
+        "note": "Some K-Line Toyotas also answer the generic service."
+      },
+      {
+        "command": "13",
+        "format": "kwp13",
+        "note": "KWP2000 ReadDiagnosticTroubleCodes."
+      },
+      {
+        "command": "18 00 FF 00",
+        "format": "kwp18",
+        "note": "KWP2000 ReadDTCByStatus, all groups."
+      }
+    ],
+    "clear": [
+      {
+        "command": "04",
+        "format": "ack",
+        "note": "Generic clear (fallback)."
+      },
+      {
+        "command": "14 FF 00",
+        "format": "ack",
+        "note": "KWP2000 ClearDiagnosticInformation. Engine off, ignition on."
+      }
+    ]
+  },
+  "kLineProbe": {
+    "protocols": [
+      "4",
+      "3",
+      "5"
+    ],
+    "baudRates": [
+      "96",
+      "10"
+    ],
+    "initAddresses": [
+      "13",
+      "10",
+      "01"
+    ],
+    "headers": [
+      "82 13 F0",
+      "82 13 F1",
+      "81 13 F1",
+      "68 6A F1"
+    ],
+    "probeRequest": "01 00",
+    "expectResponse": "41 00",
+    "responseTimeout": "FF",
+    "settleMs": 400,
+    "initTimeoutMs": 12000
+  },
+  "ambientPressure": {
+    "source": "boost_map",
+    "idleBelowRpm": 1000
+  },
+  "derived": [
+    {
+      "id": "boost",
+      "name": "Boost",
+      "unit": "kPa",
+      "formula": "{boost_map}-{ambient_pressure}",
+      "min": 0,
+      "max": 150,
+      "decimals": 0,
+      "verified": false,
+      "note": "Manifold pressure minus outside air pressure, learned from the lowest idle reading after connecting. Reads ~0 at idle; the 1HD-FTE makes roughly 80-100 kPa (0.8-1.0 bar) at full load."
+    }
+  ],
+  "specialFunctions": [
+    {
+      "id": "tps_reset",
+      "name": "Throttle / accelerator position (TPS) reset",
+      "category": "Service resets",
+      "availability": "guide",
+      "summary": "This engine computer has no reset over the OBD port: on the confirmed Land Cruiser it answers only basic live data. Its learned idle and pedal values are cleared by cutting its power.",
+      "warnings": [
+        "Do this with the engine off and the key out.",
+        "Cutting power also erases stored trouble codes, the clock and radio presets. Read and note any codes first."
+      ],
+      "steps": [
+        "Turn the ignition off and remove the key.",
+        "Remove the EFI fuse from the fuse box under the bonnet (or disconnect the battery negative terminal).",
+        "Wait at least 60 seconds.",
+        "Refit the fuse (or reconnect the battery).",
+        "Start the engine without touching the accelerator.",
+        "Let it idle for about 5 minutes with the A/C, lights and other loads off, so it relearns idle.",
+        "Connect the app and check that idle RPM is steady."
+      ]
+    },
+    {
+      "id": "blink_codes",
+      "name": "Read trouble codes (blink codes)",
+      "category": "Trouble codes",
+      "availability": "guide",
+      "summary": "This engine computer does not report codes over OBD, so read them from the check-engine light.",
+      "warnings": [
+        "Only bridge the TE1 and E1 terminals. Bridging the wrong terminals can damage the engine computer."
+      ],
+      "steps": [
+        "Ignition off. Open the diagnostic box (DLC1) in the engine bay; the terminal names are printed inside the lid.",
+        "Bridge terminals TE1 and E1 with a short jumper wire.",
+        "Turn the ignition on without starting the engine.",
+        "Watch the check-engine light. A steady, even blink about 4 times a second means no codes are stored.",
+        "Otherwise it flashes two-digit codes: count the first group of flashes (tens), a short pause, then the second group (units). A longer pause separates codes, and the sequence repeats.",
+        "Write down every code, then turn the ignition off and remove the jumper.",
+        "Look the codes up in the factory repair manual for your engine."
+      ]
+    },
+    {
+      "id": "clear_memory",
+      "name": "Clear trouble codes",
+      "category": "Trouble codes",
+      "availability": "guide",
+      "summary": "Codes on this engine computer are cleared by cutting its power. Only clear them after the fault is repaired: clearing hides the fault, it does not fix it.",
+      "warnings": [
+        "This also resets learned idle values, the clock and radio presets."
+      ],
+      "steps": [
+        "Ignition off, key out.",
+        "Remove the EFI fuse (or disconnect the battery negative terminal) for at least 60 seconds.",
+        "Refit it, start the engine and let it idle for about 5 minutes.",
+        "Read the blink codes again to confirm they are cleared."
+      ]
+    },
+    {
+      "id": "abs_vsc",
+      "name": "ABS / VSC: codes, bleeding, steering angle",
+      "category": "Brakes and chassis",
+      "availability": "unavailable",
+      "summary": "These live in the ABS/VSC module, a separate computer the app cannot talk to yet. Only the engine computer is connected."
+    },
+    {
+      "id": "transmission",
+      "name": "Automatic transmission codes and learning",
+      "category": "Brakes and chassis",
+      "availability": "unavailable",
+      "summary": "The transmission computer is separate from the engine computer and is not reachable by the app yet."
+    },
+    {
+      "id": "srs",
+      "name": "Airbag (SRS) codes",
+      "category": "Brakes and chassis",
+      "availability": "unavailable",
+      "summary": "The airbag computer is separate and is not reachable by the app yet. Airbag work also needs the battery disconnected and should be left to a workshop."
+    }
+  ]
+}

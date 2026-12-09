@@ -78,4 +78,21 @@ final class ServicesTests: XCTestCase {
         // Every guide has steps; nothing else claims to be runnable.
         for f in fns where f.availability == .guide { XCTAssertFalse(f.steps?.isEmpty ?? true, f.id) }
     }
+
+    func testVINDecoderBrands() {
+        XCTAssertEqual(VINDecoder.decode("JTEBU11J105012345").manufacturer, "Toyota")
+        XCTAssertEqual(VINDecoder.decode("JTHBK1GG0D2012345").manufacturer, "Lexus")
+        XCTAssertEqual(VINDecoder.decode("JN1AZ0CP5BT012345").manufacturer, "Nissan")
+        XCTAssertEqual(VINDecoder.decode("MA3FZEB1S00123456").manufacturer, "Suzuki (Maruti, India)")
+        let byd = VINDecoder.decode("LGXCE4CB0N0012345")
+        XCTAssertEqual(byd.manufacturer, "BYD")
+        XCTAssertEqual(byd.country, "China")
+        XCTAssertEqual(VINDecoder.decode("JTEBU11J815012345").modelYear, 2001)   // '1' at position 10
+        XCTAssertNil(VINDecoder.decode("TOO-SHORT").manufacturer)
+    }
+
+    func testAllBundledProfilesLoad() throws {
+        let ids = Set(ProfileStore.bundledProfiles().map(\.id))
+        XCTAssertTrue(ids.isSuperset(of: ["generic-obd2", "toyota-lc100-1hdfte-mobd", "toyota-mobd-kline"]), "\(ids)")
+    }
 }
