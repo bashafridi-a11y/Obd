@@ -42,6 +42,11 @@ public struct DiagnosticsView: View {
                     } label: {
                         Label("Vehicle brain", systemImage: "brain")
                     }
+                    NavigationLink {
+                        VINDecoderView(model: model)
+                    } label: {
+                        Label("VIN decoder", systemImage: "barcode.viewfinder")
+                    }
                 }
 
                 Section("Stored codes (\(model.dtcs.count))") {

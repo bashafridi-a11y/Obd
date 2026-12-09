@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "id": "byd-ev",
+  "name": "BYD EV / DM-i (Atto 3, Yuan Plus, Dolphin, Seal, Sealion, Song, Tang, Han, Qin)",
+  "family": "uds_ev",
+  "vehicle": {
+    "make": "BYD",
+    "model": "Blade-battery EVs and DM-i/DM-p hybrids",
+    "fuel": "bev",
+    "notes": "BYD battery management answers UDS 22 on CAN 7E7 (replies 7EF), drive motor on 7E3/7EB, 12 V on 762, odometer on 743. Requests and byte positions come from the OBDb community signal sets for BYD, Atto 3 and Sealion 6 (github.com/OBDb, CC BY-SA 4.0), cross-checked against the community BYD-PID-list where they overlap. None is verified by this app yet: check each gauge against the dash (Vehicle brain learn mode can confirm them). Values are little-endian. Not every model answers every request; unanswered requests are dropped from polling. DM-i / DM-p hybrids: the petrol engine also answers standard OBD-II, use the Generic OBD-II profile for it."
+  },
+  "adapter": {
+    "reset": {
+      "cmd": "ATZ",
+      "expect": "ELM",
+      "timeoutMs": 3000,
+      "delayAfterMs": 300
+    },
+    "commands": [
+      {
+        "cmd": "ATE0",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATL0",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATS0",
+        "expect": "OK",
+        "note": "Spaces off: ~30% fewer bytes per multi-frame reply over BLE."
+      },
+      {
+        "cmd": "ATH1",
+        "expect": "OK",
+        "note": "Required: the ISO-TP assembler keys frames by CAN id and reads the PCI byte."
+      },
+      {
+        "cmd": "ATCAF1",
+        "expect": "OK"
+      }
+    ]
+  },
+  "connection": {
+    "variants": [
+      {
+        "name": "ISO 15765-4 CAN 11-bit 500 kbps",
+        "protocol": "6",
+        "setup": [
+          {
+            "cmd": "ATSP6",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATAT1",
+            "expect": "OK",
+            "optional": true
+          },
+          {
+            "cmd": "ATST32",
+            "expect": "OK",
+            "note": "200 ms response timeout; BMS replies typically arrive within 50 ms."
+          },
+          {
+            "cmd": "ATCFC1",
+            "expect": "OK",
+            "optional": true,
+            "note": "Adapter sends ISO-TP flow control automatically."
+          }
+        ],
+        "probe": "bms_soc"
+      }
+    ]
+  },
+  "timing": {
+    "defaultTimeoutMs": 1500,
+    "interRequestDelayMs": 0,
+    "maxConsecutiveFailures": 5,
+    "reinitBackoffMs": [
+      500,
+      2000,
+      5000
+    ]
+  },
+  "keepAlive": {
+    "mode": "app",
+    "command": "3E 00",
+    "intervalMs": 1000,
+    "idleThresholdMs": 2000,
+    "acceptNoData": true
+  },
+  "ecus": [
+    {
+      "id": "bms",
+      "name": "Battery management",
+      "header": "7E7",
+      "receiveFilter": "7EF",
+      "flowControl": {
+        "header": "7E7",
+        "data": "30 00 00",
+        "mode": 1
+      }
+    },
+    {
+      "id": "motor",
+      "name": "Front drive motor controller",
+      "header": "7E3",
+      "receiveFilter": "7EB",
+      "flowControl": {
+        "header": "7E3",
+        "data": "30 00 00",
+        "mode": 1
+      }
+    },
+    {
+      "id": "body",
+      "name": "Body / 12 V",
+      "header": "762"
+    },
+    {
+      "id": "cluster",
+      "name": "Instrument cluster",
+      "header": "743"
+    }
+  ],
+  "requests": [
+    {
+      "id": "bms_soc",
+      "name": "HV battery charge",
+      "ecu": "bms",
+      "command": "22 00 05",
+      "echoBytes": 2,
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "soc_bms",
+          "name": "State of Charge (BMS)",
+          "unit": "%",
+          "formula": "A",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_voltage",
+      "name": "HV pack voltage",
+      "ecu": "bms",
+      "command": "22 00 08",
+      "echoBytes": 2,
+      "pollMs": 1000,
+      "signals": [
+        {
+          "id": "hv_voltage",
+          "name": "HV Pack Voltage",
+          "unit": "V",
+          "formula": "u16le(0)",
+          "min": 200,
+          "max": 900,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_current",
+      "name": "HV pack current",
+      "ecu": "bms",
+      "command": "22 00 09",
+      "echoBytes": 2,
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "hv_current",
+          "name": "HV Battery Current",
+          "unit": "A",
+          "formula": "u16le(0)/10-500",
+          "min": -500,
+          "max": 600,
+          "decimals": 1,
+          "verified": false,
+          "note": "Sign convention unconfirmed: check whether regeneration reads negative."
+        }
+      ]
+    },
+    {
+      "id": "bms_temp_avg",
+      "name": "Pack average temperature",
+      "ecu": "bms",
+      "command": "22 00 32",
+      "echoBytes": 2,
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "batt_temp_avg",
+          "name": "Battery Temperature (avg)",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 80,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_cell_v_min",
+      "name": "Lowest cell voltage",
+      "ecu": "bms",
+      "command": "22 00 2B",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "cell_v_min",
+          "name": "Cell Voltage Min",
+          "unit": "V",
+          "formula": "u16le(0)/1000",
+          "min": 2.0,
+          "max": 4.4,
+          "decimals": 3,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_cell_v_max",
+      "name": "Highest cell voltage",
+      "ecu": "bms",
+      "command": "22 00 2D",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "cell_v_max",
+          "name": "Cell Voltage Max",
+          "unit": "V",
+          "formula": "u16le(0)/1000",
+          "min": 2.0,
+          "max": 4.4,
+          "decimals": 3,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_cell_t_min",
+      "name": "Lowest cell temperature",
+      "ecu": "bms",
+      "command": "22 00 2F",
+      "echoBytes": 2,
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "batt_temp_min",
+          "name": "Battery Temperature Min",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 80,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_cell_t_max",
+      "name": "Highest cell temperature",
+      "ecu": "bms",
+      "command": "22 00 31",
+      "echoBytes": 2,
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "batt_temp_max",
+          "name": "Battery Temperature Max",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 80,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_pack_1ffc",
+      "name": "Pack nominal charge and factory capacity",
+      "ecu": "bms",
+      "command": "22 1F FC",
+      "echoBytes": 2,
+      "pollMs": 30000,
+      "signals": [
+        {
+          "id": "soc_nominal",
+          "name": "State of Charge (nominal)",
+          "unit": "%",
+          "formula": "u16le(0)/100",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": false
+        },
+        {
+          "id": "pack_capacity_ah",
+          "name": "Pack Capacity (factory)",
+          "unit": "Ah",
+          "formula": "u16le(2)/100",
+          "min": 0,
+          "max": 400,
+          "decimals": 1,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_charge_count",
+      "name": "Charge count",
+      "ecu": "bms",
+      "command": "22 00 0B",
+      "echoBytes": 2,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "charge_count",
+          "name": "Charge Count",
+          "unit": "",
+          "formula": "u16le(0)",
+          "min": 0,
+          "max": 65535,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_energy_in",
+      "name": "Lifetime energy charged",
+      "ecu": "bms",
+      "command": "22 00 11",
+      "echoBytes": 2,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "energy_charged_kwh",
+          "name": "Energy Charged (lifetime)",
+          "unit": "kWh",
+          "formula": "u16le(0)",
+          "min": 0,
+          "max": 65535,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bms_energy_out",
+      "name": "Lifetime energy discharged",
+      "ecu": "bms",
+      "command": "22 00 12",
+      "echoBytes": 2,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "energy_discharged_kwh",
+          "name": "Energy Discharged (lifetime)",
+          "unit": "kWh",
+          "formula": "u16le(0)",
+          "min": 0,
+          "max": 65535,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "motor_temp",
+      "name": "Drive motor temperature",
+      "ecu": "motor",
+      "command": "22 00 0F",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "motor_temp",
+          "name": "Drive Motor Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 175,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "motor_rpm",
+      "name": "Drive motor speed",
+      "ecu": "motor",
+      "command": "22 00 0A",
+      "echoBytes": 2,
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "motor_rpm",
+          "name": "Drive Motor Speed",
+          "unit": "rpm",
+          "formula": "u16le(0)-18000",
+          "min": -18000,
+          "max": 18000,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "motor_torque",
+      "name": "Drive motor torque",
+      "ecu": "motor",
+      "command": "22 00 0B",
+      "echoBytes": 2,
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "motor_torque",
+          "name": "Drive Motor Torque",
+          "unit": "Nm",
+          "formula": "u16le(0)/10-500",
+          "min": -500,
+          "max": 500,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "body_12v",
+      "name": "12 V battery",
+      "ecu": "body",
+      "command": "22 00 0C",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "battery_voltage",
+          "name": "12 V Battery",
+          "unit": "V",
+          "formula": "A/10",
+          "min": 9,
+          "max": 16,
+          "decimals": 1,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "cluster_odo",
+      "name": "Odometer",
+      "ecu": "cluster",
+      "command": "22 00 26",
+      "echoBytes": 2,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "odometer",
+          "name": "Odometer",
+          "unit": "km",
+          "formula": "(A+B*256+C*65536)/10",
+          "min": 0,
+          "max": 1677721,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "id": "hv_power",
+      "name": "HV Battery Power",
+      "unit": "kW",
+      "formula": "{hv_voltage}*{hv_current}/1000",
+      "decimals": 1,
+      "min": -150,
+      "max": 250,
+      "verified": false
+    },
+    {
+      "id": "cell_delta_mv",
+      "name": "Cell Voltage Spread",
+      "unit": "mV",
+      "formula": "({cell_v_max}-{cell_v_min})*1000",
+      "decimals": 0,
+      "min": 0,
+      "max": 300,
+      "verified": false
+    }
+  ],
+  "dtc": {
+    "read": [
+      {
+        "ecu": "bms",
+        "command": "19 02 FF",
+        "format": "uds19"
+      }
+    ],
+    "clear": [
+      {
+        "ecu": "bms",
+        "command": "14 FF FF FF",
+        "format": "ack"
+      }
+    ]
+  }
+}

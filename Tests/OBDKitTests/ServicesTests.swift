@@ -79,6 +79,61 @@ final class ServicesTests: XCTestCase {
         for f in fns where f.availability == .guide { XCTAssertFalse(f.steps?.isEmpty ?? true, f.id) }
     }
 
+    func testBYDProfileUsesBatteryECUWithFlowControl() throws {
+        let p = try XCTUnwrap(ProfileStore.bundledProfiles().first { $0.id == "byd-ev" })
+        let bms = try XCTUnwrap(p.ecu(id: "bms"))
+        XCTAssertEqual(bms.header, "7E7")
+        XCTAssertEqual(bms.receiveFilter, "7EF")
+        XCTAssertEqual(bms.flowControl?.header, "7E7")
+        let soc = try XCTUnwrap(p.request(id: "bms_soc"))
+        XCTAssertEqual(soc.command, "22 00 05")
+        // 22 00 08 reply 62 00 08 + 0x5E 0x01 → 350 V (little-endian)
+        let v = try Formula(XCTUnwrap(p.request(id: "bms_voltage")?.signals?.first?.formula))
+        XCTAssertEqual(try v.evaluate(bytes: [0x5E, 0x01]), 350)
+        let i = try Formula(XCTUnwrap(p.request(id: "bms_current")?.signals?.first?.formula))
+        XCTAssertEqual(try i.evaluate(bytes: [0x88, 0x13]), 0, accuracy: 0.001)   // 5000 → 0 A
+        XCTAssertTrue(p.requests.allSatisfy { $0.signals?.allSatisfy { $0.verified == false } ?? true })
+    }
+
+    func testMercedesProfileFormulas() throws {
+        let p = try XCTUnwrap(ProfileStore.bundledProfiles().first { $0.id == "mercedes-benz" })
+        XCTAssertNotNil(p.request(id: "rpm"))   // standard OBD-II is included
+        let atf = try Formula(XCTUnwrap(p.request(id: "mb_atf_2130")?.signals?.first?.formula))
+        XCTAssertEqual(try atf.evaluate(bytes: Array(repeating: 0, count: 11) + [130]), 80)   // 130 → 80 °C
+        let oil = try Formula(XCTUnwrap(p.request(id: "mb_oil_temp")?.signals?.first?.formula))
+        XCTAssertEqual(try oil.evaluate(bytes: [200]), 102.2, accuracy: 0.1)   // 200*1.35-54 = 216 °F
+    }
+
+    func testVINDecoderDetails() {
+        let us = VINDecoder.decode("1HGCM82633A004352")   // a commonly quoted valid example
+        XCTAssertEqual(us.checkDigit, .valid)
+        XCTAssertEqual(us.modelYear, 2003)
+        XCTAssertEqual(us.country, "United States")
+        XCTAssertEqual(us.manufacturer, "Honda (USA)")
+        let typo = VINDecoder.decode("1HGCM82633A004353")
+        XCTAssertEqual(typo.checkDigit, .invalid(expected: "5"))
+        XCTAssertFalse(typo.isValid)
+        XCTAssertFalse(VINDecoder.decode("JTEBU11J8150I2345").isValid)   // letter I
+        let jp = VINDecoder.decode("JTEBU11J815012345")
+        XCTAssertEqual(jp.country, "Japan")
+        XCTAssertEqual(jp.checkDigit, .notApplicable)
+        let ambiguous = VINDecoder.decode("LGXCE4CB0N0012345", currentYear: 2026)
+        XCTAssertEqual(ambiguous.modelYear, 2022)
+        XCTAssertEqual(ambiguous.alternateModelYear, 1992)
+        XCTAssertEqual(ambiguous.suggestedProfiles.first?.id, "byd-ev")
+        let frame = VINDecoder.decode("HDJ101-0012345")
+        XCTAssertEqual(frame.frameModelName, "Toyota Land Cruiser 100, 1HD-FTE diesel")
+        XCTAssertEqual(frame.suggestedProfiles.first?.id, "toyota-lc100-1hdfte-mobd")
+        XCTAssertEqual(VINDecoder.decode("WDD2050461F012345").suggestedProfiles.first?.id, "mercedes-benz")
+        XCTAssertEqual(VINDecoder.decode("LVVDB21B5RD012345").manufacturer, "Chery (incl. Omoda, Jaecoo, Exeed)")
+        XCTAssertEqual(VINDecoder.decode("12345").problems, ["A VIN has 17 characters; this has 5."])
+        // Every suggested profile id must exist.
+        let ids = Set(ProfileStore.bundledProfiles().map(\.id))
+        for v in ["HDJ101-0012345", "LGXCE4CB0N0012345", "WDD2050461F012345", "JTEBU11J815012345"] {
+            for sgn in VINDecoder.decode(v).suggestedProfiles { XCTAssertTrue(ids.contains(sgn.id), sgn.id) }
+        }
+    }
+
     func testVINDecoderBrands() {
         XCTAssertEqual(VINDecoder.decode("JTEBU11J105012345").manufacturer, "Toyota")
         XCTAssertEqual(VINDecoder.decode("JTHBK1GG0D2012345").manufacturer, "Lexus")
@@ -87,6 +142,9 @@ final class ServicesTests: XCTestCase {
         let byd = VINDecoder.decode("LGXCE4CB0N0012345")
         XCTAssertEqual(byd.manufacturer, "BYD")
         XCTAssertEqual(byd.country, "China")
+        XCTAssertEqual(VINDecoder.decode("LC0CE4CB1R0012345").manufacturer, "BYD")
+        XCTAssertEqual(VINDecoder.decode("W1K2050461F012345").manufacturer, "Mercedes-Benz")
+        XCTAssertEqual(VINDecoder.decode("WDD2050461F012345").manufacturer, "Mercedes-Benz")
         XCTAssertEqual(VINDecoder.decode("JTEBU11J815012345").modelYear, 2001)   // '1' at position 10
         XCTAssertNil(VINDecoder.decode("TOO-SHORT").manufacturer)
     }

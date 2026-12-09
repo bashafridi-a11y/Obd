@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "id": "mercedes-benz",
+  "name": "Mercedes-Benz (standard OBD-II + oil, gearbox and EQ battery data)",
+  "family": "obd2",
+  "vehicle": {
+    "make": "Mercedes-Benz",
+    "model": "C/E/GLC-class petrol and diesel, EQA, EQB",
+    "fuel": "gasoline",
+    "notes": "Standard OBD-II plus Mercedes-specific requests from the OBDb community signal sets for Mercedes-Benz, EQA, EQB and C-Class (github.com/OBDb, CC BY-SA 4.0). Engine 7E0, gearbox 7E1, EQ battery 7E5, 12 V 624. Manufacturer requests work only on CAN models (about 2008 on); the car simply ignores those it does not have, and they are dropped from polling. None is verified by this app yet: compare each gauge with the dash or use Vehicle brain learn mode to confirm it."
+  },
+  "adapter": {
+    "reset": {
+      "cmd": "ATZ",
+      "expect": "ELM",
+      "timeoutMs": 3000,
+      "delayAfterMs": 300
+    },
+    "commands": [
+      {
+        "cmd": "ATE0",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATL0",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATS1",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATH1",
+        "expect": "OK"
+      },
+      {
+        "cmd": "ATAT1",
+        "expect": "OK",
+        "optional": true
+      }
+    ]
+  },
+  "connection": {
+    "variants": [
+      {
+        "name": "Automatic protocol search",
+        "protocol": "0",
+        "setup": [
+          {
+            "cmd": "ATSP0",
+            "expect": "OK"
+          }
+        ],
+        "probe": "pids_00"
+      }
+    ]
+  },
+  "timing": {
+    "defaultTimeoutMs": 2000,
+    "interRequestDelayMs": 0,
+    "maxConsecutiveFailures": 5,
+    "reinitBackoffMs": [
+      1000,
+      3000,
+      8000
+    ]
+  },
+  "keepAlive": {
+    "mode": "none"
+  },
+  "requests": [
+    {
+      "id": "pids_00",
+      "name": "Supported PIDs 01-20",
+      "command": "01 00",
+      "echoBytes": 1,
+      "pollMs": 0,
+      "timeoutMs": 15000,
+      "signals": []
+    },
+    {
+      "id": "load",
+      "command": "01 04",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "engine_load",
+          "name": "Calculated Engine Load",
+          "unit": "%",
+          "formula": "A*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ect",
+      "command": "01 05",
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "coolant_temp",
+          "name": "Coolant Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 130,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "stft1",
+      "command": "01 06",
+      "pollMs": 1000,
+      "signals": [
+        {
+          "id": "stft_b1",
+          "name": "Short Term Fuel Trim B1",
+          "unit": "%",
+          "formula": "(A-128)*100/128",
+          "min": -25,
+          "max": 25,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ltft1",
+      "command": "01 07",
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "ltft_b1",
+          "name": "Long Term Fuel Trim B1",
+          "unit": "%",
+          "formula": "(A-128)*100/128",
+          "min": -25,
+          "max": 25,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "command": "01 0B",
+      "pollMs": 250,
+      "signals": [
+        {
+          "id": "map_kpa",
+          "name": "Intake Manifold Pressure",
+          "unit": "kPa",
+          "formula": "A",
+          "min": 0,
+          "max": 255,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "rpm",
+      "command": "01 0C",
+      "pollMs": 150,
+      "signals": [
+        {
+          "id": "engine_rpm",
+          "name": "Engine Speed",
+          "unit": "rpm",
+          "formula": "(A*256+B)/4",
+          "min": 0,
+          "max": 8000,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "vss",
+      "command": "01 0D",
+      "pollMs": 250,
+      "signals": [
+        {
+          "id": "vehicle_speed",
+          "name": "Vehicle Speed",
+          "unit": "km/h",
+          "formula": "A",
+          "min": 0,
+          "max": 255,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "maf",
+      "command": "01 10",
+      "pollMs": 250,
+      "signals": [
+        {
+          "id": "maf_gs",
+          "name": "Mass Air Flow",
+          "unit": "g/s",
+          "formula": "(A*256+B)/100",
+          "min": 0,
+          "max": 655,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "stft2",
+      "command": "01 08",
+      "pollMs": 1000,
+      "signals": [
+        {
+          "id": "stft_b2",
+          "name": "Short Term Fuel Trim B2",
+          "unit": "%",
+          "formula": "(A-128)*100/128",
+          "min": -25,
+          "max": 25,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ltft2",
+      "command": "01 09",
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "ltft_b2",
+          "name": "Long Term Fuel Trim B2",
+          "unit": "%",
+          "formula": "(A-128)*100/128",
+          "min": -25,
+          "max": 25,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "command": "01 0E",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "timing_advance",
+          "name": "Timing Advance",
+          "unit": "°",
+          "formula": "A/2-64",
+          "min": -64,
+          "max": 64,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "iat",
+      "command": "01 0F",
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "intake_air_temp",
+          "name": "Intake Air Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 100,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tps",
+      "command": "01 11",
+      "pollMs": 250,
+      "signals": [
+        {
+          "id": "throttle_pos",
+          "name": "Throttle Position",
+          "unit": "%",
+          "formula": "A*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "o2b1s1",
+      "command": "01 14",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "o2_b1s1_v",
+          "name": "O2 Sensor B1S1 Voltage",
+          "unit": "V",
+          "formula": "A/200",
+          "min": 0,
+          "max": 1.275,
+          "decimals": 3,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "command": "01 1F",
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "run_time",
+          "name": "Run Time Since Start",
+          "unit": "s",
+          "formula": "u16(0)",
+          "min": 0,
+          "max": 65535,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "dist_mil",
+      "command": "01 21",
+      "pollMs": 30000,
+      "signals": [
+        {
+          "id": "distance_mil",
+          "name": "Distance With MIL On",
+          "unit": "km",
+          "formula": "u16(0)",
+          "min": 0,
+          "max": 65535,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "frp_diesel",
+      "command": "01 23",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "fuel_rail_pressure",
+          "name": "Fuel Rail Pressure (gauge)",
+          "unit": "kPa",
+          "formula": "u16(0)*10",
+          "min": 0,
+          "max": 250000,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fuel_level",
+      "command": "01 2F",
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "fuel_level",
+          "name": "Fuel Level",
+          "unit": "%",
+          "formula": "A*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "dist_clr",
+      "command": "01 31",
+      "pollMs": 30000,
+      "signals": [
+        {
+          "id": "distance_since_clear",
+          "name": "Distance Since Codes Cleared",
+          "unit": "km",
+          "formula": "u16(0)",
+          "min": 0,
+          "max": 65535,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "baro",
+      "command": "01 33",
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "baro",
+          "name": "Barometric Pressure",
+          "unit": "kPa",
+          "formula": "A",
+          "min": 0,
+          "max": 255,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ecu_v",
+      "command": "01 42",
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "module_voltage",
+          "name": "Control Module Voltage",
+          "unit": "V",
+          "formula": "u16(0)/1000",
+          "min": 0,
+          "max": 20,
+          "decimals": 2,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "abs_load",
+      "command": "01 43",
+      "pollMs": 1000,
+      "signals": [
+        {
+          "id": "absolute_load",
+          "name": "Absolute Load",
+          "unit": "%",
+          "formula": "u16(0)*100/255",
+          "min": 0,
+          "max": 400,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "lambda",
+      "command": "01 44",
+      "pollMs": 1000,
+      "signals": [
+        {
+          "id": "commanded_lambda",
+          "name": "Commanded Equivalence Ratio",
+          "unit": "λ",
+          "formula": "u16(0)/32768",
+          "min": 0,
+          "max": 2,
+          "decimals": 3,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ambient",
+      "command": "01 46",
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "ambient_temp",
+          "name": "Ambient Air Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 60,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pedal_d",
+      "command": "01 49",
+      "pollMs": 250,
+      "signals": [
+        {
+          "id": "accel_pedal_d",
+          "name": "Accelerator Pedal Position D",
+          "unit": "%",
+          "formula": "A*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "oil_temp",
+      "command": "01 5C",
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "oil_temp",
+          "name": "Engine Oil Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 160,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fuel_rate",
+      "command": "01 5E",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "fuel_rate",
+          "name": "Engine Fuel Rate",
+          "unit": "L/h",
+          "formula": "u16(0)/20",
+          "min": 0,
+          "max": 100,
+          "decimals": 2,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hybrid_batt",
+      "name": "Hybrid battery pack remaining life",
+      "command": "01 5B",
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "hybrid_battery_life",
+          "name": "Hybrid Battery Remaining Life",
+          "unit": "%",
+          "formula": "A*100/255",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "odometer",
+      "command": "01 A6",
+      "pollMs": 30000,
+      "signals": [
+        {
+          "id": "odometer",
+          "name": "Odometer",
+          "unit": "km",
+          "formula": "u32(0)/10",
+          "min": 0,
+          "max": 999999,
+          "decimals": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mb_oil_temp",
+      "name": "Engine oil temperature",
+      "ecu": "engine",
+      "command": "22 20 95",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "mb_oil_temp",
+          "name": "Engine Oil Temperature",
+          "unit": "°C",
+          "formula": "(A*27/20-86)*5/9",
+          "min": -40,
+          "max": 160,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mb_fuel_level",
+      "name": "Fuel tank level",
+      "ecu": "engine",
+      "command": "22 20 30",
+      "echoBytes": 2,
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "mb_fuel_litres",
+          "name": "Fuel in Tank",
+          "unit": "L",
+          "formula": "u16(0)*0.099934824",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mb_odometer",
+      "name": "Odometer (engine)",
+      "ecu": "engine",
+      "command": "22 01 6B",
+      "echoBytes": 2,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "mb_odometer",
+          "name": "Odometer",
+          "unit": "km",
+          "formula": "u16(36)*2",
+          "min": 0,
+          "max": 999999,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mb_charge_air",
+      "name": "Charge air temperature",
+      "ecu": "engine",
+      "command": "22 01 63",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "mb_charge_air_temp",
+          "name": "Charge Air Temperature",
+          "unit": "°C",
+          "formula": "u16(6)/10-273.1",
+          "min": -40,
+          "max": 200,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mb_fuel_temp",
+      "name": "Fuel temperature",
+      "ecu": "engine",
+      "command": "22 01 6F",
+      "echoBytes": 2,
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "mb_fuel_temp",
+          "name": "Fuel Temperature",
+          "unit": "°C",
+          "formula": "u16(16)/10-273",
+          "min": -40,
+          "max": 120,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mb_atf_2130",
+      "name": "Gearbox data 21 30",
+      "ecu": "gearbox",
+      "command": "21 30",
+      "echoBytes": 1,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "mb_atf_temp",
+          "name": "Transmission Fluid Temp",
+          "unit": "°C",
+          "formula": "L-50",
+          "min": -40,
+          "max": 150,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mb_atf_220234",
+      "name": "Gearbox temperature 22 02 34",
+      "ecu": "gearbox",
+      "command": "22 02 34",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "mb_atf_temp_uds",
+          "name": "Transmission Fluid Temp (UDS)",
+          "unit": "°C",
+          "formula": "D-50",
+          "min": -40,
+          "max": 150,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eq_soc",
+      "name": "EQ battery charge",
+      "ecu": "hv",
+      "command": "22 60 50",
+      "echoBytes": 2,
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "soc_bms",
+          "name": "State of Charge (BMS)",
+          "unit": "%",
+          "formula": "u16(0)/100",
+          "min": 0,
+          "max": 100,
+          "decimals": 1,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eq_current",
+      "name": "EQ battery current",
+      "ecu": "hv",
+      "command": "22 60 53",
+      "echoBytes": 2,
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "hv_current",
+          "name": "HV Battery Current",
+          "unit": "A",
+          "formula": "s16(0)/10",
+          "min": -800,
+          "max": 800,
+          "decimals": 1,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eq_voltage",
+      "name": "EQ battery voltage",
+      "ecu": "hv",
+      "command": "22 60 75",
+      "echoBytes": 2,
+      "pollMs": 1000,
+      "signals": [
+        {
+          "id": "hv_voltage",
+          "name": "HV Pack Voltage",
+          "unit": "V",
+          "formula": "u16(0)*0.025",
+          "min": 200,
+          "max": 900,
+          "decimals": 1,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eq_coolant",
+      "name": "EQ battery coolant temperature",
+      "ecu": "hv",
+      "command": "22 25 26",
+      "echoBytes": 2,
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "eq_coolant_temp",
+          "name": "HV Battery Coolant Temp",
+          "unit": "°C",
+          "formula": "s16(0)*0.125",
+          "min": -40,
+          "max": 100,
+          "decimals": 1,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eq_range",
+      "name": "EQ remaining range",
+      "ecu": "hv",
+      "command": "22 65 02",
+      "echoBytes": 2,
+      "pollMs": 10000,
+      "signals": [
+        {
+          "id": "eq_range",
+          "name": "Range Remaining",
+          "unit": "km",
+          "formula": "u32(0)",
+          "min": 0,
+          "max": 1000,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eq_service",
+      "name": "Distance to service",
+      "ecu": "hv",
+      "command": "22 65 04",
+      "echoBytes": 2,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "service_distance",
+          "name": "Distance to Next Service",
+          "unit": "km",
+          "formula": "u16(0)",
+          "min": 0,
+          "max": 65535,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eq_aux_v",
+      "name": "EQ 12 V battery",
+      "ecu": "hv",
+      "command": "22 20 05",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "eq_aux_voltage",
+          "name": "12 V Battery (EQ)",
+          "unit": "V",
+          "formula": "A*25.9/255",
+          "min": 9,
+          "max": 16,
+          "decimals": 1,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eq_motor_temp",
+      "name": "EQ motor stator temperature",
+      "ecu": "motor",
+      "command": "22 02 00",
+      "echoBytes": 2,
+      "pollMs": 5000,
+      "signals": [
+        {
+          "id": "motor_temp",
+          "name": "Drive Motor Temperature",
+          "unit": "°C",
+          "formula": "u16(4)/2-40",
+          "min": -40,
+          "max": 200,
+          "decimals": 0,
+          "verified": false
+        }
+      ]
+    }
+  ],
+  "dtc": {
+    "read": [
+      {
+        "command": "03",
+        "format": "obd03"
+      }
+    ],
+    "readPending": [
+      {
+        "command": "07",
+        "format": "obd03"
+      }
+    ],
+    "clear": [
+      {
+        "command": "04",
+        "format": "ack"
+      }
+    ]
+  },
+  "ecus": [
+    {
+      "id": "engine",
+      "name": "Engine",
+      "header": "7E0",
+      "receiveFilter": "7E8"
+    },
+    {
+      "id": "gearbox",
+      "name": "Transmission",
+      "header": "7E1",
+      "receiveFilter": "7E9"
+    },
+    {
+      "id": "hv",
+      "name": "EQ high-voltage battery",
+      "header": "7E5"
+    },
+    {
+      "id": "power",
+      "name": "EQ 12 V power network",
+      "header": "624",
+      "receiveFilter": "5A4"
+    },
+    {
+      "id": "motor",
+      "name": "EQ drive motor",
+      "header": "662",
+      "receiveFilter": "5E2"
+    }
+  ],
+  "derived": [
+    {
+      "id": "hv_power",
+      "name": "HV Battery Power",
+      "unit": "kW",
+      "formula": "{hv_voltage}*{hv_current}/1000",
+      "decimals": 1,
+      "min": -200,
+      "max": 300,
+      "verified": false
+    }
+  ]
+}

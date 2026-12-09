@@ -145,6 +145,23 @@ public enum BrainCandidates {
             header: nil, receiveFilter: nil, flowControlHeader: nil, command: "21 B4",
             hints: [], source: "owner forum reports (formula not published)"),
 
+        // BYD battery management (for DM-i hybrids driven from the Generic OBD-II profile;
+        // electric BYDs have their own profile with the full set).
+        BrainCandidate(
+            id: "byd_bms_soc", vehicle: "BYD (Atto 3, Dolphin, Seal, Sealion, Song DM-i...)", makes: ["byd"], years: nil,
+            name: "BYD battery charge 22 00 05", header: "7E7", receiveFilter: "7EF", flowControlHeader: "7E7",
+            command: "22 00 05",
+            hints: [.init(id: "byd_soc", name: "HV Battery Charge", unit: "%", formula: "A", min: 0, max: 100,
+                          check: "Battery % on the dash")],
+            source: obdb),
+        BrainCandidate(
+            id: "byd_bms_current", vehicle: "BYD (Atto 3, Dolphin, Seal, Sealion, Song DM-i...)", makes: ["byd"], years: nil,
+            name: "BYD battery current 22 00 09", header: "7E7", receiveFilter: "7EF", flowControlHeader: "7E7",
+            command: "22 00 09",
+            hints: [.init(id: "byd_hv_current", name: "HV Battery Current", unit: "A", formula: "u16le(0)/10-500",
+                          min: -500, max: 600, check: "Near 0 when parked; changes sign under regeneration")],
+            source: obdb),
+
         // Suzuki Swift: engine 7E0 → 7E8.
         BrainCandidate(
             id: "swift_2145", vehicle: "Suzuki Swift", makes: ["suzuki", "maruti"], years: nil,
