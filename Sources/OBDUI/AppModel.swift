@@ -208,8 +208,18 @@ public final class AppModel: ObservableObject {
             sniffer = SnifferState(bus: await s.busKind)
             startPolling()
         } catch {
-            // Keep the session: the Raw Terminal and the K-Line probe still work on the adapter.
             lastError = "\(error)"
+            if case SessionError.noVariantConnected = error {
+                // Only the vehicle did not answer: keep the session, the Raw Terminal and the
+                // K-Line probe still work on the adapter.
+            } else {
+                // The adapter itself was not reachable or did not answer: the link is closed,
+                // so don't offer a Terminal that can't send anything.
+                sessionTasks.forEach { $0.cancel() }
+                sessionTasks = []
+                session = nil
+                state = .failed("\(error)")
+            }
         }
     }
 
