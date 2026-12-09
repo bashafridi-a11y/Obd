@@ -172,6 +172,30 @@ final class EmulatorIntegrationTests: XCTestCase {
         _ = emu
     }
 
+    func testBrainLearnReadUsesItsOwnHeaderThenRestoresIt() async throws {
+        let (s, emu) = try session("v21", "obd2", profile: "generic-obd2")
+        _ = try await s.connect()
+        let cand = try XCTUnwrap(BrainCandidates.all.first { $0.id == "prius3_2198" })
+        let learned = cand.learnedRequest
+        let m = try await s.learnRead(learned.profileRequest, ecu: learned.ecu)
+        XCTAssertEqual(m.source, "7EA")
+        let report = BrainValidator.check(formula: cand.hints[0].formula,
+                                          captures: [VehicleBrain.Capture(requestID: learned.id, data: m.data)],
+                                          referenceKey: nil, min: -200, max: 200)
+        XCTAssertEqual(report.decoded.first ?? 0, 12.5, accuracy: 0.01)
+        // The emulated 7E2 answers nothing else: generic requests only work if the header was restored.
+        let rpm = try await s.read(requestID: "rpm")
+        XCTAssertEqual(rpm.first?.signalID, "engine_rpm")
+        do {
+            _ = try await s.learnRead(VehicleProfile.Request(id: "x", name: nil, ecu: nil, command: "2E 01 01 00",
+                                                             echoBytes: nil, pollMs: nil, timeoutMs: nil,
+                                                             minLength: nil, signals: nil), ecu: nil)
+            XCTFail("a write service must be refused")
+        } catch {}
+        await s.disconnect()
+        _ = emu
+    }
+
     func testEVMultiFrameAndDerivedPower() async throws {
         let (s, emu) = try session("v15", "ev", profile: "generic-ev-uds-bms")
         let report = try await s.connect()

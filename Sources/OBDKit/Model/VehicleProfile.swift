@@ -164,6 +164,12 @@ public struct VehicleProfile: Codable, Sendable, Identifiable, Hashable {
         public var decimals: Int?
         public var verified: Bool?
         public var note: String?
+
+        public init(id: String, name: String, unit: String? = nil, formula: String, min: Double? = nil,
+                    max: Double? = nil, decimals: Int? = nil, verified: Bool? = nil, note: String? = nil) {
+            self.id = id; self.name = name; self.unit = unit; self.formula = formula; self.min = min
+            self.max = max; self.decimals = decimals; self.verified = verified; self.note = note
+        }
     }
 
     public struct DTCOperation: Codable, Sendable, Hashable {

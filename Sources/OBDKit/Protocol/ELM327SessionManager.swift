@@ -202,6 +202,17 @@ public actor ELM327SessionManager {
         return report
     }
 
+    /// Swap in a profile that only adds or removes requests and signals (the vehicle brain):
+    /// no adapter or bus re-initialisation. Restart polling afterwards.
+    public func updateSignals(_ newProfile: VehicleProfile) throws {
+        var signals: [String: [(VehicleProfile.Signal, Formula)]] = [:]
+        var derived: [(VehicleProfile.Signal, Formula)] = []
+        try Self.compile(newProfile, into: &signals, derived: &derived)
+        profile = newProfile
+        compiledSignals = signals
+        compiledDerived = derived
+    }
+
     // MARK: Initialisation state machine
 
     private func initializeAdapterAndBus() async throws -> ConnectionReport {
@@ -564,8 +575,9 @@ public actor ELM327SessionManager {
 
     /// Full request cycle: ECU select → send → frame/ISO-TP parse → match → retry on
     /// busy / response-pending / lost session.
-    private func performRequest(_ req: VehicleProfile.Request, timeoutOverride: Duration? = nil) async throws -> ResponseMatcher.Match {
-        let ecu = profile.ecu(id: req.ecu)
+    private func performRequest(_ req: VehicleProfile.Request, timeoutOverride: Duration? = nil,
+                                explicitECU: VehicleProfile.ECU? = nil) async throws -> ResponseMatcher.Match {
+        let ecu = explicitECU ?? profile.ecu(id: req.ecu)
         let timeout = timeoutOverride ?? req.timeoutMs.map { .milliseconds($0) } ?? profile.resolvedTiming.defaultTimeout
 
         var attempt = 0
@@ -690,6 +702,40 @@ public actor ELM327SessionManager {
         }
         samples.forEach(sampleBroadcaster.yield)
         return samples
+    }
+
+    /// Vehicle brain learn mode: one read of a request that is not (yet) in the profile.
+    /// Only read-only services are sent. The previous header and receive filter are restored
+    /// afterwards, so polling of the profile's own requests is not redirected.
+    public func learnRead(_ req: VehicleProfile.Request, ecu: VehicleProfile.ECU?) async throws -> ResponseMatcher.Match {
+        guard BrainSafety.isReadOnly(req.commandBytes) else {
+            throw SessionError.unsupportedOperation("Learn mode only sends read requests (services 01, 02, 09, 21, 22, 1A).")
+        }
+        return try await withBusLock {
+            try await self.ensureBusSession()
+            let oldHeader = self.settings.header, oldRx = self.settings.receiveFilter, oldActive = self.activeECU
+            let oldFCMode = self.settings.fcMode
+            if ecu != nil, oldHeader == nil, !self.bus.isCAN {
+                throw SessionError.unsupportedOperation("On this bus learn mode can only use the current header.")
+            }
+            defer { self.activeECU = oldActive }
+            let result: Result<ResponseMatcher.Match, Error>
+            do { result = .success(try await self.performRequest(req, explicitECU: ecu)) } catch { result = .failure(error) }
+            if ecu != nil {
+                if self.settings.header != oldHeader {
+                    let h = oldHeader ?? (self.bus == .can29 ? "18DB33F1" : "7DF")
+                    _ = try? await self.run(.init("ATSH " + h, expect: "OK"))
+                }
+                if self.bus.isCAN, self.settings.receiveFilter != oldRx {
+                    _ = try? await self.run(oldRx.map { .init("ATCRA " + $0, expect: "OK") } ?? .init("ATAR", expect: "OK"))
+                }
+                if self.bus.isCAN, self.settings.fcMode != oldFCMode {
+                    // Back to the adapter's automatic flow control (header = reply id - 8).
+                    _ = try? await self.run(.init("ATFCSM \(oldFCMode ?? 0)", expect: "OK", optional: true))
+                }
+            }
+            return try result.get()
+        }
     }
 
     /// Raw Terminal: sends exactly what the user typed. AT commands that change

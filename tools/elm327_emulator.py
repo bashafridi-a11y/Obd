@@ -294,6 +294,12 @@ class Adapter:
 
     def obd2_reply(self, req, t):
         cid = "7E8"
+        if (self.header or "7DF").upper() == "7E2":
+            # A hybrid control ECU that only answers its own manufacturer request (learn mode).
+            if req == [0x21, 0x98]:
+                raw = int((12.5 + 300 + 27.68) * 100)
+                return self.can_lines("7EA", [0x61, 0x98, raw >> 8, raw & 0xFF, 0x00, 0x00])
+            return ["NO DATA"]
         rpm = 800 + 1500 * (1 + math.sin(t / 5)) / 2
         table = {
             (0x01, 0x00): [0x41, 0x00, 0xBE, 0x3F, 0xA8, 0x13],

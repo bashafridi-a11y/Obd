@@ -37,6 +37,11 @@ public struct DiagnosticsView: View {
                     } label: {
                         Label("Special functions", systemImage: "wrench.and.screwdriver")
                     }
+                    NavigationLink {
+                        VehicleBrainView(model: model)
+                    } label: {
+                        Label("Vehicle brain", systemImage: "brain")
+                    }
                 }
 
                 Section("Stored codes (\(model.dtcs.count))") {

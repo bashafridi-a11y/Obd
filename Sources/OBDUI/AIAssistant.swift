@@ -102,6 +102,12 @@ public final class AIAssistantModel: ObservableObject {
         }
     }
 
+    /// One stand-alone request (vehicle brain analysis); not part of the chat.
+    public func complete(_ body: JSONValue) async throws -> ClaudeReply {
+        guard let key = APIKeyStore.load() else { throw ClaudeError.missingKey }
+        return try await send(body, key: key)
+    }
+
     private func send(_ body: JSONValue, key: String) async throws -> ClaudeReply {
         var req = URLRequest(url: ClaudeAPI.endpoint, timeoutInterval: 300)
         req.httpMethod = "POST"
@@ -144,6 +150,7 @@ extension AppModel {
                                     warning: warn.isEmpty ? nil : warn, verified: spec.verified,
                                     stale: dashboard.isStale(spec.id), inWarning: dashboard.activeWarnings.contains(spec.id)))
         }
+        s.brainNotes = brain?.summary ?? []
         s.codesRead = dtcsReadAt != nil
         s.codes = dtcs.map { .init(code: $0.code, ecu: $0.ecu, description: describe($0)) }
             + pendingDTCs.map { .init(code: $0.code, ecu: $0.ecu, description: describe($0), pending: true) }

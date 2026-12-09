@@ -57,7 +57,7 @@ public final class AppModel: ObservableObject {
 
     // Dashboard
     @Published public private(set) var dashboard = DashboardState()
-    @Published public private(set) var specs: [String: GaugeSpec] = [:]
+    @Published public internal(set) var specs: [String: GaugeSpec] = [:]
     @Published public var layout: DashboardLayout {
         didSet {
             guard layout != oldValue else { return }
@@ -73,9 +73,13 @@ public final class AppModel: ObservableObject {
     @Published public private(set) var dtcs: [DiagnosticTroubleCode] = []
     @Published public private(set) var pendingDTCs: [DiagnosticTroubleCode] = []
     @Published public private(set) var dtcsReadAt: Date?
-    @Published public private(set) var vehicleInfo: OBD2Services.VehicleInformation?
+    @Published public internal(set) var vehicleInfo: OBD2Services.VehicleInformation?
     @Published public private(set) var readiness: [OBD2Services.Readiness] = []
     @Published public private(set) var monitorTests: [OBD2Services.MonitorTestResult] = []
+
+    // Vehicle brain (what the app has learned about this car)
+    @Published public internal(set) var brain: VehicleBrain?
+    let brainStore = BrainStore.default
 
     // Terminal / sniffer / probe
     @Published public var terminal = TerminalState()
@@ -102,7 +106,7 @@ public final class AppModel: ObservableObject {
     private var flushScheduled = false
     private var sniffBuffer: [(String, Date)] = []
     private var sniffRecording: [String] = []
-    private let defaults: UserDefaults
+    let defaults: UserDefaults
 
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -111,7 +115,10 @@ public final class AppModel: ObservableObject {
         let profiles = ProfileStore.bundledProfiles().sorted { $0.name < $1.name }
         self.profiles = profiles
         self.settings = loaded
-        let p = profiles.first { $0.id == loaded.profileID } ?? profiles.first
+        let base = profiles.first { $0.id == loaded.profileID } ?? profiles.first
+        let brain = base.flatMap { Self.loadBrain(profileID: $0.id, defaults: defaults, store: BrainStore.default) }
+        self.brain = brain
+        let p = base.map { brain?.applied(to: $0) ?? $0 }
         self.layout = p.map { Self.loadLayout($0, defaults: defaults) } ?? DashboardLayout(profileID: "", pages: [[]])
         if let p {
             settings.profileID = p.id
@@ -122,7 +129,10 @@ public final class AppModel: ObservableObject {
 
     // MARK: Derived
 
-    public var profile: VehicleProfile? { profiles.first { $0.id == settings.profileID } }
+    /// The bundled profile as shipped.
+    public var baseProfile: VehicleProfile? { profiles.first { $0.id == settings.profileID } }
+    /// The profile with what the brain learned applied: only PIDs this car supports, plus learned signals.
+    public var profile: VehicleProfile? { baseProfile.map { brain?.applied(to: $0) ?? $0 } }
     public var converter: DisplayUnitConverter { settings.converter }
     public var isConnected: Bool {
         switch state {
@@ -153,8 +163,10 @@ public final class AppModel: ObservableObject {
     // MARK: Profile
 
     public func selectProfile(_ id: String) {
-        guard id != settings.profileID, let p = profiles.first(where: { $0.id == id }) else { return }
+        guard id != settings.profileID, profiles.contains(where: { $0.id == id }) else { return }
         settings.profileID = id
+        brain = Self.loadBrain(profileID: id, defaults: defaults, store: brainStore)
+        guard let p = profile else { return }
         specs = Dictionary(uniqueKeysWithValues: GaugeCatalog.specs(for: p).map { ($0.id, $0) })
         dashboard.clear()
         dtcs = []; pendingDTCs = []; vehicleInfo = nil; readiness = []; monitorTests = []
@@ -251,7 +263,7 @@ public final class AppModel: ObservableObject {
         Task { await session.stopPolling() }
     }
 
-    private func restartPolling() {
+    func restartPolling() {
         guard isConnected, !isSniffing else { return }
         startPolling()
     }
@@ -513,7 +525,7 @@ public final class AppModel: ObservableObject {
 
     // MARK: Helpers
 
-    private func perform(_ label: String, _ work: () async throws -> Void) async {
+    func perform(_ label: String, _ work: () async throws -> Void) async {
         activity = label
         defer { activity = nil }
         do { try await work() } catch { lastError = "\(label): \(error)" }
@@ -524,7 +536,7 @@ public final class AppModel: ObservableObject {
         trip.fuelPricePerLitre = settings.fuelPricePerLitre
     }
 
-    private func saveLayout() {
+    func saveLayout() {
         if let d = try? JSONEncoder().encode(layout) { defaults.set(d, forKey: "layout." + layout.profileID) }
     }
 

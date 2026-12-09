@@ -41,6 +41,8 @@ public struct MechanicSnapshot: Sendable, Equatable {
     public var codesRead: Bool = false
     public var recentWarnings: [String] = []
     public var vin: String?
+    /// Facts the vehicle brain has learned about this car.
+    public var brainNotes: [String] = []
 
     public init(profileName: String, connection: String) {
         self.profileName = profileName
@@ -79,6 +81,10 @@ public struct MechanicSnapshot: Sendable, Equatable {
             for c in codes {
                 out.append("- \(c.code) (\(c.pending ? "pending" : "stored"), ECU \(c.ecu)): \(c.description)")
             }
+        }
+        if !brainNotes.isEmpty {
+            out.append("Learned about this car by the app:")
+            out.append(contentsOf: brainNotes.map { "- " + $0 })
         }
         if !recentWarnings.isEmpty {
             out.append("Recent warnings this session: " + recentWarnings.joined(separator: "; "))
