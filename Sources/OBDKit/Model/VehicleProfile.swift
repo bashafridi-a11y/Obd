@@ -28,8 +28,30 @@ public struct VehicleProfile: Codable, Sendable, Identifiable, Hashable {
     /// Learns outside air pressure from a manifold-pressure signal, so derived signals can
     /// show boost (`{ambient_pressure}`). Diesels have no throttle: MAP at idle ≈ ambient.
     public var ambientPressure: AmbientPressure?
+    /// Service resets, learning and calibration routines (Diagnostics → Special functions).
+    public var specialFunctions: [SpecialFunction]?
 
     // MARK: Nested types
+
+    /// A workshop routine. Only guided procedures ship: the app never sends write or actuation
+    /// commands it has not seen work on the real vehicle.
+    public struct SpecialFunction: Codable, Sendable, Hashable, Identifiable {
+        public enum Availability: String, Codable, Sendable {
+            /// Done by hand, the app walks through the steps.
+            case guide
+            /// The vehicle does not have the system.
+            case notFitted
+            /// The vehicle has it, but the app cannot reach the module yet.
+            case unavailable
+        }
+        public var id: String
+        public var name: String
+        public var category: String
+        public var availability: Availability
+        public var summary: String
+        public var steps: [String]?
+        public var warnings: [String]?
+    }
 
     public struct AmbientPressure: Codable, Sendable, Hashable {
         /// Absolute manifold pressure signal id (kPa).

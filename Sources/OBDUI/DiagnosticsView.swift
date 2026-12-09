@@ -31,6 +31,14 @@ public struct DiagnosticsView: View {
                     }
                 }
 
+                Section {
+                    NavigationLink {
+                        SpecialFunctionsView(functions: model.profile?.specialFunctions ?? [])
+                    } label: {
+                        Label("Special functions", systemImage: "wrench.and.screwdriver")
+                    }
+                }
+
                 Section("Stored codes (\(model.dtcs.count))") {
                     if model.dtcs.isEmpty {
                         Text(model.dtcsReadAt == nil ? "Not read yet" : "No codes").foregroundColor(.secondary)

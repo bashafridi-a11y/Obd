@@ -628,5 +628,111 @@
       "verified": false,
       "note": "Manifold pressure minus outside air pressure, learned from the lowest idle reading after connecting. Reads ~0 at idle; the 1HD-FTE makes roughly 80-100 kPa (0.8-1.0 bar) at full load."
     }
+  ],
+  "specialFunctions": [
+    {
+      "id": "tps_reset",
+      "name": "Throttle / accelerator position (TPS) reset",
+      "category": "Service resets",
+      "availability": "guide",
+      "summary": "This engine computer has no reset over the OBD port: on your car it answers only basic live data. Its learned idle and pedal values are cleared by cutting its power.",
+      "warnings": [
+        "Do this with the engine off and the key out.",
+        "Cutting power also erases stored trouble codes, the clock and radio presets. Read and note any codes first."
+      ],
+      "steps": [
+        "Turn the ignition off and remove the key.",
+        "Remove the EFI fuse from the fuse box under the bonnet (or disconnect the battery negative terminal).",
+        "Wait at least 60 seconds.",
+        "Refit the fuse (or reconnect the battery).",
+        "Start the engine without touching the accelerator.",
+        "Let it idle for about 5 minutes with the A/C, lights and other loads off, so it relearns idle.",
+        "Connect the app and check that idle RPM is steady."
+      ]
+    },
+    {
+      "id": "blink_codes",
+      "name": "Read trouble codes (blink codes)",
+      "category": "Trouble codes",
+      "availability": "guide",
+      "summary": "This engine computer does not report codes over OBD, so read them from the check-engine light.",
+      "warnings": [
+        "Only bridge the TE1 and E1 terminals. Bridging the wrong terminals can damage the engine computer."
+      ],
+      "steps": [
+        "Ignition off. Open the diagnostic box (DLC1) in the engine bay; the terminal names are printed inside the lid.",
+        "Bridge terminals TE1 and E1 with a short jumper wire.",
+        "Turn the ignition on without starting the engine.",
+        "Watch the check-engine light. A steady, even blink about 4 times a second means no codes are stored.",
+        "Otherwise it flashes two-digit codes: count the first group of flashes (tens), a short pause, then the second group (units). A longer pause separates codes, and the sequence repeats.",
+        "Write down every code, then turn the ignition off and remove the jumper.",
+        "Look the codes up in the factory repair manual for the 1HD-FTE."
+      ]
+    },
+    {
+      "id": "clear_memory",
+      "name": "Clear trouble codes",
+      "category": "Trouble codes",
+      "availability": "guide",
+      "summary": "Codes on this engine computer are cleared by cutting its power. Only clear them after the fault is repaired: clearing hides the fault, it does not fix it.",
+      "warnings": [
+        "This also resets learned idle values, the clock and radio presets."
+      ],
+      "steps": [
+        "Ignition off, key out.",
+        "Remove the EFI fuse (or disconnect the battery negative terminal) for at least 60 seconds.",
+        "Refit it, start the engine and let it idle for about 5 minutes.",
+        "Read the blink codes again to confirm they are cleared."
+      ]
+    },
+    {
+      "id": "abs_vsc",
+      "name": "ABS / VSC: codes, bleeding, steering angle",
+      "category": "Brakes and chassis",
+      "availability": "unavailable",
+      "summary": "These live in the ABS/VSC module, a separate computer the app cannot talk to yet. Only the engine computer is connected."
+    },
+    {
+      "id": "transmission",
+      "name": "Automatic transmission codes and learning",
+      "category": "Brakes and chassis",
+      "availability": "unavailable",
+      "summary": "The transmission computer is separate from the engine computer and is not reachable by the app yet."
+    },
+    {
+      "id": "srs",
+      "name": "Airbag (SRS) codes",
+      "category": "Brakes and chassis",
+      "availability": "unavailable",
+      "summary": "The airbag computer is separate and is not reachable by the app yet. Airbag work also needs the battery disconnected and should be left to a workshop."
+    },
+    {
+      "id": "adas",
+      "name": "ADAS calibration (cameras, radar, lane assist)",
+      "category": "Not fitted to this vehicle",
+      "availability": "notFitted",
+      "summary": "A 2003 Land Cruiser 100 has no driver-assistance cameras or radar, so there is nothing to calibrate."
+    },
+    {
+      "id": "dpf",
+      "name": "DPF regeneration",
+      "category": "Not fitted to this vehicle",
+      "availability": "notFitted",
+      "summary": "The 1HD-FTE has no diesel particulate filter."
+    },
+    {
+      "id": "injector_coding",
+      "name": "Injector coding",
+      "category": "Not fitted to this vehicle",
+      "availability": "notFitted",
+      "summary": "The 1HD-FTE uses an electronically controlled injection pump with mechanical injectors, so there are no injector codes to enter."
+    },
+    {
+      "id": "battery_registration",
+      "name": "Battery registration",
+      "category": "Not fitted to this vehicle",
+      "availability": "notFitted",
+      "summary": "This model has no battery-management computer, so a new battery needs no registration."
+    }
   ]
 }

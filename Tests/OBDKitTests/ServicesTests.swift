@@ -66,4 +66,16 @@ final class ServicesTests: XCTestCase {
         XCTAssertEqual(lib.describe("P0420")?.text, "Catalyst")
         XCTAssertEqual(lib.describe("P1234")?.text, "Manufacturer-specific code")
     }
+
+    func testLandCruiserSpecialFunctionsAreGuidesOnly() throws {
+        let p = try XCTUnwrap(ProfileStore.bundledProfiles().first { $0.id == "toyota-lc100-1hdfte-mobd" })
+        let fns = try XCTUnwrap(p.specialFunctions)
+        XCTAssertEqual(Set(fns.map(\.id)).count, fns.count)
+        let tps = try XCTUnwrap(fns.first { $0.id == "tps_reset" })
+        XCTAssertEqual(tps.availability, .guide)
+        XCTAssertFalse(tps.steps?.isEmpty ?? true)
+        XCTAssertEqual(fns.first { $0.id == "adas" }?.availability, .notFitted)
+        // Every guide has steps; nothing else claims to be runnable.
+        for f in fns where f.availability == .guide { XCTAssertFalse(f.steps?.isEmpty ?? true, f.id) }
+    }
 }

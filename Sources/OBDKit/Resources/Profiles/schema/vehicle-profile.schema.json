@@ -89,6 +89,54 @@
         }
       },
       "description": "Learn outside air pressure from the lowest idle reading of an absolute manifold-pressure signal; derived signals reference it as {ambient_pressure} (e.g. boost)."
+    },
+    "specialFunctions": {
+      "type": "array",
+      "description": "Service resets, learning and calibration routines. Guided procedures only: the app never sends write or actuation commands that are not verified on the vehicle.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "category",
+          "availability",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "availability": {
+            "enum": [
+              "guide",
+              "notFitted",
+              "unavailable"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
