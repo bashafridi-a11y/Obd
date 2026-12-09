@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import UIKit
 import OBDKit
 
 public struct DashboardView: View {
@@ -105,6 +106,7 @@ struct ConnectButton: View {
 
 struct ConnectionBanner: View {
     @ObservedObject var model: AppModel
+    @State private var showFullError = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -117,7 +119,13 @@ struct ConnectionBanner: View {
                 }
             }
             if let e = model.lastError {
-                Text(e).font(.caption).foregroundColor(.red).lineLimit(4)
+                Text(e).font(.caption).foregroundColor(.red)
+                    .lineLimit(showFullError ? nil : 4)
+                    .onTapGesture { showFullError.toggle() }
+                    .contextMenu { Button("Copy") { UIPasteboard.general.string = e } }
+                if !showFullError {
+                    Text("Tap to show all, hold to copy").font(.caption2).foregroundColor(.secondary)
+                }
             }
         }
         .padding(10)

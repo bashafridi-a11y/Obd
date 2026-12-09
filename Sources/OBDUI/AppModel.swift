@@ -191,6 +191,9 @@ public final class AppModel: ObservableObject {
         }
         session = s
         sniffer = SnifferState(bus: .unknown)
+        // A locked screen suspends the app and iOS aborts the adapter socket (error 53),
+        // which kills the slow K-Line init. Keep the screen on while a session is open.
+        UIApplication.shared.isIdleTimerDisabled = true
 
         let states = await s.stateUpdates()
         let samples = await s.samples()
@@ -218,6 +221,7 @@ public final class AppModel: ObservableObject {
                 sessionTasks.forEach { $0.cancel() }
                 sessionTasks = []
                 session = nil
+                UIApplication.shared.isIdleTimerDisabled = false
                 state = .failed("\(error)")
             }
         }
@@ -231,6 +235,7 @@ public final class AppModel: ObservableObject {
         session = nil
         report = nil
         state = .disconnected
+        UIApplication.shared.isIdleTimerDisabled = false
     }
 
     // MARK: Polling
