@@ -126,6 +126,25 @@ public enum BrainCandidates {
                       check: i == 0 ? "All 14 blocks should read within about 0.3 V of each other" : nil)
             }, source: obdb + "; positions from a summary, check them"),
 
+        // Land Cruiser 100 / LX470 automatic transmission temperatures, as shared by owners for
+        // Torque (formula in °F: ((E*256+F)*7/100-400)/10, converted here to °C). Reported to work
+        // on some 1998–2007 petrol trucks and to fail on others; untested on the 1HD-FTE diesel.
+        BrainCandidate(
+            id: "lc100_atf_21d9", vehicle: "Toyota Land Cruiser 100 / Lexus LX470", makes: ["toyota", "lexus"],
+            years: "1998–2007 (owner reports vary)", name: "Transmission temperatures 21 D9",
+            header: nil, receiveFilter: nil, flowControlHeader: nil, command: "21 D9",
+            hints: [
+                .init(id: "atf_pan_temp", name: "ATF Temp (pan)", unit: "°C", formula: "(u16(4)*0.007-72)*5/9",
+                      min: -40, max: 150, check: "Close to coolant temperature after a long drive"),
+                .init(id: "atf_converter_temp", name: "ATF Temp (converter)", unit: "°C",
+                      formula: "(u16(6)*0.007-72)*5/9", min: -40, max: 160, check: nil),
+            ], source: "Torque custom PIDs shared on owner forums (ih8mud, Tacoma World)"),
+        BrainCandidate(
+            id: "lc100_atf_21b4", vehicle: "Toyota Land Cruiser 100 / Lexus LX470", makes: ["toyota", "lexus"],
+            years: "2003–2007 (A750F)", name: "Transmission data 21 B4 (capture and let the AI analyse)",
+            header: nil, receiveFilter: nil, flowControlHeader: nil, command: "21 B4",
+            hints: [], source: "owner forum reports (formula not published)"),
+
         // Suzuki Swift: engine 7E0 → 7E8.
         BrainCandidate(
             id: "swift_2145", vehicle: "Suzuki Swift", makes: ["suzuki", "maruti"], years: nil,
