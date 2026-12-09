@@ -20,13 +20,32 @@ public struct KLineProbeConfig: Codable, Sendable, Hashable {
     public var settleMs: Int = 400
     /// Timeout for ATSI/ATFI (5-baud address byte alone takes 2 s).
     public var initTimeoutMs: Int = 12_000
+    /// Tried once per probe run, after an init succeeded but no header answered `probeRequest`.
+    /// Each candidate carries its own header (length in the format byte matches the request)
+    /// and request, so a different target address or service can be found.
+    public var discovery: [KLineCandidate] = KLineProbeConfig.defaultDiscovery
+    /// Candidates sent per bus init. The ECU drops a silent session after P3max (~5 s),
+    /// so the probe re-initialises between batches.
+    public var discoveryBatch: Int = 3
+
+    public static let defaultDiscovery: [KLineCandidate] = [
+        .init("81 13 F1", "3E"),      // TesterPresent: 1 data byte, so format 0x81 is exact
+        .init("82 13 F1", "21 01"),   // Toyota live-data block with the length set to 2
+        .init("82 10 F1", "21 01"),   // engine ECU at 0x10
+        .init("81 10 F1", "3E"),
+        .init("82 11 F1", "21 01"),
+        .init("82 13 F1", "10 81"),   // StartDiagnosticSession (default)
+        .init("82 13 F1", "1A 80"),   // ReadEcuIdentification
+        .init("C1 33 F1", "3E"),      // functional address
+        .init("80 13 F1", "21 01"),   // length 0: adapter fills it in
+    ]
 
     public init() {}
 
     // Every key is optional in JSON; missing keys keep the defaults above.
     enum CodingKeys: String, CodingKey {
         case protocols, baudRates, initAddresses, headers, probeRequest, expectResponse,
-             responseTimeout, settleMs, initTimeoutMs
+             responseTimeout, settleMs, initTimeoutMs, discovery, discoveryBatch
     }
 
     public init(from decoder: Decoder) throws {
@@ -41,6 +60,18 @@ public struct KLineProbeConfig: Codable, Sendable, Hashable {
         responseTimeout = try c.decodeIfPresent(String.self, forKey: .responseTimeout) ?? d.responseTimeout
         settleMs = try c.decodeIfPresent(Int.self, forKey: .settleMs) ?? d.settleMs
         initTimeoutMs = try c.decodeIfPresent(Int.self, forKey: .initTimeoutMs) ?? d.initTimeoutMs
+        discovery = try c.decodeIfPresent([KLineCandidate].self, forKey: .discovery) ?? d.discovery
+        discoveryBatch = try c.decodeIfPresent(Int.self, forKey: .discoveryBatch) ?? d.discoveryBatch
+    }
+}
+
+/// One header + request pair tried by the post-init discovery.
+public struct KLineCandidate: Codable, Sendable, Hashable {
+    public var header: String
+    public var request: String
+    public init(_ header: String, _ request: String) {
+        self.header = header
+        self.request = request
     }
 }
 
@@ -90,6 +121,8 @@ public enum KLineProbeEvent: Sendable {
     case initResult(KLineAttempt, ok: Bool, detail: String)
     case keyBytes(KeyBytes)
     case probeReply(header: String, lines: [String])
+    /// Post-init discovery: the ECU answered `request` under `header` (positive or 7F negative).
+    case discoveryReply(header: String, request: String, payload: [UInt8])
     case locked(KLineProbeResult)
     case exhausted
 }
@@ -99,9 +132,12 @@ public struct KLineProbeResult: Sendable, Hashable {
     public let keyBytes: KeyBytes?
     public let probePayload: [UInt8]
     public let source: String
+    /// The request that answered; the saved variant probes with it on reconnect.
+    public var probeRequest: String = "21 01"
 
     /// Persistable connection variant, so the next connect goes straight to the winner.
-    public func asVariant(responseTimeout: String = "FF", probe: String = "21 01") -> VehicleProfile.Variant {
+    public func asVariant(responseTimeout: String = "FF", probe: String? = nil) -> VehicleProfile.Variant {
+        let probe = probe ?? probeRequest
         var setup: [VehicleProfile.Command] = [
             .init("ATSP" + attempt.protocolNumber, expect: "OK"),
             .init("ATIB" + attempt.baud, expect: "OK", optional: attempt.baud == "10"),
@@ -138,6 +174,8 @@ public struct KLineProbeResult: Sendable, Hashable {
 ///           ATSI / ATFI  → BUS INIT: ...OK | ...ERROR (wait W5, next address)
 ///           ATKW         → KW1/KW2
 ///           for header in headers: ATSH h, 21 01 → 61 01 ? lock : next
+///           once per run, if the init worked but nothing answered:
+///             discovery batches (re-init each): ATSH h, request → 40+SID ? lock : (7F ? remember)
 public struct ToyotaKLineInitializer: Sendable {
     public let config: KLineProbeConfig
     public let capabilities: AdapterCapabilities
@@ -175,38 +213,14 @@ public struct ToyotaKLineInitializer: Sendable {
         let steps = plan()
         progress(.started(totalInits: steps.count))
         let expect = Hex.bytes(config.expectResponse) ?? [0x61]
+        var discoveryDone = false
 
         for (attempt, headers) in steps {
             try Task.checkCancellation()
             progress(.initAttempt(attempt))
             await x.note("K-Line probe: \(attempt)")
 
-            // --- configure ---
-            _ = try await x.at("ATPC", timeout: .seconds(1))
-            _ = try await x.at("ATSP" + attempt.protocolNumber, timeout: .seconds(1))
-            if capabilities.supports(.isoBaud9600) || attempt.baud != "96" {
-                _ = try await x.at("ATIB" + attempt.baud, timeout: .seconds(1))
-            }
-            if let a = attempt.initAddress, capabilities.supports(.slowInitAddress) {
-                _ = try await x.at("ATIIA" + a, timeout: .seconds(1))
-            }
-            if capabilities.supports(.keyWordCheckOff) { _ = try await x.at("ATKW0", timeout: .seconds(1)) }
-            if capabilities.supports(.wakeupInterval) { _ = try await x.at("ATSW00", timeout: .seconds(1)) }
-            _ = try await x.at("ATST" + config.responseTimeout, timeout: .seconds(1))
-            _ = try await x.at("ATSH " + attempt.header, timeout: .seconds(1))
-
-            // --- bus init ---
-            let initCmd = attempt.protocolNumber == "5" ? "ATFI" : "ATSI"
-            let initReply = try await x.at(initCmd, timeout: .milliseconds(config.initTimeoutMs))
-            var initialised: Bool
-            var detail = ToyotaKLineInitializer.text(initReply)
-            if initReply.status == .unknownCommand {
-                // Clone without ATSI/ATFI: the ELM initialises implicitly on the first request.
-                initialised = true
-                detail = "\(initCmd) unsupported, using implicit init"
-            } else {
-                initialised = initReply.status == nil && (initReply.isOK || detail.uppercased().contains("OK"))
-            }
+            let (initialised, detail) = try await initialise(attempt, using: x)
             progress(.initResult(attempt, ok: initialised, detail: detail))
             guard initialised else {
                 try await Task.sleep(for: .milliseconds(config.settleMs))   // W5 before the next init
@@ -222,20 +236,29 @@ public struct ToyotaKLineInitializer: Sendable {
             }
 
             // --- try headers on the live session ---
+            var implicitInitFailed = false
             for h in headers {
                 try Task.checkCancellation()
                 if h != attempt.header { _ = try await x.at("ATSH " + h, timeout: .seconds(1)) }
                 let reply = try await x.request(config.probeRequest, timeout: .milliseconds(config.initTimeoutMs))
                 progress(.probeReply(header: h, lines: reply.raw?.lines ?? reply.dataLines))
-                if reply.status == .busInitError { break }   // implicit init failed: next address
+                if reply.status == .busInitError { implicitInitFailed = true; break }   // next address
 
                 for m in await x.messages(of: reply) where m.payload.starts(with: expect) {
                     var locked = attempt
                     locked.header = h
-                    let result = KLineProbeResult(attempt: locked, keyBytes: kb,
-                                                  probePayload: m.payload, source: m.source)
+                    let result = KLineProbeResult(attempt: locked, keyBytes: kb, probePayload: m.payload,
+                                                  source: m.source, probeRequest: config.probeRequest)
                     progress(.locked(result))
                     await x.note("K-Line locked: \(locked) \(kb.map { "\($0)" } ?? "")")
+                    return result
+                }
+            }
+
+            // --- the ECU woke up but ignored every header: search targets and services once ---
+            if !discoveryDone && !implicitInitFailed && !config.discovery.isEmpty {
+                discoveryDone = true
+                if let result = try await discover(after: attempt, keyBytes: kb, using: x, progress: progress) {
                     return result
                 }
             }
@@ -243,6 +266,87 @@ public struct ToyotaKLineInitializer: Sendable {
         }
         progress(.exhausted)
         return nil
+    }
+
+    /// Configure the adapter for `attempt` and run ATSI/ATFI.
+    private func initialise(_ attempt: KLineAttempt, using x: ELMExecutor) async throws -> (Bool, String) {
+        _ = try await x.at("ATPC", timeout: .seconds(1))
+        _ = try await x.at("ATSP" + attempt.protocolNumber, timeout: .seconds(1))
+        if capabilities.supports(.isoBaud9600) || attempt.baud != "96" {
+            _ = try await x.at("ATIB" + attempt.baud, timeout: .seconds(1))
+        }
+        if let a = attempt.initAddress, capabilities.supports(.slowInitAddress) {
+            _ = try await x.at("ATIIA" + a, timeout: .seconds(1))
+        }
+        if capabilities.supports(.keyWordCheckOff) { _ = try await x.at("ATKW0", timeout: .seconds(1)) }
+        if capabilities.supports(.wakeupInterval) { _ = try await x.at("ATSW00", timeout: .seconds(1)) }
+        _ = try await x.at("ATST" + config.responseTimeout, timeout: .seconds(1))
+        _ = try await x.at("ATSH " + attempt.header, timeout: .seconds(1))
+
+        let initCmd = attempt.protocolNumber == "5" ? "ATFI" : "ATSI"
+        let initReply = try await x.at(initCmd, timeout: .milliseconds(config.initTimeoutMs))
+        let detail = ToyotaKLineInitializer.text(initReply)
+        if initReply.status == .unknownCommand {
+            // Clone without ATSI/ATFI: the ELM initialises implicitly on the first request.
+            return (true, "\(initCmd) unsupported, using implicit init")
+        }
+        return (initReply.status == nil && (initReply.isOK || detail.uppercased().contains("OK")), detail)
+    }
+
+    /// Post-init discovery. Sends `config.discovery` in batches, re-initialising between batches
+    /// so each one starts inside the ECU's P3max window. Locks on the first positive reply
+    /// (service + 0x40); if only negative replies (7F) came back, locks on the first of those,
+    /// since it proves the header reaches the ECU and keeps the session usable from the Terminal.
+    private func discover(after attempt: KLineAttempt, keyBytes kb: KeyBytes?, using x: ELMExecutor,
+                          progress: @Sendable (KLineProbeEvent) -> Void) async throws -> KLineProbeResult? {
+        await x.note("K-Line discovery: ECU woke up but ignored \(config.probeRequest); trying other targets and services")
+        let batch = max(1, config.discoveryBatch)
+        var negative: KLineProbeResult?
+        var first = true
+
+        for start in stride(from: 0, to: config.discovery.count, by: batch) {
+            try Task.checkCancellation()
+            if !first {
+                try await Task.sleep(for: .milliseconds(config.settleMs))
+                let (ok, detail) = try await initialise(attempt, using: x)
+                progress(.initResult(attempt, ok: ok, detail: detail))
+                if !ok { continue }
+            }
+            first = false
+
+            for c in config.discovery[start..<min(start + batch, config.discovery.count)] {
+                try Task.checkCancellation()
+                _ = try await x.at("ATSH " + c.header, timeout: .seconds(1))
+                let reply = try await x.request(c.request, timeout: .milliseconds(config.initTimeoutMs))
+                progress(.probeReply(header: c.header + " · " + c.request, lines: reply.raw?.lines ?? reply.dataLines))
+                guard let sid = Hex.bytes(c.request)?.first else { continue }
+
+                for m in await x.messages(of: reply) {
+                    guard let lead = m.payload.first, lead == sid &+ 0x40 || lead == 0x7F else { continue }
+                    progress(.discoveryReply(header: c.header, request: c.request, payload: m.payload))
+                    await x.note("K-Line discovery: \(c.header) \(c.request) → \(Hex.string(m.payload))")
+                    var locked = attempt
+                    locked.header = c.header
+                    let result = KLineProbeResult(attempt: locked, keyBytes: kb, probePayload: m.payload,
+                                                  source: m.source, probeRequest: c.request)
+                    if lead == 0x7F {
+                        if negative == nil { negative = result }
+                        continue
+                    }
+                    progress(.locked(result))
+                    await x.note("K-Line locked: \(locked), request \(c.request)")
+                    return result
+                }
+            }
+        }
+        if let negative {
+            // Re-open the session on the winning header so the caller gets a live bus.
+            try await Task.sleep(for: .milliseconds(config.settleMs))
+            _ = try await initialise(negative.attempt, using: x)
+            progress(.locked(negative))
+            await x.note("K-Line locked on a negative reply: \(negative.attempt), request \(negative.probeRequest)")
+        }
+        return negative
     }
 
     static func text(_ r: ELMReply) -> String {

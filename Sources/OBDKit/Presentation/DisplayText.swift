@@ -25,7 +25,10 @@ extension KLineProbeEvent {
         case .initResult(_, let ok, let detail): return ok ? "  init OK \(detail)" : "  init failed: \(detail)"
         case .keyBytes(let kb): return "  key bytes \(kb)"
         case .probeReply(let h, let lines): return "  [\(h)] " + (lines.isEmpty ? "(no reply)" : lines.joined(separator: " | "))
-        case .locked(let r): return "✓ Locked on \(r.attempt), ECU \(r.source)"
+        case .discoveryReply(let h, let req, let payload):
+            return "  ★ ECU answered \(req) on header \(h): \(Hex.string(payload))"
+                + (payload.first == 0x7F ? " (negative reply: the address works, the request does not)" : "")
+        case .locked(let r): return "✓ Locked on \(r.attempt), request \(r.probeRequest), ECU \(r.source)"
         case .exhausted: return "✗ No combination answered"
         }
     }

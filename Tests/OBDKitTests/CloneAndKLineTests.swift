@@ -9,6 +9,8 @@ final class ScriptedAdapter: ELMExecutor, @unchecked Sendable {
     var unsupported: Set<String>
     var sent: [String] = []
     var protocolNumber = "0", baud = "10", address = "33", header = "", kwCheck = true, up = false
+    /// (header, request) → reply payload the simulated ECU sends.
+    var answers: [String: [UInt8]] = ["8113F1/2101": [0x61, 0x01, 0x0A, 0x8C]]
 
     init(banner: String, unsupported: Set<String> = []) {
         self.banner = banner
@@ -49,9 +51,10 @@ final class ScriptedAdapter: ELMExecutor, @unchecked Sendable {
     }
 
     private func requestSync(_ hex: String) -> ELMReply {
-        sent.append(ELMSettings.normalize(hex))
-        guard up, header == "8113F1", ELMSettings.normalize(hex) == "2101" else { return ELMReply(lines: ["NO DATA"]) }
-        var b: [UInt8] = [0x84, 0xF1, 0x13, 0x61, 0x01, 0x0A, 0x8C]
+        let req = ELMSettings.normalize(hex)
+        sent.append(req)
+        guard up, let payload = answers[header + "/" + req] else { return ELMReply(lines: ["NO DATA"]) }
+        var b: [UInt8] = [0x80 | UInt8(payload.count), 0xF1, 0x13] + payload
         b.append(b.reduce(0, &+))
         return ELMReply(lines: [Hex.string(b)])
     }
@@ -139,6 +142,38 @@ final class CloneAndKLineTests: XCTestCase {
         XCTAssertEqual(events.failedInits, 2)          // 0x01 and 0x10 got BUS INIT: ...ERROR
         XCTAssertFalse(adapter.sent.contains("0100"))  // never standard discovery on M-OBD
         XCTAssertEqual(r.asVariant().busInit?.cmd, "ATSI")
+    }
+
+    func testDiscoveryFindsHeaderWithCorrectLength() async throws {
+        let adapter = ScriptedAdapter(banner: "ELM327 v1.5")
+        adapter.answers = ["8213F1/2101": [0x61, 0x01, 0x0A, 0x8C]]   // 81 13 F1 + 21 01 gets NO DATA
+        let caps = try await AdapterProfiler().profile(using: adapter)
+        var cfg = KLineProbeConfig()
+        cfg.settleMs = 0
+        let result = try await ToyotaKLineInitializer(config: cfg, capabilities: caps).run(using: adapter)
+        let r = try XCTUnwrap(result)
+        XCTAssertEqual(r.attempt.header, "82 13 F1")
+        XCTAssertEqual(r.probeRequest, "21 01")
+        XCTAssertEqual(r.attempt.initAddress, "13")
+        XCTAssertEqual(r.asVariant().setup.first { $0.cmd.hasPrefix("ATSH") }?.cmd, "ATSH 82 13 F1")
+        XCTAssertFalse(adapter.sent.contains("0100"))
+    }
+
+    func testDiscoveryLocksOnNegativeReplyAndReinitsBetweenBatches() async throws {
+        let adapter = ScriptedAdapter(banner: "ELM327 v1.5")
+        adapter.answers = ["8213F1/1A80": [0x7F, 0x1A, 0x11]]   // only "service not supported"
+        let caps = try await AdapterProfiler().profile(using: adapter)
+        var cfg = KLineProbeConfig()
+        cfg.settleMs = 0
+        let events = EventBox()
+        let result = try await ToyotaKLineInitializer(config: cfg, capabilities: caps)
+            .run(using: adapter) { events.append($0) }
+        let r = try XCTUnwrap(result)
+        XCTAssertEqual(r.attempt.header, "82 13 F1")
+        XCTAssertEqual(r.probeRequest, "1A 80")
+        XCTAssertEqual(r.probePayload.first, 0x7F)
+        // 1 init for the header pass + 1 per further discovery batch (9 / 3 = 3 batches) + re-open.
+        XCTAssertEqual(adapter.sent.filter { $0 == "ATSI" }.count, 4)
     }
 
     func testPlanSkips9600BaudOnStrippedClone() {

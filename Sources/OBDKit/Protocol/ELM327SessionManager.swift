@@ -319,7 +319,7 @@ public actor ELM327SessionManager {
         let initializer = ToyotaKLineInitializer(config: cfg, capabilities: capabilities)
         guard let result = try await initializer.run(using: executor, progress: progress) else { return nil }
         lastProbeResult = result
-        learnedVariant = result.asVariant(responseTimeout: cfg.responseTimeout, probe: cfg.probeRequest)
+        learnedVariant = result.asVariant(responseTimeout: cfg.responseTimeout)
         lastKeyBytes = result.keyBytes
         bus = .kLine
         busSessionValid = true
