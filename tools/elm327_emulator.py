@@ -17,6 +17,8 @@ Chips
   stn      OBDLink-style STN2120: answers STI/STDI
 
 Vehicles
+  lc100    as logged on a real 2003 HDJ100 (KW E9 8F): same init, but only Mode 01/03 on
+           header 82 13 F0 answers; Mode 21, 3E and every other header get NO DATA.
   toyota   1HD-FTE-like K-Line ECU: answers only ATSP4 + ATIB96 + ATIIA13 (+ ATKW0, because its
            key bytes are non-standard) with header 81 13 F1 (or 82 13 F0). Ignores 01 00.
            Drops the session after 5 s without traffic (P3max) -> NO DATA until re-init.
@@ -95,7 +97,7 @@ class Adapter:
     def monitor_frames(self, tick: int):
         """Frames seen on the bus during one 20 ms tick. K-Line is request/response: with no other
         tester talking, a real Land Cruiser bus is silent, so the Toyota emulation emits nothing."""
-        if self.vehicle == "toyota":
+        if self.vehicle in ("toyota", "lc100"):
             return []
         t = time.time() - self.t0
         out = []
@@ -184,7 +186,8 @@ class Adapter:
         if body in ("KW0", "KW1"):
             self.kw_check = body == "KW1"; return ok
         if body == "KW":
-            return ["1:%02X 2:%02X" % TOYOTA_KB] if self.kline_up else ["NO DATA"]
+            kb = (0xE9, 0x8F) if self.vehicle == "lc100" else TOYOTA_KB
+            return ["1:%02X 2:%02X" % kb] if self.kline_up else ["NO DATA"]
         if body == "PC":
             self.kline_up = False; return ok
         if body in ("DP",):
@@ -210,14 +213,14 @@ class Adapter:
         if self.protocol not in ("3", "4", "5"):
             return ["?"]
         time.sleep(0.4 if fast else 2.6)   # 5-baud address byte alone is ~2 s
-        if self.vehicle == "toyota" and self.toyota_accepts(fast):
+        if self.vehicle in ("toyota", "lc100") and self.toyota_accepts(fast):
             self.kline_up, self.last_bus = True, time.time()
             return ["BUS INIT: ...OK"]
         return ["BUS INIT: ...ERROR"]
 
     def request(self, req):
         t = time.time() - self.t0
-        if self.vehicle == "toyota":
+        if self.vehicle in ("toyota", "lc100"):
             if self.protocol in ("0",) or self.protocol not in ("3", "4", "5"):
                 return ["SEARCHING...", "UNABLE TO CONNECT"] if self.protocol == "0" else ["NO DATA"]
             if not self.kline_up:
@@ -228,6 +231,13 @@ class Adapter:
                 self.kline_up = False
                 return ["NO DATA"]
             hdr = (self.header or "").upper()
+            if self.vehicle == "lc100":
+                # As logged on a real 2003 HDJ100: only standard OBD on header 82 13 F0 answers.
+                if hdr != "8213F0" or req[:1] not in ([0x01], [0x03]):
+                    return ["NO DATA"]
+                self.last_bus = time.time()
+                time.sleep(0.06)
+                return self.lc100_reply(req, t)
             if hdr not in ("8113F1", "8213F0"):
                 return ["NO DATA"]
             self.last_bus = time.time()
@@ -264,6 +274,21 @@ class Adapter:
         if req[:1] == [0x01]:
             return ["NO DATA"]          # M-OBD ECU ignores generic OBD
         return [self.kline_line(0x13, [0x7F, req[0], 0x11])]
+
+    def lc100_reply(self, req, t):
+        rpm = 750 + 300 * (1 + math.sin(t / 7))
+        table = {
+            (0x01, 0x00): [0x41, 0x00, 0x18, 0x3B, 0x80, 0x00],
+            (0x01, 0x05): [0x41, 0x05, 40 + 84],
+            (0x01, 0x0B): [0x41, 0x0B, 101],
+            (0x01, 0x0C): [0x41, 0x0C, int(rpm * 4) >> 8, int(rpm * 4) & 0xFF],
+            (0x01, 0x0D): [0x41, 0x0D, 0],
+            (0x01, 0x0F): [0x41, 0x0F, 40 + 30],
+        }
+        if req == [0x03]:
+            return [self.kline_line(0x13, [0x43, 0x01, 0x10, 0x00, 0x00, 0x00, 0x00])]
+        data = table.get(tuple(req[:2]))
+        return [self.kline_line(0x13, data)] if data else ["NO DATA"]
 
     def obd2_reply(self, req, t):
         cid = "7E8"
@@ -396,7 +421,7 @@ def serve(chip, vehicle, host="0.0.0.0", port=35000, verbose=False):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--chip", choices=["genuine", "v15", "v21", "stn"], default="v15")
-    ap.add_argument("--vehicle", choices=["toyota", "obd2", "ev"], default="toyota")
+    ap.add_argument("--vehicle", choices=["toyota", "lc100", "obd2", "ev"], default="toyota")
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=35000)
     ap.add_argument("-v", "--verbose", action="store_true")

@@ -99,11 +99,30 @@ final class EmulatorIntegrationTests: XCTestCase {
         XCTAssertEqual(report.bus, .kLine)
         XCTAssertEqual(report.keyBytes, KeyBytes(kw1: 0xD0, kw2: 0x8F))
         let samples = try await s.read(requestID: "blk01")
-        let rpm = try XCTUnwrap(samples.first { $0.signalID == "engine_rpm" })
+        let rpm = try XCTUnwrap(samples.first { $0.signalID == "m21_engine_rpm" })
         XCTAssert((600...2000).contains(rpm.value), "rpm \(rpm.value)")
         let dtcs = try await s.readDTCs()
         XCTAssertEqual(dtcs.map(\.code), ["P0110"])
         try await s.clearDTCs()
+        await s.disconnect()
+        _ = emu
+    }
+
+    /// Replays the behaviour of the user's real 2003 Land Cruiser: init OK at 0x13 / 9600 with
+    /// key bytes E9 8F, Mode 21 ignored, standard OBD answered on header 82 13 F0.
+    func testRealLC100AnswersStandardOBDOnHeader8213F0() async throws {
+        let (s, emu) = try session("v15", "lc100", profile: "toyota-lc100-1hdfte-mobd")
+        let report = try await s.connect()
+        XCTAssertEqual(report.bus, .kLine)
+        XCTAssertEqual(report.keyBytes, KeyBytes(kw1: 0xE9, kw2: 0x8F))
+        XCTAssertTrue(report.variantName.contains("82 13 F0"), report.variantName)
+        let rpm = try await s.read(requestID: "rpm")
+        let v = try XCTUnwrap(rpm.first { $0.signalID == "engine_rpm" })
+        XCTAssert((700...1400).contains(v.value), "rpm \(v.value)")
+        let ect = try await s.read(requestID: "ect")
+        XCTAssertEqual(ect.first?.value, 84)
+        let dtcs = try await s.readDTCs()
+        XCTAssertEqual(dtcs.map(\.code), ["P0110"])
         await s.disconnect()
         _ = emu
     }
@@ -196,7 +215,7 @@ final class EmulatorIntegrationTests: XCTestCase {
         let frames = await collector.value
         XCTAssertEqual(frames, 1)                    // only "STOPPED": K-Line is quiet without a tester
         let samples = try await s.read(requestID: "blk01")
-        XCTAssertNotNil(samples.first { $0.signalID == "engine_rpm" })
+        XCTAssertNotNil(samples.first { $0.signalID == "m21_engine_rpm" })
         await s.disconnect()
         _ = emu
     }

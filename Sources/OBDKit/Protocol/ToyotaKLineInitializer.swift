@@ -29,6 +29,8 @@ public struct KLineProbeConfig: Codable, Sendable, Hashable {
     public var discoveryBatch: Int = 3
 
     public static let defaultDiscovery: [KLineCandidate] = [
+        .init("82 13 F0", "01 00"),   // owners' Land Cruiser 100 setting: standard OBD, tester F0
+        .init("82 13 F1", "01 00"),
         .init("81 13 F1", "3E"),      // TesterPresent: 1 data byte, so format 0x81 is exact
         .init("82 13 F1", "21 01"),   // Toyota live-data block with the length set to 2
         .init("82 10 F1", "21 01"),   // engine ECU at 0x10
@@ -161,7 +163,9 @@ public struct KLineProbeResult: Sendable, Hashable {
 
 /// Toyota / legacy K-Line connection finder.
 ///
-/// Never sends `01 00` (Toyota M-OBD ECUs ignore it or drop the bus). For each
+/// Tries the profile's `probeRequest` first. Standard `01 00` is only sent if the profile
+/// asks for it or by the discovery pass (a 2003 1HD-FTE ignored Mode 21 but owners
+/// read Mode 01 with header 82 13 F0). For each
 /// protocol × baud × init address it performs one bus init, reads the key bytes,
 /// and then tries every header against the probe request (`21 01`) on that live
 /// session, because a header change needs no re-init. The first positive

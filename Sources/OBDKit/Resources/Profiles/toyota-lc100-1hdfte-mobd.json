@@ -9,7 +9,7 @@
     "years": "2000-2006",
     "engine": "1HD-FTE 4.2L turbo diesel",
     "fuel": "diesel",
-    "notes": "Non-EOBD market ECU. Answers Toyota M-OBD on K-Line (pin 7) only; standard 01 00 discovery fails. Connection variants and Mode 21 byte maps are starting points: confirm with the Raw Terminal + obd_log_analyzer before marking signals verified. Requests carry no 'ecu' on purpose: they use whatever header the winning connection variant set with ATSH."
+    "notes": "Non-EOBD market ECU. Answers Toyota M-OBD on K-Line (pin 7) only; 5-baud init at 0x13 / 9600 baud works (key bytes E9 8F). Mode 21 got no reply on a real 2003 ECU; owners report standard Mode 01 PIDs answer on header 82 13 F0. Connection variants and Mode 21 byte maps are starting points: confirm with the Raw Terminal + obd_log_analyzer before marking signals verified. Requests carry no 'ecu' on purpose: they use whatever header the winning connection variant set with ATSH."
   },
   "adapter": {
     "reset": {
@@ -47,6 +47,51 @@
   },
   "connection": {
     "variants": [
+      {
+        "name": "KWP2000 5-baud @0x13, 9600 baud, header 82 13 F0, standard OBD (owners' setting)",
+        "protocol": "4",
+        "setup": [
+          {
+            "cmd": "ATSP4",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIB96",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATIIA13",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATSH 82 13 F0",
+            "expect": "OK"
+          },
+          {
+            "cmd": "ATKW0",
+            "expect": "OK",
+            "optional": true,
+            "note": "Accept Toyota's non-standard key bytes."
+          },
+          {
+            "cmd": "ATSW00",
+            "expect": "OK",
+            "optional": true,
+            "note": "No ELM wakeups; OBDKit sends its own heartbeat."
+          },
+          {
+            "cmd": "ATSTFF",
+            "expect": "OK",
+            "note": "~1 s response timeout while the ECU warms up."
+          }
+        ],
+        "busInit": {
+          "cmd": "ATSI",
+          "expect": "OK",
+          "timeoutMs": 12000
+        },
+        "probe": "01 00"
+      },
       {
         "name": "KWP2000 5-baud @0x13, 9600 baud, header 81 13 F1",
         "protocol": "4",
@@ -246,15 +291,113 @@
   },
   "requests": [
     {
-      "id": "blk01",
-      "name": "Toyota Mode 21 block 01 (engine live data)",
-      "command": "21 01",
+      "id": "pids_00",
+      "name": "Supported PIDs 01-20",
+      "command": "01 00",
       "echoBytes": 1,
+      "pollMs": 0,
+      "signals": []
+    },
+    {
+      "id": "rpm",
+      "command": "01 0C",
       "pollMs": 250,
       "signals": [
         {
           "id": "engine_rpm",
           "name": "Engine Speed",
+          "unit": "rpm",
+          "formula": "(A*256+B)/4",
+          "min": 0,
+          "max": 4500,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+        }
+      ]
+    },
+    {
+      "id": "vss",
+      "command": "01 0D",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "vehicle_speed",
+          "name": "Vehicle Speed",
+          "unit": "km/h",
+          "formula": "A",
+          "min": 0,
+          "max": 200,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+        }
+      ]
+    },
+    {
+      "id": "ect",
+      "command": "01 05",
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "coolant_temp",
+          "name": "Coolant Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 130,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+        }
+      ]
+    },
+    {
+      "id": "iat",
+      "command": "01 0F",
+      "pollMs": 2000,
+      "signals": [
+        {
+          "id": "intake_air_temp",
+          "name": "Intake Air Temperature",
+          "unit": "°C",
+          "formula": "A-40",
+          "min": -40,
+          "max": 100,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "command": "01 0B",
+      "pollMs": 500,
+      "signals": [
+        {
+          "id": "boost_map",
+          "name": "Boost / Manifold Pressure",
+          "unit": "kPa",
+          "formula": "A",
+          "min": 0,
+          "max": 255,
+          "decimals": 0,
+          "verified": false,
+          "note": "Standard OBD PID; owners report the 1HD-FTE answers these on header 82 13 F0. Confirm against the dash."
+        }
+      ]
+    },
+    {
+      "id": "blk01",
+      "name": "Toyota Mode 21 block 01 (engine live data) (not polled: no reply seen on a real 2003 ECU)",
+      "command": "21 01",
+      "echoBytes": 1,
+      "pollMs": 0,
+      "signals": [
+        {
+          "id": "m21_engine_rpm",
+          "name": "Engine Speed (Toyota block)",
           "unit": "rpm",
           "formula": "u16(0)/4",
           "min": 0,
@@ -264,8 +407,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "coolant_temp",
-          "name": "Coolant Temperature",
+          "id": "m21_coolant_temp",
+          "name": "Coolant Temperature (Toyota block)",
           "unit": "°C",
           "formula": "C-40",
           "min": -40,
@@ -275,8 +418,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "intake_air_temp",
-          "name": "Intake Air Temperature",
+          "id": "m21_intake_air_temp",
+          "name": "Intake Air Temperature (Toyota block)",
           "unit": "°C",
           "formula": "D-40",
           "min": -40,
@@ -286,8 +429,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "boost_map",
-          "name": "Boost / Manifold Pressure",
+          "id": "m21_boost_map",
+          "name": "Boost / Manifold Pressure (Toyota block)",
           "unit": "kPa",
           "formula": "E",
           "min": 0,
@@ -297,8 +440,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "vehicle_speed",
-          "name": "Vehicle Speed",
+          "id": "m21_vehicle_speed",
+          "name": "Vehicle Speed (Toyota block)",
           "unit": "km/h",
           "formula": "F",
           "min": 0,
@@ -308,8 +451,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "accel_pedal",
-          "name": "Accelerator Pedal Position",
+          "id": "m21_accel_pedal",
+          "name": "Accelerator Pedal Position (Toyota block)",
           "unit": "%",
           "formula": "G*100/255",
           "min": 0,
@@ -319,8 +462,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "battery_voltage",
-          "name": "Battery Voltage",
+          "id": "m21_battery_voltage",
+          "name": "Battery Voltage (Toyota block)",
           "unit": "V",
           "formula": "H/10",
           "min": 8,
@@ -333,14 +476,14 @@
     },
     {
       "id": "blk02",
-      "name": "Toyota Mode 21 block 02 (injection)",
+      "name": "Toyota Mode 21 block 02 (injection) (not polled: no reply seen on a real 2003 ECU)",
       "command": "21 02",
       "echoBytes": 1,
-      "pollMs": 500,
+      "pollMs": 0,
       "signals": [
         {
-          "id": "injection_volume",
-          "name": "Injection Volume",
+          "id": "m21_injection_volume",
+          "name": "Injection Volume (Toyota block)",
           "unit": "mm³/st",
           "formula": "u16(0)/100",
           "min": 0,
@@ -350,8 +493,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "spill_valve_duty",
-          "name": "Spill Control Valve",
+          "id": "m21_spill_valve_duty",
+          "name": "Spill Control Valve (Toyota block)",
           "unit": "°CA",
           "formula": "s16(2)/100",
           "min": -20,
@@ -361,8 +504,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "tcv_duty",
-          "name": "Timing Control Valve Duty",
+          "id": "m21_tcv_duty",
+          "name": "Timing Control Valve Duty (Toyota block)",
           "unit": "%",
           "formula": "E*100/255",
           "min": 0,
@@ -372,8 +515,8 @@
           "note": "CANDIDATE position only: confirm with the Raw Terminal capture + obd_log_analyzer (REF lines) before trusting it."
         },
         {
-          "id": "injection_timing",
-          "name": "Injection Timing",
+          "id": "m21_injection_timing",
+          "name": "Injection Timing (Toyota block)",
           "unit": "°CA",
           "formula": "s8(F)/2",
           "min": -20,
@@ -386,15 +529,20 @@
     },
     {
       "id": "blk03",
-      "name": "Toyota Mode 21 block 03",
+      "name": "Toyota Mode 21 block 03 (not polled: no reply seen on a real 2003 ECU)",
       "command": "21 03",
       "echoBytes": 1,
-      "pollMs": 1000,
+      "pollMs": 0,
       "signals": []
     }
   ],
   "dtc": {
     "read": [
+      {
+        "command": "03",
+        "format": "obd03",
+        "note": "Some K-Line Toyotas also answer the generic service."
+      },
       {
         "command": "13",
         "format": "kwp13",
@@ -404,23 +552,18 @@
         "command": "18 00 FF 00",
         "format": "kwp18",
         "note": "KWP2000 ReadDTCByStatus, all groups."
-      },
-      {
-        "command": "03",
-        "format": "obd03",
-        "note": "Some K-Line Toyotas also answer the generic service."
       }
     ],
     "clear": [
       {
-        "command": "14 FF 00",
-        "format": "ack",
-        "note": "KWP2000 ClearDiagnosticInformation. Engine off, ignition on."
-      },
-      {
         "command": "04",
         "format": "ack",
         "note": "Generic clear (fallback)."
+      },
+      {
+        "command": "14 FF 00",
+        "format": "ack",
+        "note": "KWP2000 ClearDiagnosticInformation. Engine off, ignition on."
       }
     ]
   },
@@ -440,12 +583,13 @@
       "01"
     ],
     "headers": [
-      "81 13 F1",
       "82 13 F0",
+      "82 13 F1",
+      "81 13 F1",
       "68 6A F1"
     ],
-    "probeRequest": "21 01",
-    "expectResponse": "61 01",
+    "probeRequest": "01 00",
+    "expectResponse": "41 00",
     "responseTimeout": "FF",
     "settleMs": 400,
     "initTimeoutMs": 12000

@@ -156,7 +156,6 @@ final class CloneAndKLineTests: XCTestCase {
         XCTAssertEqual(r.probeRequest, "21 01")
         XCTAssertEqual(r.attempt.initAddress, "13")
         XCTAssertEqual(r.asVariant().setup.first { $0.cmd.hasPrefix("ATSH") }?.cmd, "ATSH 82 13 F1")
-        XCTAssertFalse(adapter.sent.contains("0100"))
     }
 
     func testDiscoveryLocksOnNegativeReplyAndReinitsBetweenBatches() async throws {
@@ -172,8 +171,8 @@ final class CloneAndKLineTests: XCTestCase {
         XCTAssertEqual(r.attempt.header, "82 13 F1")
         XCTAssertEqual(r.probeRequest, "1A 80")
         XCTAssertEqual(r.probePayload.first, 0x7F)
-        // 1 init for the header pass + 1 per further discovery batch (9 / 3 = 3 batches) + re-open.
-        XCTAssertEqual(adapter.sent.filter { $0 == "ATSI" }.count, 4)
+        // 1 init for the header pass + 1 per further discovery batch (11 / 3 = 4 batches) + re-open.
+        XCTAssertEqual(adapter.sent.filter { $0 == "ATSI" }.count, 5)
     }
 
     func testPlanSkips9600BaudOnStrippedClone() {
