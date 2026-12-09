@@ -25,16 +25,20 @@ jobs:
       - name: Build OBDKit + OBDUI for iOS
         run: |
           xcodebuild -scheme OBDKit-Package -destination 'generic/platform=iOS Simulator' \
-            -skipPackagePluginValidation build | tail -n 40
-          test ${PIPESTATUS[0]} -eq 0
+            -skipPackagePluginValidation build > xb.log 2>&1 || status=$?
+          grep -E "error:" xb.log | sort -u | head -80 || true
+          tail -n 20 xb.log
+          test ${status:-0} -eq 0
       - name: Build the app
         run: |
           brew install xcodegen
           xcodegen generate
           git diff --exit-code App/   # xcodegen must not rewrite Info.plist / entitlements
           xcodebuild -project OBD.xcodeproj -scheme OBD -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40
-          test ${PIPESTATUS[0]} -eq 0
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > xb-app.log 2>&1 || status=$?
+          grep -E "error:" xb-app.log | sort -u | head -80 || true
+          tail -n 20 xb-app.log
+          test ${status:-0} -eq 0
           plist=$(find build -name Info.plist -path "*OBD.app/Info.plist" | head -1)
           plutil -p "$plist" | grep -E "NSBluetoothAlwaysUsageDescription|NSLocalNetworkUsageDescription|CarPlaySceneDelegate"
           test $(plutil -p "$plist" | grep -cE "NSBluetoothAlwaysUsageDescription|NSLocalNetworkUsageDescription|CarPlaySceneDelegate") -eq 3
