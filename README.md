@@ -69,6 +69,9 @@ swift test                                                         # on macOS
   probe, CAN/K-Line sniffer, settings, and a CarPlay driving-task scene. The view logic lives in
   `OBDKit/Presentation` and is unit-tested (43 XCTests in total); the SwiftUI/CarPlay layer
   (`OBDUI`) is iOS-only.
+* "Ask AI" mechanic assistant (phone only): explains trouble codes and answers questions with
+  the live readings attached, using Claude with your own Anthropic API key (stored in the
+  Keychain). See `docs/ARCHITECTURE.md` section 8.
 
 ## Building the app
 

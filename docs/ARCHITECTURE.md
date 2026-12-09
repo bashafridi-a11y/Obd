@@ -238,6 +238,20 @@ signal. Clearing codes, the terminal and the sniffer stay on the phone. The enti
 signed with the empty `App/OBD.entitlements`; afterwards point `CODE_SIGN_ENTITLEMENTS` in `project.yml`
 at `App/OBD-CarPlay.entitlements`.
 
+### AI mechanic assistant ("Ask AI")
+
+On the phone only, never on CarPlay. `Sources/OBDKit/AI/` (unit-tested) builds raw Messages API
+requests (Swift has no official SDK): model `claude-opus-5-5`, `anthropic-version: 2026-10-21`,
+effort `medium`, adaptive thinking (the default; it can't be disabled on this model), top-level
+`cache_control` so follow-up questions reuse the cached conversation, and `fallbacks: "default"`
+(beta `server-side-fallback-2026-07-01`) so a classifier decline is retried on another model.
+Each question is sent with a `MechanicSnapshot`: readings in the user's units with min/max,
+warning thresholds and an "unverified decoding" flag, stored and pending DTCs, recent warnings and
+the owner's notes. The VIN is sent only when the user turns that on. The conversation is
+append-only and returns assistant content unchanged, thinking blocks included. `OBDUI/AIAssistant.swift`
+stores the user's own API key in the Keychain and makes the request. The assistant only reads; it
+has no way to send commands to the car.
+
 ## 9. App integration notes
 
 * Info.plist: `NSLocalNetworkUsageDescription`, `NSBluetoothAlwaysUsageDescription`,

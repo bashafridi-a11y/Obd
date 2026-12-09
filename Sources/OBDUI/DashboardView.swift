@@ -6,6 +6,7 @@ public struct DashboardView: View {
     @ObservedObject var model: AppModel
     @State private var page = 0
     @State private var editing = false
+    @State private var aiQuestion: AIQuestion?
 
     public init(model: AppModel) { self.model = model }
 
@@ -53,12 +54,22 @@ public struct DashboardView: View {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button("Edit") { editing = true }
                 }
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        aiQuestion = AIQuestion()
+                    } label: {
+                        Label("Ask AI", systemImage: "sparkles")
+                    }
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     ConnectButton(model: model)
                 }
             }
             .sheet(isPresented: $editing) {
                 GaugePicker(model: model, page: page)
+            }
+            .sheet(item: $aiQuestion) { q in
+                AIChatView(model: model, question: q.text)
             }
         }
     }

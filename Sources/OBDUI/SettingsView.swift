@@ -71,6 +71,8 @@ public struct SettingsView: View {
                     ConnectButton(model: model)
                 }
 
+                AISettingsSection(ai: model.ai)
+
                 Section("Units") {
                     Picker("Units", selection: $model.settings.units) {
                         ForEach(UnitSystem.allCases) { Text($0.label).tag($0) }

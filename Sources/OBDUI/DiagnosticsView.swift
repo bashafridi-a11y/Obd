@@ -5,6 +5,7 @@ import OBDKit
 public struct DiagnosticsView: View {
     @ObservedObject var model: AppModel
     @State private var confirmClear = false
+    @State private var aiQuestion: AIQuestion?
 
     public init(model: AppModel) { self.model = model }
 
@@ -34,11 +35,26 @@ public struct DiagnosticsView: View {
                     if model.dtcs.isEmpty {
                         Text(model.dtcsReadAt == nil ? "Not read yet" : "No codes").foregroundColor(.secondary)
                     }
-                    ForEach(model.dtcs) { DTCRow(code: $0, text: model.describe($0)) }
+                    ForEach(model.dtcs) { code in
+                        DTCRow(code: code, text: model.describe(code))
+                            .swipeActions { explainAction(code) }
+                            .contextMenu { explainAction(code) }
+                    }
+                    if !model.dtcs.isEmpty || !model.pendingDTCs.isEmpty {
+                        Button {
+                            aiQuestion = AIQuestion("Explain my trouble codes: likely causes, how urgent they are, and what to check first.")
+                        } label: {
+                            Label("Explain these codes with AI", systemImage: "sparkles")
+                        }
+                    }
                 }
                 if !model.pendingDTCs.isEmpty {
                     Section("Pending codes (\(model.pendingDTCs.count))") {
-                        ForEach(model.pendingDTCs) { DTCRow(code: $0, text: model.describe($0)) }
+                        ForEach(model.pendingDTCs) { code in
+                            DTCRow(code: code, text: model.describe(code))
+                                .swipeActions { explainAction(code) }
+                                .contextMenu { explainAction(code) }
+                        }
                     }
                 }
 
@@ -105,7 +121,28 @@ public struct DiagnosticsView: View {
             } message: {
                 Text("This also turns off the check engine light and resets readiness monitors and freeze-frame data. Engine off, ignition on.")
             }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        aiQuestion = AIQuestion()
+                    } label: {
+                        Label("Ask AI", systemImage: "sparkles")
+                    }
+                }
+            }
+            .sheet(item: $aiQuestion) { q in
+                AIChatView(model: model, question: q.text)
+            }
         }
+    }
+
+    private func explainAction(_ code: DiagnosticTroubleCode) -> some View {
+        Button {
+            aiQuestion = AIQuestion("Explain trouble code \(code.code) on my vehicle: likely causes, how urgent it is, and what to check first.")
+        } label: {
+            Label("Explain with AI", systemImage: "sparkles")
+        }
+        .tint(.purple)
     }
 }
 

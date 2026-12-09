@@ -66,6 +66,7 @@ public final class AppModel: ObservableObject {
         }
     }
     @Published public private(set) var lastWarning: WarningEvent?
+    @Published public private(set) var warningHistory: [WarningEvent] = []
     @Published public private(set) var trip = TripComputer()
 
     // Diagnostics
@@ -89,6 +90,8 @@ public final class AppModel: ObservableObject {
     @Published public private(set) var isScanning = false
 
     public let dtcLibrary = DTCLibrary.bundled()
+    /// "Ask AI" mechanic assistant (phone only, never on CarPlay).
+    public let ai: AIAssistantModel
     public let log = TrafficLog()
     public private(set) var session: ELM327SessionManager?
 
@@ -103,6 +106,7 @@ public final class AppModel: ObservableObject {
 
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        self.ai = AIAssistantModel(defaults: defaults)
         let loaded = (defaults.data(forKey: "settings")).flatMap { try? JSONDecoder().decode(AppSettings.self, from: $0) } ?? AppSettings()
         let profiles = ProfileStore.bundledProfiles().sorted { $0.name < $1.name }
         self.profiles = profiles
@@ -267,7 +271,10 @@ public final class AppModel: ObservableObject {
     private func raiseWarning(_ id: String, value: Double) {
         let name = specs[id]?.name ?? id
         let text = "\(name): " + converter.format(value, unit: specs[id]?.unit, decimals: specs[id]?.decimals ?? 0)
-        lastWarning = WarningEvent(signalID: id, name: name, text: text, date: Date())
+        let event = WarningEvent(signalID: id, name: name, text: text, date: Date())
+        lastWarning = event
+        warningHistory.append(event)
+        if warningHistory.count > 50 { warningHistory.removeFirst(warningHistory.count - 50) }
         #if canImport(UIKit)
         if settings.hapticAlarms { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
         #endif
