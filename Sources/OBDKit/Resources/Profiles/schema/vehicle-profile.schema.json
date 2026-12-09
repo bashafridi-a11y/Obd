@@ -73,6 +73,22 @@
     },
     "kLineProbe": {
       "$ref": "#/$defs/kLineProbe"
+    },
+    "ambientPressure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "idleBelowRpm": {
+          "type": "number"
+        }
+      },
+      "description": "Learn outside air pressure from the lowest idle reading of an absolute manifold-pressure signal; derived signals reference it as {ambient_pressure} (e.g. boost)."
     }
   },
   "$defs": {

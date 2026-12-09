@@ -121,13 +121,15 @@ final class EmulatorIntegrationTests: XCTestCase {
         XCTAssert((700...1400).contains(v.value), "rpm \(v.value)")
         let ect = try await s.read(requestID: "ect")
         XCTAssertEqual(ect.first?.value, 84)
-        // The real ECU answers no trouble-code service: the user gets the blink-code hint.
-        do {
-            _ = try await s.readDTCs()
-            XCTFail("expected an unsupported error")
-        } catch let SessionError.unsupportedOperation(msg) {
-            XCTAssertTrue(msg.contains("TE1"), msg)
-        }
+        // Mode 03 is 1 byte: the session must rewrite the header to 81 13 F0 or the ECU ignores it.
+        let dtcs = try await s.readDTCs()
+        XCTAssertEqual(dtcs.map(\.code), ["P0110"])
+        // Boost = manifold pressure minus the ambient pressure learned at idle.
+        let map = try await s.read(requestID: "map")
+        let boost = try XCTUnwrap(map.first { $0.signalID == "boost" })
+        XCTAssertEqual(boost.value, 0, accuracy: 0.001)
+        let log = await s.log.exportText()
+        XCTAssertTrue(log.contains("ATSH 81 13 F0"), "header length not corrected")
         await s.disconnect()
         _ = emu
     }

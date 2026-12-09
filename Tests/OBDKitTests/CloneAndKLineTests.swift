@@ -175,6 +175,15 @@ final class CloneAndKLineTests: XCTestCase {
         XCTAssertEqual(adapter.sent.filter { $0 == "ATSI" }.count, 5)
     }
 
+    func testKWPHeaderLengthFollowsRequest() {
+        XCTAssertEqual(ELM327SessionManager.kwpHeader("82 13 F0", forDataLength: 1), "81 13 F0")
+        XCTAssertEqual(ELM327SessionManager.kwpHeader("8213F0", forDataLength: 4), "84 13 F0")
+        XCTAssertEqual(ELM327SessionManager.kwpHeader("C2 33 F1", forDataLength: 1), "C1 33 F1")
+        XCTAssertNil(ELM327SessionManager.kwpHeader("82 13 F0", forDataLength: 2))   // already right
+        XCTAssertNil(ELM327SessionManager.kwpHeader("80 13 F1", forDataLength: 2))   // adapter fills it in
+        XCTAssertNil(ELM327SessionManager.kwpHeader("68 6A F1", forDataLength: 1))   // ISO 9141, no length
+    }
+
     func testPlanSkips9600BaudOnStrippedClone() {
         var caps = AdapterCapabilities()
         caps.unsupported = [.isoBaud9600]

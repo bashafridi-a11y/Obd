@@ -497,6 +497,13 @@ public actor ELM327SessionManager {
 
     /// Sends a hex request on the bus, honouring the inter-request gap (K-Line P3min).
     private func busRequestRaw(_ hex: String, timeout: Duration) async throws -> ELMReply {
+        // ISO 14230 headers carry the data length in the format byte (82 = 2 bytes follow).
+        // Some adapters send it unchanged, and the ECU then ignores any request of another
+        // length (a 2003 1HD-FTE answered 2-byte 01 xx on 82 13 F0 but not 1-byte 03).
+        if bus == .kLine, let h = settings.header, let n = Hex.bytes(hex)?.count,
+           let fixed = Self.kwpHeader(h, forDataLength: n) {
+            _ = try await run(.init("ATSH " + fixed, expect: "OK"))
+        }
         let gap = profile.resolvedTiming.interRequestDelay
         let since = ContinuousClock.now - lastBusRequest
         if since < gap { try await Task.sleep(for: gap - since) }
@@ -604,6 +611,23 @@ public actor ELM327SessionManager {
 
     // MARK: Signal decoding
 
+    /// Lowest idle manifold pressure seen this connection: ambient pressure for boost.
+    private var ambientKPa: Double?
+    public static let ambientSignalID = "ambient_pressure"
+
+    private func learnAmbientPressure(from samples: [SignalSample], at now: Date) -> SignalSample? {
+        guard let cfg = profile.ambientPressure,
+              let map = samples.first(where: { $0.signalID == cfg.source }), map.value > 50 else { return nil }
+        if let rpm = latest["engine_rpm"]?.value, rpm >= (cfg.idleBelowRpm ?? 1000) {
+            return nil
+        }
+        // The lowest idle reading wins: intake depression at idle is under 1 kPa on a diesel,
+        // and a stray high reading (revving before rpm was polled) never sticks.
+        ambientKPa = min(ambientKPa ?? map.value, map.value)
+        return SignalSample(signalID: Self.ambientSignalID, name: "Ambient Pressure", value: ambientKPa!,
+                            unit: "kPa", decimals: 0, verified: false, requestID: nil, timestamp: now)
+    }
+
     private func decodeSignals(_ req: VehicleProfile.Request, _ match: ResponseMatcher.Match) -> [SignalSample] {
         let now = Date()
         var out: [SignalSample] = []
@@ -619,6 +643,10 @@ public actor ELM327SessionManager {
             }
         }
         for s in out { latest[s.signalID] = s }
+        if let amb = learnAmbientPressure(from: out, at: now) {
+            latest[amb.signalID] = amb
+            out.append(amb)
+        }
 
         // Derived signals that depend on anything just updated.
         let updated = Set(out.map(\.signalID))
@@ -1004,6 +1032,16 @@ public actor ELM327SessionManager {
 
     private func releaseBus() {
         if busWaiters.isEmpty { busBusy = false } else { busWaiters.removeFirst().resume() }
+    }
+
+    /// The header with its KWP2000 format-byte length set to `n`, or nil when no change is
+    /// needed: not an address-mode format byte (ISO 9141 "68 6A F1"), length 0 (the adapter
+    /// fills it in), already right, or a request too long for the 6-bit field.
+    static func kwpHeader(_ header: String, forDataLength n: Int) -> String? {
+        guard let bytes = Hex.bytes(header), bytes.count == 3, (1...63).contains(n) else { return nil }
+        let fmt = bytes[0]
+        guard fmt & 0x80 != 0, fmt & 0x3F != 0, Int(fmt & 0x3F) != n else { return nil }
+        return Hex.string([(fmt & 0xC0) | UInt8(n), bytes[1], bytes[2]])
     }
 
     static func isUnsupportedReply(_ error: SessionError) -> Bool {

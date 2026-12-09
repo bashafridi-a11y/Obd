@@ -17,8 +17,8 @@ Chips
   stn      OBDLink-style STN2120: answers STI/STDI
 
 Vehicles
-  lc100    as logged on a real 2003 HDJ100 (KW E9 8F): same init, but only Mode 01 on
-           header 82 13 F0 answers; Mode 21, 3E and every other header get NO DATA.
+  lc100    as logged on a real 2003 HDJ100 (KW E9 8F): same init, but only Mode 01/03 on
+           header 8L 13 F0 (L = data length) answers; Mode 21, 3E and every other header get NO DATA.
   toyota   1HD-FTE-like K-Line ECU: answers only ATSP4 + ATIB96 + ATIIA13 (+ ATKW0, because its
            key bytes are non-standard) with header 81 13 F1 (or 82 13 F0). Ignores 01 00.
            Drops the session after 5 s without traffic (P3max) -> NO DATA until re-init.
@@ -233,12 +233,13 @@ class Adapter:
             hdr = (self.header or "").upper()
             if self.vehicle == "lc100":
                 # As logged on a real 2003 HDJ100: only standard OBD on header 82 13 F0 answers.
-                if hdr != "8213F0" or req[:1] != [0x01]:
+                # The format byte must carry the real data length (82 for 01 0C, 81 for 03).
+                if hdr != "%02X13F0" % (0x80 | len(req)) or req[:1] not in ([0x01], [0x03]):
                     return ["NO DATA"]
                 self.last_bus = time.time()
                 time.sleep(0.06)
                 return self.lc100_reply(req, t)
-            if hdr not in ("8113F1", "8213F0"):
+            if not (hdr.startswith("8") and hdr[2:] in ("13F1", "13F0")):
                 return ["NO DATA"]
             self.last_bus = time.time()
             time.sleep(0.06)
@@ -276,7 +277,7 @@ class Adapter:
         return [self.kline_line(0x13, [0x7F, req[0], 0x11])]
 
     def lc100_reply(self, req, t):
-        rpm = 750 + 300 * (1 + math.sin(t / 7))
+        rpm = 750 + 50 * (1 + math.sin(t / 7))   # idling
         table = {
             (0x01, 0x00): [0x41, 0x00, 0x08, 0x3B, 0x00, 0x00],   # as the real ECU reports
             (0x01, 0x10): [0x41, 0x10, 0x05, 0xDC],
@@ -286,6 +287,8 @@ class Adapter:
             (0x01, 0x0D): [0x41, 0x0D, 0],
             (0x01, 0x0F): [0x41, 0x0F, 40 + 30],
         }
+        if req == [0x03]:
+            return [self.kline_line(0x13, [0x43, 0x01, 0x10, 0x00, 0x00, 0x00, 0x00])]
         data = table.get(tuple(req[:2]))
         return [self.kline_line(0x13, data)] if data else ["NO DATA"]
 

@@ -25,8 +25,18 @@ public struct VehicleProfile: Codable, Sendable, Identifiable, Hashable {
     public var requests: [Request]
     public var derived: [Signal]?
     public var dtc: DTCConfig?
+    /// Learns outside air pressure from a manifold-pressure signal, so derived signals can
+    /// show boost (`{ambient_pressure}`). Diesels have no throttle: MAP at idle ≈ ambient.
+    public var ambientPressure: AmbientPressure?
 
     // MARK: Nested types
+
+    public struct AmbientPressure: Codable, Sendable, Hashable {
+        /// Absolute manifold pressure signal id (kPa).
+        public var source: String
+        /// Only readings taken below this engine speed count (needs `engine_rpm`; default 1000).
+        public var idleBelowRpm: Double?
+    }
 
     public struct VehicleInfo: Codable, Sendable, Hashable {
         public var make: String?

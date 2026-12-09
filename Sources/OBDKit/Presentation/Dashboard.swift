@@ -100,7 +100,7 @@ public enum GaugeCatalog {
 
     /// Default first page: up to `count` signals, preferring the classic dashboard set.
     public static func defaultLayout(for profile: VehicleProfile, count: Int = 6) -> DashboardLayout {
-        let preferred = ["engine_rpm", "vehicle_speed", "coolant_temp", "boost_map", "map", "engine_load",
+        let preferred = ["engine_rpm", "vehicle_speed", "coolant_temp", "boost", "boost_map", "map", "engine_load",
                          "injection_volume", "accel_pedal", "throttle_pos", "battery_voltage", "module_voltage",
                          "soc_bms", "hv_power", "hv_voltage", "cell_delta_mv", "batt_temp_max", "fuel_rate"]
         let all = specs(for: profile)

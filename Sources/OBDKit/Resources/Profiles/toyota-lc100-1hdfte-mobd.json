@@ -611,5 +611,22 @@
     "responseTimeout": "FF",
     "settleMs": 400,
     "initTimeoutMs": 12000
-  }
+  },
+  "ambientPressure": {
+    "source": "boost_map",
+    "idleBelowRpm": 1000
+  },
+  "derived": [
+    {
+      "id": "boost",
+      "name": "Boost",
+      "unit": "kPa",
+      "formula": "{boost_map}-{ambient_pressure}",
+      "min": 0,
+      "max": 150,
+      "decimals": 0,
+      "verified": false,
+      "note": "Manifold pressure minus outside air pressure, learned from the lowest idle reading after connecting. Reads ~0 at idle; the 1HD-FTE makes roughly 80-100 kPa (0.8-1.0 bar) at full load."
+    }
+  ]
 }
