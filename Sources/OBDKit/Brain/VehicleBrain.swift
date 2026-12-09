@@ -78,6 +78,13 @@ public struct VehicleBrain: Codable, Sendable, Equatable {
         /// Quantity the user read off a reference, e.g. "battery_soc" → 62.
         public var references: [String: Double] = [:]
 
+        /// "dash_soc = 62, temp = 20" for display.
+        public var referenceText: String {
+            references.sorted { $0.key < $1.key }
+                .map { "\($0.key) = \(SignalFitter.formatNumber($0.value))" }
+                .joined(separator: ", ")
+        }
+
         public init(requestID: String, date: Date = Date(), data: [UInt8], references: [String: Double] = [:]) {
             self.requestID = requestID; self.date = date; self.data = data; self.references = references
         }

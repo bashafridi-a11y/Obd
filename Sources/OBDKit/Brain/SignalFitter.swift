@@ -84,7 +84,7 @@ public enum SignalFitter {
         return nil
     }
 
-    static func formatNumber(_ x: Double) -> String {
+    public static func formatNumber(_ x: Double) -> String {
         if x == x.rounded(), abs(x) < 1e9 { return String(Int64(x)) }
         var s = String(format: "%.4f", x)
         while s.hasSuffix("0") { s.removeLast() }

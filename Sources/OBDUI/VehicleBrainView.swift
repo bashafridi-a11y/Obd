@@ -47,7 +47,7 @@ struct VehicleBrainView: View {
                                     .font(.caption)
                                     .foregroundColor(s.verified == true ? .green : .orange)
                             }
-                            Text("\(r.header.map { "ECU \($0) · " } ?? "")\(r.command) · \(s.formula)\(s.unit.map { " \($0)" } ?? "")")
+                            Text(learnedDetail(r, s))
                                 .font(.caption.monospaced()).foregroundColor(.secondary)
                         }
                         .swipeActions {
@@ -114,7 +114,8 @@ private struct CustomLearnRequestView: View {
         let h = header.trimmingCharacters(in: .whitespaces).uppercased()
         let rx = receive.trimmingCharacters(in: .whitespaces).uppercased()
         let id = "brain_custom_" + (h.isEmpty ? "" : h + "_") + Hex.string(bytes, separator: "")
-        return VehicleBrain.LearnedRequest(id: id, name: "\(h.isEmpty ? "" : h + " ")\(Hex.string(bytes))",
+        let name = h.isEmpty ? Hex.string(bytes) : h + " " + Hex.string(bytes)
+        return VehicleBrain.LearnedRequest(id: id, name: name,
                                            header: h.isEmpty ? nil : h, receiveFilter: rx.isEmpty ? nil : rx,
                                            flowControlHeader: h.isEmpty || rx.isEmpty ? nil : h, command: Hex.string(bytes))
     }
@@ -200,9 +201,7 @@ struct LearnView: View {
         } header: {
             Text("Capture")
         } footer: {
-            Text("Request \(request.command)\(request.header.map { " to ECU \($0)" } ?? ""). "
-                 + "For each reading, type the value the dash (or a trusted gauge) shows at that moment. "
-                 + "Three or more readings at different values let the app find the bytes on its own.")
+            Text(captureFooter)
         }
     }
 
@@ -225,9 +224,7 @@ struct LearnView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Hex.string(c.data)).font(.caption.monospaced()).lineLimit(3)
                     if !c.references.isEmpty {
-                        Text(c.references.sorted { $0.key < $1.key }.map { "\($0.key) = \(SignalFitter.formatNumber($0.value))" }
-                            .joined(separator: ", "))
-                            .font(.caption).foregroundColor(.blue)
+                        Text(c.referenceText).font(.caption).foregroundColor(.blue)
                     }
                 }
             }
@@ -247,12 +244,11 @@ struct LearnView: View {
                                                   min: h.min, max: h.max)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(h.name).font(.headline)
-                    Text("\(h.formula)\(h.unit.map { " \($0)" } ?? "")").font(.caption.monospaced())
+                    Text(withUnit(h.formula, h.unit)).font(.caption.monospaced())
                     if let check = h.check { Text("Check: \(check)").font(.caption).foregroundColor(.secondary) }
                     if !captures.isEmpty {
                         if let last = report.decoded.last {
-                            Text("Latest: \(SignalFitter.formatNumber((last * 100).rounded() / 100))\(h.unit.map { " \($0)" } ?? "")")
-                                .font(.caption)
+                            Text(latestText(last, unit: h.unit)).font(.caption)
                         }
                         Text(report.summary).font(.caption).foregroundColor(report.verified ? .green : .secondary)
                     }
@@ -294,12 +290,7 @@ struct LearnView: View {
                         let report = BrainValidator.check(formula: c.formula, captures: captures, referenceKey: key,
                                                           min: nil, max: nil)
                         acceptButtons(report: report) { verified in
-                            VehicleProfile.Signal(
-                                id: hint?.id ?? Self.slug(fitName.isEmpty ? key : fitName),
-                                name: hint?.name ?? (fitName.isEmpty ? key : fitName),
-                                unit: hint?.unit ?? (fitUnit.isEmpty ? nil : fitUnit), formula: c.formula,
-                                min: hint?.min, max: hint?.max, verified: verified,
-                                note: "Found by the app's byte search against \(samples.count) dash readings")
+                            fitSignal(c.formula, key: key, hint: hint, readings: samples.count, verified: verified)
                         }
                     }
                 }
@@ -311,6 +302,23 @@ struct LearnView: View {
         } header: {
             Text("Byte search: \(key)")
         }
+    }
+
+    private var captureFooter: String {
+        let target = request.header.map { " to ECU " + $0 } ?? ""
+        return "Request " + request.command + target + ". For each reading, type the value the dash "
+            + "(or a trusted gauge) shows at that moment. Three or more readings at different values "
+            + "let the app find the bytes on its own."
+    }
+
+    private func fitSignal(_ formula: String, key: String, hint: BrainCandidate.Hint?, readings: Int,
+                           verified: Bool) -> VehicleProfile.Signal {
+        let name = fitName.isEmpty ? key : fitName
+        let unit = fitUnit.isEmpty ? nil : fitUnit
+        return VehicleProfile.Signal(id: hint?.id ?? Self.slug(name), name: hint?.name ?? name,
+                                     unit: hint?.unit ?? unit, formula: formula, min: hint?.min, max: hint?.max,
+                                     verified: verified,
+                                     note: "Found by the app's byte search against \(readings) dash readings")
     }
 
     static func slug(_ s: String) -> String {
@@ -352,7 +360,7 @@ struct LearnView: View {
                         Spacer()
                         Text("AI: \(p.confidence)").font(.caption).foregroundColor(.secondary)
                     }
-                    Text("\(p.formula) \(p.unit)").font(.caption.monospaced())
+                    Text(withUnit(p.formula, p.unit)).font(.caption.monospaced())
                     Text(p.reasoning).font(.caption).foregroundColor(.secondary)
                     Text("App check: " + item.report.summary).font(.caption)
                         .foregroundColor(item.report.verified ? .green : .secondary)
@@ -388,6 +396,20 @@ struct LearnView: View {
             .buttonStyle(.borderless)
         }
     }
+}
+
+func withUnit(_ text: String, _ unit: String?) -> String {
+    guard let unit, !unit.isEmpty else { return text }
+    return text + " " + unit
+}
+
+func latestText(_ value: Double, unit: String?) -> String {
+    withUnit("Latest: " + SignalFitter.formatNumber((value * 100).rounded() / 100), unit)
+}
+
+func learnedDetail(_ r: VehicleBrain.LearnedRequest, _ s: VehicleProfile.Signal) -> String {
+    let ecu = r.header.map { "ECU " + $0 + " · " } ?? ""
+    return withUnit(ecu + r.command + " · " + s.formula, s.unit)
 }
 
 struct AIResult: Identifiable {
