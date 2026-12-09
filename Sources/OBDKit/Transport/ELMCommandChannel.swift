@@ -19,7 +19,7 @@ public enum ChannelError: Error, Sendable, Equatable, CustomStringConvertible {
         switch self {
         case .timeout(let c, let p): return "No prompt after '\(c)'" + (p.isEmpty ? "" : " (partial: \(p))")
         case .transportClosed: return "Adapter link closed"
-        case .notStarted: return "Command channel not started"
+        case .notStarted: return "Not connected to the adapter. Tap Connect first; the Terminal keeps working even if the car does not answer."
         case .monitorActive: return "Bus monitor is running"
         }
     }
