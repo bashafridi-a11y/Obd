@@ -82,7 +82,7 @@ class WiCANTests(unittest.TestCase):
         self.assertEqual(ic.wican_formula("[B37:B39]/10000", 2), "([29]*65536+[30]*256+[31])/10000")
         self.assertEqual(ic.wican_formula("B3-40", 2), "A-40")
         self.assertEqual(ic.wican_formula("B4:2", 3), "bit(A,2)")
-        self.assertEqual(ic.wican_formula("S6", 2), "s8(C)")
+        self.assertEqual(ic.wican_formula("S6", 2), "s8(D)")  # single frame: B6 = message byte 5
         self.assertIsNone(ic.wican_formula("B1", 2))  # points at the echo
 
 
