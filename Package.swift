@@ -13,7 +13,11 @@ let package = Package(
         .target(
             name: "OBDKit",
             path: "Sources/OBDKit",
-            resources: [.copy("Resources/Profiles")]
+            resources: [
+                .copy("Resources/Profiles"),
+                .copy("Resources/Community"),
+                .copy("Resources/DTCDetails"),
+            ]
         ),
         .target(
             name: "OBDUI",
@@ -23,7 +27,8 @@ let package = Package(
         .testTarget(
             name: "OBDKitTests",
             dependencies: ["OBDKit"],
-            path: "Tests/OBDKitTests"
+            path: "Tests/OBDKitTests",
+            exclude: ["Fixtures"]
         )
     ]
 )

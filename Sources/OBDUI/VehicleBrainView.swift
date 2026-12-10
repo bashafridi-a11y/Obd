@@ -75,6 +75,11 @@ struct VehicleBrainView: View {
                     }
                 }
                 NavigationLink {
+                    CommunityLibraryView(model: model)
+                } label: {
+                    Label("Community library (\(CommunityLibrary.vehicles().count) vehicles)", systemImage: "books.vertical")
+                }
+                NavigationLink {
                     CustomLearnRequestView(model: model)
                 } label: {
                     Label("Custom request", systemImage: "square.and.pencil")
@@ -84,7 +89,7 @@ struct VehicleBrainView: View {
             } footer: {
                 Text("Learn mode only sends read requests. Capture replies while noting what the dash shows; "
                      + "the app finds the matching bytes and the AI suggests what the rest means. "
-                     + "Community data © OBDb contributors, CC BY-SA 4.0.")
+                     + "Community data © OBDb contributors (CC BY-SA 4.0), ev-obd-pids and MG-EV-OBD-PID (Apache-2.0).")
             }
 
             if model.brain != nil {
@@ -236,8 +241,33 @@ struct LearnView: View {
 
     // MARK: Community hints
 
+    /// Hints whose formula decodes every capture inside its range without contradicting a reference.
+    private var plausibleHints: [(BrainCandidate.Hint, Bool)] {
+        guard !captures.isEmpty else { return [] }
+        return hints.compactMap { h in
+            let r = BrainValidator.check(formula: h.formula, captures: captures,
+                                         referenceKey: referenceKeys.contains(h.id) ? h.id : nil,
+                                         min: h.min, max: h.max)
+            return r.plausible ? (h, r.verified) : nil
+        }
+    }
+
+    @ViewBuilder
+    private var acceptAllButton: some View {
+        let ok = hints.count > 1 ? plausibleHints : []
+        if ok.count > 1 {
+            Button {
+                model.acceptLearned(ok.map { BrainCandidate.Hint.signal($0.0, verified: $0.1, source: source) },
+                                    request: request)
+            } label: {
+                Label("Add all \(ok.count) plausible signals to the gauge list", systemImage: "plus.rectangle.on.rectangle")
+            }
+        }
+    }
+
     private var hintsSection: some View {
         Section {
+            acceptAllButton
             ForEach(hints, id: \.self) { h in
                 let report = BrainValidator.check(formula: h.formula, captures: captures,
                                                   referenceKey: referenceKeys.contains(h.id) ? h.id : nil,

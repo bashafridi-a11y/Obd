@@ -1,0 +1,1 @@
+{"id":"obdb-lincoln-town-car","make":"Lincoln","model":"Town Car","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/Lincoln-Town-Car","requests":[{"h":"720","c":"22 61 85","s":[{"i":"TOWNCAR_FLI_ALT","n":"Fuel level, alternate","f":"A*100/255","u":"%","lo":0,"hi":100,"p":"Fuel"}],"r":"728"}]}

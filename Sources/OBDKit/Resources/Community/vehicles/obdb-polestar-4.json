@@ -1,0 +1,1 @@
+{"id":"obdb-polestar-4","make":"Polestar","model":"4","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/Polestar-4","requests":[{"h":"1DD01637","c":"22 DD 01","s":[{"i":"POLESTAR4_TOT_DIST","n":"Total distance","f":"u24(0)","u":"km","lo":0,"hi":16777215,"p":"Trips"}],"r":"1EC6EE80","fc":true}]}

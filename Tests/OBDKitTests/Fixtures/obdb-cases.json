@@ -1,0 +1,3305 @@
+[
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCHARGE_MODE_V2L_AC_TARGET_VOLTAGE",
+"formula": "O",
+"bytes": "FFF8000000000000204000000000000032000118FF",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCHARGE_MODE_V2L_AC_TARGET_VOLTAGE",
+"formula": "O",
+"bytes": "FFF8000000001200204000000000000032000019C5",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCHARGE_MODE_V2L_AC_TARGET_VOLTAGE",
+"formula": "O",
+"bytes": "FFF800000000000020400000000000003200011EE1",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCHARGE_MODE_V2L_AC_TARGET_VOLTAGE",
+"formula": "O",
+"bytes": "FFF800000000000020400000000000003200011D07",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCHARGE_MODE_V2L_AC_TARGET_VOLTAGE",
+"formula": "O",
+"bytes": "FFF800000000000020400000000000003200011E14",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCHARGE_MODE_V2L_AC_TARGET_VOLTAGE",
+"formula": "O",
+"bytes": "FFF800000000000020400000000000003200011D21",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCHARGE_MODE_V2L_AC_TARGET_VOLTAGE",
+"formula": "O",
+"bytes": "FFF800000000000020400000000000003200011CA4",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCHARGE_MODE_V2L_AC_TARGET_VOLTAGE",
+"formula": "O",
+"bytes": "FFF800000000000020400000000000003200011D30",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_ODO_MI",
+"formula": "u24(9)",
+"bytes": "D0000000FF9300000001036E",
+"expected": 66414,
+"lo": 0,
+"hi": 16777215
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVAC_IAT_PASSENGER_LEGS_VENT",
+"formula": "J/2-40",
+"bytes": "0C058000FFFFFFFF6A7BFFFFFFFFFFFFFF6EFF1079000000000000000000000000000000",
+"expected": 21.5,
+"lo": -40,
+"hi": 87.5
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVAC_IAT_PASSENGER_LEGS_VENT",
+"formula": "J/2-40",
+"bytes": "0CCD8000FFFFFFFF6779FFFF0F0EFFFF096DFF1175000000000000000000000000000000",
+"expected": 20.5,
+"lo": -40,
+"hi": 87.5
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_TOTAL_RMS",
+"formula": "s16(21)/100",
+"bytes": "FFFFFFF80000000000000000000000000000001B830000000000003838003D000200010001000000000002015A00000000016501660305C005BD",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_T_A",
+"formula": "[27]-40",
+"bytes": "9FFF3FF80000000000000000000000000000001C3200000000000053530039000200000000000000000002015F0000000000F100F103055F055F",
+"expected": 43,
+"lo": -40,
+"hi": 215
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_CURRENT_A_RMS",
+"formula": "s16(13)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001C760000000000005353003900020000000000000000000101610000000000F300F303055F055F",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_FREQUENCY",
+"formula": "K",
+"bytes": "9FFF3FF80000000000000000000000000000001C7C0000000000005252003900020000000000010000000101620000000000F800F70305610560",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_INPUT_CURRENT_SENSOR_B_SIGNAL_VOLTAGE",
+"formula": "u16(39)/100",
+"bytes": "9FFF3FF800000000000000000000000000000000660000000000001E1E004200FA0000000000F900F9004F005000FB00F801BB01BB0304810490",
+"expected": 2.49,
+"lo": 0,
+"hi": 655.35
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_VOLTAGE_A_RMS",
+"formula": "u16(4)/10",
+"bytes": "9FFF3FF800000000000000000000000000000019300000000000003030003E000200000000000000000001014500000000018501850305BC05B7",
+"expected": 0,
+"lo": 0,
+"hi": 6553.5
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_A_RMS",
+"formula": "s16(23)/100",
+"bytes": "9FFF3FF800000000000000000000000000000019EE0000000000002F2F003E000100000000000000000001014A00000000018601870304FF04FA",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_TOTAL_RMS",
+"formula": "s16(21)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001A410000000000001B1A0041000100000000000000000001014C0000000001BF01C20305AB05A3",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_T_A",
+"formula": "[27]-40",
+"bytes": "9FFF3FF80000000000000000000000000000001A5D0000000000001B1A0041000100000000000000000001014E0000000001C001C20305AA05A0",
+"expected": -13,
+"lo": -40,
+"hi": 215
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_CURRENT_A_RMS",
+"formula": "s16(13)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001BAD00000000000050500038000200000000000000000001015A0000000000FD010003055D055D",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_FREQUENCY",
+"formula": "K",
+"bytes": "9FFF3FF80000000000000000000000000000001C560000000000005353003700020000000000000000000201600001000100F100F2030590058F",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_INPUT_CURRENT_SENSOR_B_SIGNAL_VOLTAGE",
+"formula": "u16(39)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001CE500000000000050500038000100000000000000000001016900000000010000FF0305CA05C8",
+"expected": 0,
+"lo": 0,
+"hi": 655.35
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_VOLTAGE_A_RMS",
+"formula": "u16(4)/10",
+"bytes": "9FFF3FF80000000000000000000000000000001D980000000000005C5C003800010000000000000000000101700000000000CE00CD0305780575",
+"expected": 0,
+"lo": 0,
+"hi": 6553.5
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_A_RMS",
+"formula": "s16(23)/100",
+"bytes": "9FFF3FF80002000000000000000007000700001DA50000FFD6FFEE292A003F00FA0000000000FA00F9004F016F00FB00FC019C01990305710581",
+"expected": -0.42,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_TOTAL_RMS",
+"formula": "s16(21)/100",
+"bytes": "9FFF3FF80003000000000000000011001100051D710000FFFDFFFF3738003C00FA0000000000FA00F90050016D00FA00FB016B01660305B105BF",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_T_A",
+"formula": "[27]-40",
+"bytes": "9FFF3FF80004000000000000070007000600771D9FFFF3FFF3FFF44D4F003900FA0000000000F900F80054017000F900FA010C01040305B905C6",
+"expected": 37,
+"lo": -40,
+"hi": 215
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_CURRENT_A_RMS",
+"formula": "s16(13)/100",
+"bytes": "9FFF3FF80006000000000000000013001A000007C10000FFFFFFF62E2E003E00F90000000000F900F9004F009900FB00F8018A018A0304AA04B9",
+"expected": 0.19,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_FREQUENCY",
+"formula": "K",
+"bytes": "9FFF3FF8000C00000000000000000A000F00001B2F00000001FFF92426004000FA0000000000F900F9004F015800FB00F801AB01A60305A805B2",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_INPUT_CURRENT_SENSOR_B_SIGNAL_VOLTAGE",
+"formula": "u16(39)/100",
+"bytes": "9FFF3FF8045C000000003C04670467000D171C1B7900A300A300004D46003A00D400000000010B00F90145015B010100F9010D01290305A605B9",
+"expected": 2.49,
+"lo": 0,
+"hi": 655.35
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_VOLTAGE_A_RMS",
+"formula": "u16(4)/10",
+"bytes": "9FFF3FF80917000000003C0D7806AC06CB18551D7F03C501E301E35A49003B01760000000000CD00C30152016E0119011500D4011C0304FE0514",
+"expected": 232.7,
+"lo": 0,
+"hi": 6553.5
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_A_RMS",
+"formula": "s16(23)/100",
+"bytes": "9FFF3FF80927000000003C0D7C06AE06CF19701DD803B801DD01DB5B4A003B00ED0000000000FF00FD015B01710118011A00D0011B0304FE0514",
+"expected": 4.77,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_TOTAL_RMS",
+"formula": "s16(21)/100",
+"bytes": "9FFF3FF8092E000000003C0D7A06AB06CF19131E1C03B701DC01DC5C4A003B00800000000001250120015701740117011700CF011A0304FE0514",
+"expected": 9.51,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_T_A",
+"formula": "[27]-40",
+"bytes": "9FFF3FF80935000000003C0E92073D075519FA1E8803F001F801F75F4D003900C900000000010500FD016401760114010F00C2010D0304FE0515",
+"expected": 55,
+"lo": -40,
+"hi": 215
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_CURRENT_A_RMS",
+"formula": "s16(13)/100",
+"bytes": "9FFF3FF80942000000003C05FF05FF000D18911D0701B501B500024A3D003C00F70000000000F900F90151016B011200F80117ED28530305BB05",
+"expected": 15.35,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_FREQUENCY",
+"formula": "K",
+"bytes": "9FFF3FF80956000000003C1280092F095117191B9D05C802E402E469570039007A00000000013701320146015B0122012400A000E203059905B4",
+"expected": 60,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_INPUT_CURRENT_SENSOR_B_SIGNAL_VOLTAGE",
+"formula": "u16(39)/100",
+"bytes": "9FFF3FF8099E000000003C0007000700070CF91E35FFFDFFFD00004848003A007A0000000000FB00FB00DA017600FC00FE012101220304EC04FC",
+"expected": 2.51,
+"lo": 0,
+"hi": 655.35
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_VOLTAGE_A_RMS",
+"formula": "u16(4)/10",
+"bytes": "FFFFFFF80000000000000000000000000000001B810000000000003838003D000200010001000000000001015A00000000016601670305C005BD",
+"expected": 0,
+"lo": 0,
+"hi": 6553.5
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_A_RMS",
+"formula": "s16(23)/100",
+"bytes": "9FFF3FF8000500000000000000000F001400041ECE0000000500003536003E00FA0000000000FA00F9004F017A00FA00FB0170016E0305AC05BA",
+"expected": 0.05,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_TOTAL_RMS",
+"formula": "s16(21)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001ED00000000000004140003C000100000000000000000001017D00000000014201440305170515",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_T_A",
+"formula": "[27]-40",
+"bytes": "9FFF3FF80000000000000000000000000000001DDC0000000000003D3E003C0001000000000000000000010173000000000150014F0305C605C1",
+"expected": 21,
+"lo": -40,
+"hi": 215
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_CURRENT_A_RMS",
+"formula": "s16(13)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001C990000000000004040003C000100000000000000000001016700000000014501450305770573",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_FREQUENCY",
+"formula": "K",
+"bytes": "9FFF3FF80000000000000000000000000000001A8D0000000000003535003D0002000000000000000000010152000000000171017203059A0597",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_INPUT_CURRENT_SENSOR_B_SIGNAL_VOLTAGE",
+"formula": "u16(39)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001B250000000000003C3C003C0001000000000000000000010158000000000154015503058A0586",
+"expected": 0,
+"lo": 0,
+"hi": 655.35
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_VOLTAGE_A_RMS",
+"formula": "u16(4)/10",
+"bytes": "9FFF3FF80000000000000000000000000000001C700000000000003230003E000100000000000000000001016400000000017F0183030599059B",
+"expected": 0,
+"lo": 0,
+"hi": 6553.5
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_A_RMS",
+"formula": "s16(23)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001CBF0000000000003130003E00010000000000000000000101680000000001810183030581057E",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_DC_CURRENT_TOTAL_RMS",
+"formula": "s16(21)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001B300000000000003C3C003C000200000000000000000001015800000000015501570305730570",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_T_A",
+"formula": "[27]-40",
+"bytes": "9FFF3FF80000000000000000000000000000001ECE0000000000004040003C000100000000000000000001017C00000000014401440305C805C4",
+"expected": 24,
+"lo": -40,
+"hi": 215
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_OBC_AC_CURRENT_A_RMS",
+"formula": "s16(13)/100",
+"bytes": "9FFF3FF80000000000000000000000000000001BF10000000000002929003F000100000000000000000001015E00000000019B019D03057A057E",
+"expected": 0,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_AC_INLET_T_1",
+"formula": "K-50",
+"bytes": "FFFF8000040001015858582D2D2D2000000005630000",
+"expected": 38,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_CHARGING_SOCKET_CONNECTED",
+"formula": "bits(E,1,1)",
+"bytes": "FFFE0000040001014847483C3D3C20000000056F",
+"expected": 0,
+"lo": 0,
+"hi": 1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DC_INLET_T_2",
+"formula": "J-50",
+"bytes": "FFFF80000000010130303250514F2000000005D20000",
+"expected": -2,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_400V_RELAY_STATUS",
+"formula": "bits(F,5,1)",
+"bytes": "FFFF8000040001014949433B3B402000000005220000",
+"expected": 0,
+"lo": 0,
+"hi": 1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_BATTERY_MAIN_RELAY_STATUS",
+"formula": "bits(E,2,1)",
+"bytes": "FFFF8000040001015858582D2D2E2000000005830000",
+"expected": 1,
+"lo": 0,
+"hi": 1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DC_INLET_T_1",
+"formula": "I-50",
+"bytes": "FFFF8000050025023E3E9D4545093100000007280000",
+"expected": 12,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_400V_RELAY_ON_OFF_REQUEST",
+"formula": "bits(F,4,1)",
+"bytes": "FFFF8000060011013B3B414848432000000005B90000",
+"expected": 0,
+"lo": 0,
+"hi": 1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_AC_INLET_T_1",
+"formula": "K-50",
+"bytes": "FFFF8000040013014141424242412000000005980000",
+"expected": 16,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_CHARGING_SOCKET_CONNECTED",
+"formula": "bits(E,1,1)",
+"bytes": "FFFF8000040002014545463F3F3E2000000005C80000",
+"expected": 0,
+"lo": 0,
+"hi": 1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_WHEEL_FR_VSS",
+"formula": "L",
+"bytes": "FFFEFFFC4674394804BD39393939FFFA00127FFF00F0F3F0F0D5FC000011D00039F5000500050000FC0002",
+"expected": 57,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_WHEEL_RR_VSS",
+"formula": "N",
+"bytes": "FFFEFFFC00000000019900000000FFE0FFEE7FFF15F0F0F0FCD5FC000011D00054F5FFFB00000000FDFFFF",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_WHEEL_FR_VSS",
+"formula": "L",
+"bytes": "FFFEFFFC00000000019D00000000000000067FFF15F0F0F0FCD5FC000011D00726F5000400000000FDFFEC",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_WHEEL_RR_VSS",
+"formula": "N",
+"bytes": "FFFEFFFC0000000001BC00000000FFD200007FFF15F1F0F0FCC1FC000000C00000F0FBECFCCD0000FCFBEC",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_WHEEL_FR_VSS",
+"formula": "L",
+"bytes": "FFFEFFFC0844062904B006060606FFFA022F7FFF00F0F0F0FCD5FD540011D4FD3DF5FFFDFFF40000FC0022",
+"expected": 6,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TP_RR",
+"formula": "T/5",
+"bytes": "FFFFFF80C05F010000C25E010000C25E010000C35E0100005593B893B893B893B8",
+"expected": 39,
+"lo": 0,
+"hi": 51
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TP_FR",
+"formula": "J/5",
+"bytes": "FFFFFF80B942010000B442010000B644010000B4410100003C9CB39CB39EB49BB2",
+"expected": 36,
+"lo": 0,
+"hi": 51
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TT_RR",
+"formula": "U-50",
+"bytes": "FFFFFF80C05F010000C25E010000C25E010000C35E0100005593B893B893B893B8",
+"expected": 44,
+"lo": -40,
+"hi": 65
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TT_FR",
+"formula": "K-50",
+"bytes": "FFFFFF800000000002000000000200000000028F250100001EFFFFFFFFFFFF8DB0",
+"expected": -40,
+"lo": -40,
+"hi": 65
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TP_FR",
+"formula": "J/5",
+"bytes": "FFFFFF8000000000028F2501000000000000028E24010000FFFFFF8DB0FFFF8DB0",
+"expected": 28.6,
+"lo": 0,
+"hi": 51
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TT_FR",
+"formula": "K-50",
+"bytes": "FFFFFF808E1F0100008E200100008E1F0100008E200100001E8DB08DB08DB08DB0",
+"expected": -18,
+"lo": -40,
+"hi": 65
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TT_FR",
+"formula": "K-50",
+"bytes": "FFFFFF809A310100009A300100009A320100009A31010000308DB08DB08DB08DB0",
+"expected": -2,
+"lo": -40,
+"hi": 65
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TP_RR",
+"formula": "T/5",
+"bytes": "FFFFFF80A04B020000A14B010000A14A010000A04B010000458DB08DB08DB08DB0",
+"expected": 32,
+"lo": 0,
+"hi": 51
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TP_FR",
+"formula": "J/5",
+"bytes": "FFFFFF80A73D010000A73C010000A73D010000A63C010000308DB08DB08DB08DB0",
+"expected": 33.4,
+"lo": 0,
+"hi": 51
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TT_RR",
+"formula": "U-50",
+"bytes": "FFFFFF80AA4B010000AF51010000AB4A010000AF520100004A8DB08DB08DB08DB0",
+"expected": 32,
+"lo": -40,
+"hi": 65
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TT_FR",
+"formula": "K-50",
+"bytes": "FFFFFF80AF50010000AE51010000B050010000AF510100004A8DB08DB08DB08DB0",
+"expected": 31,
+"lo": -40,
+"hi": 65
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TP_RR",
+"formula": "T/5",
+"bytes": "FFFFFF80CA5A010000CD58010000D159010000CF58010000538DB08DB08DB08DB0",
+"expected": 41.4,
+"lo": 0,
+"hi": 51
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_TP_FR",
+"formula": "J/5",
+"bytes": "FFFFFF80E14C010000DD49010000E24E010000DF49010000438DB08DB08DB08DB0",
+"expected": 44.2,
+"lo": 0,
+"hi": 51
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCONNECTOR_ACTUATOR_MOTOR_CURRENT",
+"formula": "s8(M)*2",
+"bytes": "00000000000000000000000000000000000000000000000000000000000000",
+"expected": 0,
+"lo": -256,
+"hi": 254
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCONNECTOR_END_POINT",
+"formula": "u16le(8)/128",
+"bytes": "FFF8000015008D040C06001EFD2BF9D400031F734700930701000600000000",
+"expected": 12.09375,
+"lo": 0,
+"hi": 511
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCONNECTOR_MEET_POINT",
+"formula": "u16le(6)/128",
+"bytes": "FFF800005003830403065400009301D20000486F4700A30717000600000000",
+"expected": 9.02344,
+"lo": 0,
+"hi": 511
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCONNECTOR_ZERO_COUNT_OFFSET",
+"formula": "s16le(15)",
+"bytes": "FFF80000720383040306560000FF00D200003D6E47009F0714000600000000",
+"expected": 210,
+"lo": -32768,
+"hi": 32767
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCONNECTOR_DISENGAGE_LAST_TIME",
+"formula": "K",
+"bytes": "FFF80000E705A6042F06600000B1FFD80002296447008607F3FF0600000000",
+"expected": 96,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCONNECTOR_INVERTER_PWM_DUTY",
+"formula": "s16le(13)*78.125/10000",
+"bytes": "00000000000080FF80FF000000000000000300000000000000000000000000",
+"expected": 0,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_DISCONNECTOR_STROKE_POSITION",
+"formula": "u16le(4)/128",
+"bytes": "00000000000080FF80FF000000000000000300000000000000000000000000",
+"expected": 0,
+"lo": 0,
+"hi": 511
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE0003100002A410FA0000000000000000000000000000000000099000210",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE0003501142840251C09C405DC00001AE000000000000088B80099001A72",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE0003501762A40251C093805DC00001CAC03340000000043F83C99301C89",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE0003501762A40251C097405DC00001C1602E40000000043F83599301BFB",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE00035017634402044092407D000001DF607C6010200003A989999301D90",
+"expected": -48,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE000F0000000000FA0000000000000000000000000000000000099201F0C",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE000F0000000000FA0000000000000000000000000000000000099001D4B",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE000F0000000000FA0000000000000000000000000000000000099201D09",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE000F0000000000FA0000000000000000000000000000000000099001D6E",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_EVSE_CURRENT_REGULATION_TOLERANCE_VALUE",
+"formula": "W-50",
+"bytes": "FFFFE000F0000000000FA0000000000000000000000000000000000099201C4E",
+"expected": -50,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVBAT_CMU022_VOLT",
+"formula": "Z/50",
+"bytes": "FFFFFFFFB5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5",
+"expected": 3.62,
+"lo": 0,
+"hi": 5.1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVBAT_CMU020_VOLT",
+"formula": "X/50",
+"bytes": "FFFFFFFFB8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8B8",
+"expected": 3.68,
+"lo": 0,
+"hi": 5.1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVBAT_CMU018_VOLT",
+"formula": "V/50",
+"bytes": "FFFFFFFFBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+"expected": 3.74,
+"lo": 0,
+"hi": 5.1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVBAT_CMU016_VOLT",
+"formula": "T/50",
+"bytes": "FFFFFFFFBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBDBDBEBEBEBEBEBE",
+"expected": 3.8,
+"lo": 0,
+"hi": 5.1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVBAT_CMU014_VOLT",
+"formula": "R/50",
+"bytes": "FFFFFFFFBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBEBE",
+"expected": 3.8,
+"lo": 0,
+"hi": 5.1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVBAT_CMU012_VOLT",
+"formula": "P/50",
+"bytes": "FFFFFFFF9999999898999899989898989999999999999899999999989898999999999999",
+"expected": 3.04,
+"lo": 0,
+"hi": 5.1
+},
+{
+"vehicle": "obdb-hyundai-ioniq-5",
+"signal": "IONIQ5_HVBAT_CMU010_VOLT",
+"formula": "N/50",
+"bytes": "FFFFFFFF9F9F9F9E9E9F9E9F9E9E9E9E9F9E9F9F9F9F9E9E9F9E9E9E9E9E9F9F9F9F9F9E",
+"expected": 3.16,
+"lo": 0,
+"hi": 5.1
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "0000017602AF0000009F0000007C140630D487FA3306038B00025FAA1A5300066F7E000E14578000050000009F0000013F01AD",
+"expected": 34.4967,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "000002EE02AFFFFFFF96FFFFFD12194230D4874E310C03A300021AC61A530005FC41000E1457800001FFFFFF960000008001AD",
+"expected": 30.89463,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "0000222E02AF00001E1900005EB9150030D48403331803820001C52D1A4E0003601F000E145780000100001E1900001E3401AD",
+"expected": 10.01038,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "00014F7302AF00011D3C0003AAF7190C30D48EAF387503840000BC001A540008BC78000E153E80000100011D3C00011DA201AD",
+"expected": 52.90672,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "FFFFF25402AFFFFFF340FFFFDCD800B630D49D1438630387000170001A70000F1DCA000E1371800001FFFFF340FFFFF3A701AE",
+"expected": 100,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_MAX_CELL_V",
+"formula": "u16(10)/1000",
+"bytes": "FFFF02AA019F000A890E0E440E3200009C00000000FFE6FF000B",
+"expected": 3.652,
+"lo": 0,
+"hi": 4.5
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_AUX_PWR",
+"formula": "A*100",
+"bytes": "00",
+"expected": 0,
+"lo": 0,
+"hi": 25500
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_BRAKE_MC_P",
+"formula": "u16(0)/1.536",
+"bytes": "0015",
+"expected": 13.67188,
+"lo": 0,
+"hi": 42666.015
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_RANGE",
+"formula": "u16(0)",
+"bytes": "0007",
+"expected": 7,
+"lo": 0,
+"hi": 2047
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOH",
+"formula": "u16(2)/100",
+"bytes": "1A531F39D400694F93FFFF01000E1457000CF58C0A1C0AE40B690C070C3A0C8E0CEB0D1B0D300D410D5C0D610D730D7D0D850D8C0D920D970D9D0DA50DA80DAB0DAD0DAE0DB50DBD0DCD0DDE0DED0DFB0E010E050E0D0E1C0E2F0E390E3E0E4B0E5F0E720E7F0E8E0EA60EB70EC00EE60F040F310F7D0FBD0FF8102210331047104F1056105B105F10621069106D1071107D244F0F1D17000EDA7DCEFAEA0B0B120818320F000EBAE2098983D007016178046BADB10266F53E01FF629F021C072400900231FAE700C7216A216D215E222021A522F921FC23B9216621FA21162159233D215922482248215C21622298212FFBE0FA0BFC8AFA0EF98EFC01FB68FC0EFC68FB73FE67FC19FC5FFC19FDEEFDEEFD7BFE4EF963FA4B00CC010900DD0122009A003500C7002900AF00B0004700F8021D00F800AD00AD00CD0062008200C200001CBDFAE7FA26",
+"expected": 79.93,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_L1L2CHRG_CNT",
+"formula": "u16(0)",
+"bytes": "0D49",
+"expected": 3401,
+"lo": 0,
+"hi": 65535
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_MAX_CELL_V",
+"formula": "u16(10)/1000",
+"bytes": "FFFF028501A2000920840E7E0E6C0000E200000000000000000B",
+"expected": 3.71,
+"lo": 0,
+"hi": 4.5
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_VSS",
+"formula": "u16(0)/10",
+"bytes": "0000",
+"expected": 0,
+"lo": 0,
+"hi": 1000
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_ABS_STEER_ANG",
+"formula": "s16(0)/10",
+"bytes": "FFF9",
+"expected": -0.7,
+"lo": -3276,
+"hi": 3276
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_AUX_PWR",
+"formula": "A*100",
+"bytes": "04",
+"expected": 400,
+"lo": 0,
+"hi": 25500
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC_PRE18",
+"formula": "u24(29)/10000",
+"bytes": "000000170289FFFFFF76FFFFFFFF093A2AF8941F327B038000931A5F000817DF0007B063800005",
+"expected": 53.0399,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC_PRE18",
+"formula": "u24(29)/10000",
+"bytes": "000002D802890000016EFFFFFFFF095C2AF890042F65039800B519570006659A00079923800005",
+"expected": 41.9226,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC_PRE18",
+"formula": "u24(29)/10000",
+"bytes": "00000D13028800000B6EFFFFFFFF08C02AF8982F328E0363007B19FF000CE8C60007A39C800001",
+"expected": 84.6022,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC_PRE18",
+"formula": "u24(29)/10000",
+"bytes": "0000BD270289000082A7FFFFFFFF08AA2AF8975632A7036A00AF1A2B000C9F000007AA00800005",
+"expected": 82.7136,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC_PRE18",
+"formula": "u24(29)/10000",
+"bytes": "FFFF73BF0289FFFF9A15FFFFFFFF00E22AF896E432950370005C195F000EAF8600078DA4800001",
+"expected": 96.2438,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_ABS_FL_VSS",
+"formula": "A",
+"bytes": "4D",
+"expected": 77,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_AC_PWR",
+"formula": "A*250",
+"bytes": "00",
+"expected": 0,
+"lo": 0,
+"hi": 63750
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT",
+"formula": "u16(18)/100",
+"bytes": "0000000002AFFFFFF9F4FFFFE90D147E30D48C3A3899038700020BC01A620008CD05000E153E800005FFFFF9F4FFFFFC0001AD",
+"expected": 358.98,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT",
+"formula": "u16(18)/100",
+"bytes": "000003E802AF000000060000007C1B5830D4873432E1038900019D8F1AD000064BA0000E1699800001000000060000020001AD",
+"expected": 346.12,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT",
+"formula": "u16(18)/100",
+"bytes": "0000363302AF00002BDE0000908801FC30D49CFB32F30386000196DE1AE6000E82A1000E169980000100002BDE00002DA501AE",
+"expected": 401.87,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT",
+"formula": "u16(18)/100",
+"bytes": "FFFE880702AFFFFED67DFFFBD9FD1B0030D47CA0383E0383000207741A5E00048360000E153E800001FFFED67DFFFED87001AD",
+"expected": 319.04,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT",
+"formula": "u16(18)/100",
+"bytes": "FFFFFF0702AFFFFFFECFFFFFFC181B5830D486E632CF038C0001C17C1AB00006280B000E1625800001FFFFFECFFFFFFF8201AE",
+"expected": 345.34,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_MIN_CELL_V",
+"formula": "u16(12)/1000",
+"bytes": "FFFF02A601950004F5BC0E150E00000042000000000010033E0B",
+"expected": 3.584,
+"lo": 0,
+"hi": 4.5
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_IGN",
+"formula": "bits(A,7,1)",
+"bytes": "00FE",
+"expected": 0,
+"lo": 0,
+"hi": 1
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_ODO",
+"formula": "u24(0)",
+"bytes": "024F00",
+"expected": 151296,
+"lo": 0,
+"hi": 16777215
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_RPM",
+"formula": "s16(0)",
+"bytes": "FFF2",
+"expected": -14,
+"lo": -32767,
+"hi": 32767
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOH",
+"formula": "u16(2)/100",
+"bytes": "1AD11F3ED4006B4578FFFF01000E1699000CF7CD0A1C0AE40B690C070C3A0C8E0CEB0D1B0D300D410D5C0D610D730D7D0D850D8C0D920D970D9D0DA50DA80DAB0DAD0DAE0DB50DBD0DCD0DDE0DED0DFB0E010E050E0D0E1C0E2F0E390E3E0E4B0E5F0E720E7F0E8E0EA60EB70EC00EE60F040F310F7D0FBD0FF8102210331047104F1056105B105F10621069106D1071107D24540EDF03400EDA7DCEFAEA0B0A0207103A10000803EE0969064706EB83370460FD09025DC04201F84BCA021313C4008E022EFAE700C70000000000000000000000000000000000000000000000000000000000000000000000001E851E85000000000000000000000000000000000000000000000000000000000000000000000000FCD8FCD8000000000000000000000000000000000000000000000000000000000000000000000000003A003A00001CC2FAE7FA26",
+"expected": 79.98,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_AAT",
+"formula": "A*0.9-40.9",
+"bytes": "6C",
+"expected": 56.3,
+"lo": -36.81,
+"hi": 192.69
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "0000000002AFFFFFFE18FFFFF8300D5830D4934F32F303980000F3BD21BB000B48A200100B11800005FFFFFE180000000001AE",
+"expected": 73.29182,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "0000465002AF00003CBC0000C63E09CE30D496E3333C03960001700021BC000BF47500100B11009C0100003CBC00003C6901AD",
+"expected": 78.66264,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "FFFA916002AFFFFB5FBBFFF983D80BC630D48E4032CF03990001194521B9000BD6C200100B1180000180000000FFFB5FBB01AE",
+"expected": 77.73431,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC",
+"formula": "u24(31)/8190-17",
+"bytes": "FFFFE4A802AFFFFFDF76FFFFADF81AA830D48F3332F303950000F09421BC000A10DF00100B84800005FFFFDF76FFFFDFF601AE",
+"expected": 63.54689,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_MIN_CELL_V",
+"formula": "u16(12)/1000",
+"bytes": "FFFF02760110000782F30DF20DDC000283000000000016180C0B",
+"expected": 3.548,
+"lo": 0,
+"hi": 4.5
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_TP_FR",
+"formula": "A*1.7236894",
+"bytes": "A3",
+"expected": 280.96137,
+"lo": 0,
+"hi": 439.5
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_BRAKE_MC_P",
+"formula": "u16(0)/1.536",
+"bytes": "0000",
+"expected": 0,
+"lo": 0,
+"hi": 42666.015
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_RANGE",
+"formula": "u16(0)",
+"bytes": "0100",
+"expected": 256,
+"lo": 0,
+"hi": 2047
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_CAP_PRE18",
+"formula": "u24(33)/10000",
+"bytes": "000005250286000003B6FFFFFFFF03021C34910D3148038601750AD60007EF600004E23E800005",
+"expected": 32.0062,
+"lo": 0,
+"hi": 1000
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_CAP_PRE18",
+"formula": "u24(33)/10000",
+"bytes": "FFFDDD410286FFFE8280FFFFFFFF02B8172286BB3877037D01FA0AD60009B4CA0004E23E800001",
+"expected": 32.0062,
+"lo": 0,
+"hi": 1000
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_CAP_PRE18",
+"formula": "u24(33)/10000",
+"bytes": "FFFF66E90288FFFF8B28FFFFFFFF02EA16688D0C38F3032B02010AD6000531A40004E23E800001",
+"expected": 32.0062,
+"lo": 0,
+"hi": 1000
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_CAP_PRE18",
+"formula": "u24(33)/10000",
+"bytes": "FFFFE40F0288FFFFECB1FFFFFFFF0D062AF895DF35AB038C005C1808000A09C60007A79B800001",
+"expected": 50.1659,
+"lo": 0,
+"hi": 1000
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_CAP_PRE18",
+"formula": "u24(33)/10000",
+"bytes": "000002C00289FFFFFE9CFFFFFFFF021A2AF89A0237E50389005C1CE4000EA07A0008150A800001",
+"expected": 52.9674,
+"lo": 0,
+"hi": 1000
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_CAP_PRE18",
+"formula": "u24(33)/10000",
+"bytes": "FFFF3A0A028AFFFF6E4BFFFFFFFF0BEA2AF893A532CC0380006F1CBE00095FB40007FFD6800001",
+"expected": 52.4246,
+"lo": 0,
+"hi": 1000
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_MOTOR_PWR",
+"formula": "u16(0)*40",
+"bytes": "0239",
+"expected": 22760,
+"lo": 0,
+"hi": 2621400
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_AAT",
+"formula": "A*0.9-40.9",
+"bytes": "5C",
+"expected": 41.9,
+"lo": -36.81,
+"hi": 192.69
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_SOC_PRE18",
+"formula": "u24(29)/10000",
+"bytes": "000016D102880000115CFFFFFFFF003428E097C732CF0394005C0E91000C6F2D0008BCE6001101101E",
+"expected": 81.4893,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_AAT",
+"formula": "A*0.9-40.9",
+"bytes": "66",
+"expected": 50.9,
+"lo": -36.81,
+"hi": 192.69
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT_PRE18",
+"formula": "u16(18)/100",
+"bytes": "000001F30289FFFFFF12FFFFFFFF0A4C2AF8965132C703870071143C000BC7000006F447800005",
+"expected": 384.81,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT_PRE18",
+"formula": "u16(18)/100",
+"bytes": "00002764028800001A8FFFFFFFFF08BC2AF88EB83306037B00991490000603BC000700E5800005",
+"expected": 365.36,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT_PRE18",
+"formula": "u16(18)/100",
+"bytes": "00017378028900011130FFFFFFFF069A2AF8978F38A003FF00CE149000069AB7000700E5011505",
+"expected": 387.99,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT_PRE18",
+"formula": "u16(18)/100",
+"bytes": "FFFF885A0289FFFFCFDCFFFFFFFF0448280090353972037B01311451000C56560006F8A5800001",
+"expected": 369.17,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_QCKCHRG_CNT",
+"formula": "u16(0)",
+"bytes": "0058",
+"expected": 88,
+"lo": 0,
+"hi": 65535
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_TP_FL",
+"formula": "A*1.7236894",
+"bytes": "97",
+"expected": 260.2771,
+"lo": 0,
+"hi": 439.5
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_WHL_3_P",
+"formula": "E/4",
+"bytes": "00008C908F8FF8550072727272",
+"expected": 35.75,
+"lo": 0,
+"hi": 63.75
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT",
+"formula": "u16(18)/100",
+"bytes": "0000065902AF000004BC00000F23085A30D493F332CF0382000212D61FE8000BAEFE000FD3AC800005000004BC000005C101AE",
+"expected": 378.75,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_VOLT",
+"formula": "u16(18)/100",
+"bytes": "FFFFFC180289FFFFFAD1FFFFED7205524650980B38CF0389000170002689000CAD0B001893D4800001FFFFFAD1FFFFFADB01AE",
+"expected": 389.23,
+"lo": 0,
+"hi": 655
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_SOC_DASH",
+"formula": "O",
+"bytes": "04240B0D643900000000000000004C00000000",
+"expected": 76,
+"lo": 0,
+"hi": 100
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_MOTOR_TQ",
+"formula": "s16(0)/64",
+"bytes": "0000",
+"expected": 0,
+"lo": -512,
+"hi": 511.984
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_ABS_FL_VSS",
+"formula": "A",
+"bytes": "40",
+"expected": 64,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_AAT",
+"formula": "A*0.9-40.9",
+"bytes": "9D",
+"expected": 100.4,
+"lo": -36.81,
+"hi": 192.69
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_HVBAT_CAP",
+"formula": "u24(35)/10000",
+"bytes": "FFFFEC780288FFFFEB52FFFFBE921B5846508E9032BD0391000170002AD3000A39200019C304800005FFFFEB52FFFFEB6701AD",
+"expected": 168.8324,
+"lo": 0,
+"hi": 1000
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_AUX_PWR",
+"formula": "A*100",
+"bytes": "00",
+"expected": 0,
+"lo": 0,
+"hi": 25500
+},
+{
+"vehicle": "obdb-nissan-leaf",
+"signal": "LEAF_RANGE",
+"formula": "u16(0)",
+"bytes": "00F4",
+"expected": 244,
+"lo": 0,
+"hi": 2047
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C30_V",
+"formula": "u16(58)*5/65535",
+"bytes": "BE6BBE3CBE6BBE5BBE9BBE8CBE8CBE6BBE7BBE7BBE9BBE8CBE9BBE9BBE9BBE8CBE8CBE6BBE9BBDECBDABBDDBBDECBDFBBDECBDECBE0BBDFBBE0BBE4BBE5BBE8CBE5BBE6BBE6BBE6BBE6BBE6BBE6BBE5BBE1BBE6BBE7BBE6BBE6BBE7BBE6BBE8CBE8CBE8CBE7BBE7BBE7BBE6BBE6BBE8C",
+"expected": 3.71672,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C04_V",
+"formula": "u16(6)*5/65535",
+"bytes": "BEBBBEBBBEDCBECBBEEBBEEBBEFBBEDCBEDCBEEBBEEBBEDCBEFBBEFBBEFBBEFBBEEBBEDCBF0BBE5BBE1BBE4BBE3CBE6BBE5BBE5BBE5BBE7BBE8CBEBBBEDCBEFBBEDCBEDCBEEBBECBBEDCBEEBBEDCBEDCBE9BBEDCBEFBBEEBBEDCBEEBBEDCBEDCBEFBBEEBBEEBBECBBEDCBECBBEDCBEDC",
+"expected": 3.72648,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C34_V",
+"formula": "u16(66)*5/65535",
+"bytes": "BEBBBEBBBEDCBECBBEEBBEEBBEFBBEDCBEDCBEEBBEEBBEDCBEFBBEFBBEFBBEFBBEEBBEDCBF0BBE5BBE1BBE4BBE3CBE6BBE5BBE5BBE5BBE7BBE8CBEBBBEDCBEFBBEDCBEDCBEEBBECBBEDCBEEBBEDCBEDCBE9BBEDCBEFBBEEBBEDCBEEBBEDCBEDCBEFBBEEBBEEBBECBBEDCBECBBEDCBEDC",
+"expected": 3.72778,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C08_V",
+"formula": "u16(14)*5/65535",
+"bytes": "BEEBBEDCBEFBBEFBBF3BBF1ABF3BBF2CBF1ABF1ABF1ABF2CBF1ABF3BBF3BBF1ABF3BBF1ABF3BBE8CBE4BBE8CBE6BBE9BBEABBEABBEBBBEABBECBBEEBBEFBBF2CBF0BBF0BBF2CBF1ABF1ABF1ABF0BBF0BBECBBF1ABF1ABF0BBF0BBF0BBF0BBF2CBF2CBF3BBF2CBF0BBF1ABF1ABF1ABF1A",
+"expected": 3.73388,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C38_V",
+"formula": "u16(74)*5/65535",
+"bytes": "BEEBBEDCBEFBBEFBBF3BBF1ABF3BBF2CBF1ABF1ABF1ABF2CBF1ABF3BBF3BBF1ABF3BBF1ABF3BBE8CBE4BBE8CBE6BBE9BBEABBEABBEBBBEABBECBBEEBBEFBBF2CBF0BBF0BBF2CBF1ABF1ABF1ABF0BBF0BBECBBF1ABF1ABF0BBF0BBF0BBF0BBF2CBF2CBF3BBF2CBF0BBF1ABF1ABF1ABF1A",
+"expected": 3.73251,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C12_V",
+"formula": "u16(22)*5/65535",
+"bytes": "BF7BBF6CBF7BBF6CBF9BBF8BBFABBF8BBF9BBF9BBFABBFABBFABBFABBF9BBF7BBFBCBF9BBFBCBF0BBEDCBF0BBEFBBF1ABF0BBF1ABF1ABF3BBF6CBF8BBF9BBFABBF8BBFBCBFBCBF9BBFBCBFBCBF8BBFABBF5BBF8BBF7BBF9BBF9BBFABBF9BBF9BBF9BBFABBF9BBF9BBF9BBFABBF8BBF9B",
+"expected": 3.74357,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C42_V",
+"formula": "u16(82)*5/65535",
+"bytes": "BF7BBF6CBF7BBF6CBF9BBF8BBFABBF8BBF9BBF9BBFABBFABBFABBFABBF9BBF7BBFBCBF9BBFBCBF0BBEDCBF0BBEFBBF1ABF0BBF1ABF1ABF3BBF6CBF8BBF9BBFABBF8BBFBCBFBCBF9BBFBCBFBCBF8BBFABBF5BBF8BBF7BBF9BBF9BBFABBF9BBF9BBF9BBFABBF9BBF9BBF9BBFABBF8BBF9B",
+"expected": 3.74113,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C16_V",
+"formula": "u16(30)*5/65535",
+"bytes": "BF8BBF7BBF8BBF9BBFABBFABBFBCBFBCBFBCBFCBBFBCBFCBBFBCBFBCBFBCBFABBFCBBFABBFCBBF2CBECBBF0BBF2CBF2CBF2CBF2CBF4BBF2CBF7BBFABBFABBFCBBF9BBFBCBFCBBFABBFCBBFCBBF8BBFBCBF6CBFABBF9BBFBCBF9BBFBCBF9BBFDBBFBCBFCBBFBCBFABBFABBFBCBFABBFAB",
+"expected": 3.74357,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C46_V",
+"formula": "u16(90)*5/65535",
+"bytes": "BF8BBF7BBF8BBF9BBFABBFABBFBCBFBCBFBCBFCBBFBCBFCBBFBCBFBCBFBCBFABBFCBBFABBFCBBF2CBECBBF0BBF2CBF2CBF2CBF2CBF4BBF2CBF7BBFABBFABBFCBBF9BBFBCBFCBBFABBFCBBFCBBF8BBFBCBF6CBFABBF9BBFBCBF9BBFBCBF9BBFDBBFBCBFCBBFBCBFABBFABBFBCBFABBFAB",
+"expected": 3.74487,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C20_V",
+"formula": "u16(38)*5/65535",
+"bytes": "BFBCBFABBFBCBFCBBFDBBFDBBFEBBFDBBFDBBFEBBFFBBFFBBFFBBFFBBFEBBFDBBFFBBFEBBFFBBF5BBF2CBF4BBF4BBF6CBF5BBF6CBF6CBF5BBFBCBFCBBFEBBFEBBFCBBFFBBFFBBFCBBFEBBFFBBFCBBFEBBFBCBFEBBFDBBFEBBFEBBFEBBFDBC00CBFFBBFFBBFEBBFFBBFDBBFFBBFEBBFCB",
+"expected": 3.73747,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C50_V",
+"formula": "u16(98)*5/65535",
+"bytes": "BFBCBFABBFBCBFCBBFDBBFDBBFEBBFDBBFDBBFEBBFFBBFFBBFFBBFFBBFEBBFDBBFFBBFEBBFFBBF5BBF2CBF4BBF4BBF6CBF5BBF6CBF6CBF5BBFBCBFCBBFEBBFEBBFCBBFFBBFFBBFCBBFEBBFFBBFCBBFEBBFBCBFEBBFDBBFEBBFEBBFEBBFDBC00CBFFBBFFBBFEBBFFBBFDBBFFBBFEBBFCB",
+"expected": 3.74968,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C24_V",
+"formula": "u16(46)*5/65535",
+"bytes": "C09CC08BC09CC08BC0DBC0BBC0CBC0CBC0BBC0DBC0CBC0DBC0ACC0DBC0CBC0BBC0CBC0BBC0ECC02BC01BC03BC01BC04BC03BC04BC04BC04BC09CC0ACC0CBC0ECC0ACC0BBC0DBC0BBC0CBC0ECC0ACC0BBC07BC0DBC0BBC0DBC0BBC0CBC0CBC0CBC0CBC0DBC0CBC0ACC0BBC0ACC0BBC0AC",
+"expected": 3.75578,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C54_V",
+"formula": "u16(106)*5/65535",
+"bytes": "C09CC08BC09CC08BC0DBC0BBC0CBC0CBC0BBC0DBC0CBC0DBC0ACC0DBC0CBC0BBC0CBC0BBC0ECC02BC01BC03BC01BC04BC03BC04BC04BC04BC09CC0ACC0CBC0ECC0ACC0BBC0DBC0BBC0CBC0ECC0ACC0BBC07BC0DBC0BBC0DBC0BBC0CBC0CBC0CBC0CBC0DBC0CBC0ACC0BBC0ACC0BBC0AC",
+"expected": 3.76318,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C02_V",
+"formula": "u16(2)*5/65535",
+"bytes": "BC7BBC8BBC9BBC9BBC9BBC8BBC9BBC8BBC9BBC8BBC8BBC7BBC6ABC5BBC6ABC5BBC5BBC5BBC5BBC5BBC6ABC3BBC7BBC8BBC7BBCCBBCABBCCBBCCBBCBCBCCBBCBCBCABBC9BBCFBBC8BBC8BBC9BBC8BBC9BBC7BBC7BBC7BBC7BBC7BBC9BBCABBC8BBCCBBC9BBC9BBC8BBCABBC8BBC6ABC7BBC9BBC9BBCABBC9B",
+"expected": 3.68254,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C32_V",
+"formula": "u16(62)*5/65535",
+"bytes": "BC7BBC8BBC9BBC9BBC9BBC8BBC9BBC8BBC9BBC8BBC8BBC7BBC6ABC5BBC6ABC5BBC5BBC5BBC5BBC5BBC6ABC3BBC7BBC8BBC7BBCCBBCABBCCBBCCBBCBCBCCBBCBCBCABBC9BBCFBBC8BBC8BBC9BBC8BBC9BBC7BBC7BBC7BBC7BBC7BBC9BBCABBC8BBCCBBC9BBC9BBC8BBCABBC8BBC6ABC7BBC9BBC9BBCABBC9B",
+"expected": 3.68627,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C02_V",
+"formula": "u16(2)*5/65535",
+"bytes": "BCCBBCDBBCEBBCEBBCEBBCDBBCEBBCDBBCDBBCEBBCDBBCDBBCCBBCABBCBCBCABBCABBCABBCABBCABBCBCBC8BBCCBBCDBBCDBBD2BBCFBBD2BBD1BBD0CBD0CBD0CBCFBBCEBBD4ABCDBBCDBBCEBBCEBBCEBBCCBBCDBBCCBBCDBBCDBBCEBBCFBBCDBBD1BBCEBBCEBBCEBBCFBBCDBBCBCBCCBBCEBBCEBBCFBBCFB",
+"expected": 3.68864,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C32_V",
+"formula": "u16(62)*5/65535",
+"bytes": "BCCBBCDBBCEBBCEBBCEBBCDBBCEBBCDBBCDBBCEBBCDBBCDBBCCBBCABBCBCBCABBCABBCABBCABBCABBCBCBC8BBCCBBCDBBCDBBD2BBCFBBD2BBD1BBD0CBD0CBD0CBCFBBCEBBD4ABCDBBCDBBCEBBCEBBCEBBCCBBCDBBCCBBCDBBCDBBCEBBCFBBCDBBD1BBCEBBCEBBCEBBCFBBCDBBCBCBCCBBCEBBCEBBCFBBCFB",
+"expected": 3.69238,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C02_V",
+"formula": "u16(2)*5/65535",
+"bytes": "BCEBBCFBBD0CBCFBBD0CBCFBBD0CBCFBBCFBBCFBBCFBBCEBBCDBBCCBBCCBBCCBBCBCBCCBBCCBBCBCBCCBBCABBCDBBCFBBCEBBD3BBD0CBD3BBD3BBD2BBD2BBD1BBD1BBD0CBD6BBCEBBCFBBD0CBCFBBD0CBCEBBCEBBCEBBCEBBCEBBD0CBD0CBCFBBD3BBD0CBD0CBCFBBD1BBCFBBCDBBCEBBD0CBD0CBD1BBD0C",
+"expected": 3.69108,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C32_V",
+"formula": "u16(62)*5/65535",
+"bytes": "BCEBBCFBBD0CBCFBBD0CBCFBBD0CBCFBBCFBBCFBBCFBBCEBBCDBBCCBBCCBBCCBBCBCBCCBBCCBBCBCBCCBBCABBCDBBCFBBCEBBD3BBD0CBD3BBD3BBD2BBD2BBD1BBD1BBD0CBD6BBCEBBCFBBD0CBCFBBD0CBCEBBCEBBCEBBCEBBCEBBD0CBD0CBCFBBD3BBD0CBD0CBCFBBD1BBCFBBCDBBCEBBD0CBD0CBD1BBD0C",
+"expected": 3.69352,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C02_V",
+"formula": "u16(2)*5/65535",
+"bytes": "BCFBBD1BBD1BBD1BBD2BBD1BBD1BBD1BBD1BBD1BBD1BBD0CBCFBBCEBBCEBBCEBBCDBBCDBBCEBBCDBBCEBBCCBBCFBBD0CBD0CBD5CBD2BBD5CBD4ABD4ABD4ABD3BBD2BBD1BBD7BBD0CBD1BBD1BBD1BBD1BBCFBBCFBBCFBBD0CBD0CBD1BBD2BBD1BBD5CBD1BBD1BBD1BBD3BBD1BBCEBBD0CBD1BBD2BBD3BBD2B",
+"expected": 3.69352,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C32_V",
+"formula": "u16(62)*5/65535",
+"bytes": "BCFBBD1BBD1BBD1BBD2BBD1BBD1BBD1BBD1BBD1BBD1BBD0CBCFBBCEBBCEBBCEBBCDBBCDBBCEBBCDBBCEBBCCBBCFBBD0CBD0CBD5CBD2BBD5CBD4ABD4ABD4ABD3BBD2BBD1BBD7BBD0CBD1BBD1BBD1BBD1BBCFBBCFBBCFBBD0CBD0CBD1BBD2BBD1BBD5CBD1BBD1BBD1BBD3BBD1BBCEBBD0CBD1BBD2BBD3BBD2B",
+"expected": 3.69596,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_MIS_2",
+"formula": "B",
+"bytes": "00000000",
+"expected": 0,
+"lo": 0,
+"hi": 255
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_12V_T",
+"formula": "u16(0)/10-40",
+"bytes": "024D",
+"expected": 18.9,
+"lo": -40,
+"hi": 6513.5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_A_F_RATIO_LEARNED_MID_2_BANK_1",
+"formula": "D*100/255-50",
+"bytes": "8D8D878A88",
+"expected": 4.11765,
+"lo": -50,
+"hi": 50
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_AUX_BAT_V",
+"formula": "u16(0)*61/50000",
+"bytes": "2E00",
+"expected": 14.36672,
+"lo": 0,
+"hi": 79.95
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C18_V",
+"formula": "u16(34)*5/65535",
+"bytes": "AAFAAA9AAABAAA9AAA89AACAAAAAAAAAAA9AAA7AAA89AABAAA9AAA89AAAAAA9AAAAAAA89AA6AA9CAA9CAA9A9A96AA9A9A9BAA9DAA9FAAA39AA89AA6AAA5AAA39AA4AAA4AAA4AAA7AAA4AAA4AAA2AAA5AAA4AAA9AAAAAAA89AAAAAA9AAA89AAAAAAAAAAD9AACAAAD9AABAAAD9AAEAAAEA",
+"expected": 3.33082,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C48_V",
+"formula": "u16(94)*5/65535",
+"bytes": "AAFAAA9AAABAAA9AAA89AACAAAAAAAAAAA9AAA7AAA89AABAAA9AAA89AAAAAA9AAAAAAA89AA6AA9CAA9CAA9A9A96AA9A9A9BAA9DAA9FAAA39AA89AA6AAA5AAA39AA4AAA4AAA4AAA7AAA4AAA4AAA2AAA5AAA4AAA9AAAAAAA89AAAAAA9AAA89AAAAAAAAAAD9AACAAAD9AABAAAD9AAEAAAEA",
+"expected": 3.33333,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C22_V",
+"formula": "u16(42)*5/65535",
+"bytes": "AB9AABAAABEAABCAABDAAC1AAC2AAC1AAC2AAC09AC3AAC59AA9AAA9AAA9AAABAAA9AAAAAAA9AAB9AABAAABAAAB8AAB9AABB9ABAAABAAAB69ABAAAC09AA4AAA4AAA39AA4AAA5AAA6AAA89AC09ABEAAC09ABDAAC3AAC2AAC3AAC2AAC1AABEAAC2AABEAAA6AAA4AAA5AAA4AAA2AAA0AA9FA",
+"expected": 3.35286,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C52_V",
+"formula": "u16(102)*5/65535",
+"bytes": "AB9AABAAABEAABCAABDAAC1AAC2AAC1AAC2AAC09AC3AAC59AA9AAA9AAA9AAABAAA9AAAAAAA9AAB9AABAAABAAAB8AAB9AABB9ABAAABAAAB69ABAAAC09AA4AAA4AAA39AA4AAA5AAA6AAA89AC09ABEAAC09ABDAAC3AAC2AAC3AAC2AAC1AABEAAC2AABEAAA6AAA4AAA5AAA4AAA2AAA0AA9FA",
+"expected": 3.32723,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C26_V",
+"formula": "u16(50)*5/65535",
+"bytes": "ACFBACE9AD2AAD1AAD2AAD5AAD6AAD5AAD6AAD4AAD7AAD89AD9AADBAADAAADBAADAAADAAADBAAD0AAD0AACE9ACCAACDAACFBAD0AACE9ACABACFBAD4AAD4AAD4AAD4AAD39AD5AAD7AAD6AAD4AAD39AD39AD1AAD6AAD6AAD6AAD5AAD5AAD39AD6AAD39AD6AAD6AAD5AAD39AD2AAD2AACFB",
+"expected": 3.37972,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C56_V",
+"formula": "u16(110)*5/65535",
+"bytes": "ACFBACE9AD2AAD1AAD2AAD5AAD6AAD5AAD6AAD4AAD7AAD89AD9AADBAADAAADBAADAAADAAADBAAD0AAD0AACE9ACCAACDAACFBAD0AACE9ACABACFBAD4AAD4AAD4AAD4AAD39AD5AAD7AAD6AAD4AAD39AD39AD1AAD6AAD6AAD6AAD5AAD5AAD39AD6AAD39AD6AAD6AAD5AAD39AD2AAD2AACFB",
+"expected": 3.37858,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C30_V",
+"formula": "u16(58)*5/65535",
+"bytes": "B04BB00AB03BB01AAFEAB03BB01AB01AB00AB00AB01AB02AAFBAAFBAAFCAAFBAAFCAAFABAFBAAF5BAF5BAF5BAF1AAF2AAF3AAF5BAF7AAFABAFFBAFDAAF7AAF5BAF6AAF9AAF6AAFABAF7AAFABAFBAAFEAAFDAB00AAFFBB01AB00AB00AAFEAB02AB02AAFEAAFDAAFFBAFDAAFEAAFEAB01A",
+"expected": 3.43465,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C04_V",
+"formula": "u16(6)*5/65535",
+"bytes": "B25BB22AB25BB24AB23AB27AB27AB28AB27AB27AB2BAB2BAB29AB2ABB2ABB2CAB2BAB2ABB2ABB22AB22AB20BB1FAB21BB20BB21BB22AB20BB23AB26BB25BB24AB25BB26BB26BB26BB26BB26BB24AB25BB24AB28AB28AB29AB28AB27AB25BB28AB24AB28AB27AB26BB23AB25BB24AB23A",
+"expected": 3.48226,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C34_V",
+"formula": "u16(66)*5/65535",
+"bytes": "B25BB22AB25BB24AB23AB27AB27AB28AB27AB27AB2BAB2BAB29AB2ABB2ABB2CAB2BAB2ABB2ABB22AB22AB20BB1FAB21BB20BB21BB22AB20BB23AB26BB25BB24AB25BB26BB26BB26BB26BB26BB24AB25BB24AB28AB28AB29AB28AB27AB25BB28AB24AB28AB27AB26BB23AB25BB24AB23A",
+"expected": 3.48478,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C08_V",
+"formula": "u16(14)*5/65535",
+"bytes": "B28AB2BAB2FBB2FBB30AB34BB34BB35AB35AB34BB35AB38BB32AB35AB32AB34BB34BB32AB31AB29AB29AB26BB23AB20BB21BB1EAB1CBB12BB19AB1EAB23AB24AB26BB2BAB2CAB2CAB2FBB2FBB31AB32AB30AB35AB36AB38BB36AB35AB34BB36AB36AB35AB33BB31AB30AB2EBB2CAB29A",
+"expected": 3.50301,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C38_V",
+"formula": "u16(74)*5/65535",
+"bytes": "B28AB2BAB2FBB2FBB30AB34BB34BB35AB35AB34BB35AB38BB32AB35AB32AB34BB34BB32AB31AB29AB29AB26BB23AB20BB21BB1EAB1CBB12BB19AB1EAB23AB24AB26BB2BAB2CAB2CAB2FBB2FBB31AB32AB30AB35AB36AB38BB36AB35AB34BB36AB36AB35AB33BB31AB30AB2EBB2CAB29A",
+"expected": 3.49577,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C12_V",
+"formula": "u16(22)*5/65535",
+"bytes": "B5EBB5ABB5CAB5ABB5ABB5BBB5ABB5ABB59BB5ABB5ABB5BBB5ABB5ABB5ABB5CAB5BBB5BBB5BBB51BB51BB50BB4DAB51BB4FAB50BB4DAB4CBB50BB54BB54BB55BB54BB56BB56BB58AB55BB57AB55BB57AB55BB59BB59BB5BBB59BB58AB58AB5ABB59BB5CAB5BBB5DAB5BBB5DAB5BBB5DA",
+"expected": 3.54948,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C42_V",
+"formula": "u16(82)*5/65535",
+"bytes": "B5EBB5ABB5CAB5ABB5ABB5BBB5ABB5ABB59BB5ABB5ABB5BBB5ABB5ABB5ABB5CAB5BBB5BBB5BBB51BB51BB50BB4DAB51BB4FAB50BB4DAB4CBB50BB54BB54BB55BB54BB56BB56BB58AB55BB57AB55BB57AB55BB59BB59BB5BBB59BB58AB58AB5ABB59BB5CAB5BBB5DAB5BBB5DAB5BBB5DA",
+"expected": 3.54704,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C16_V",
+"formula": "u16(30)*5/65535",
+"bytes": "B69BB6AAB6DBB6CBB6BAB6EBB6DBB6FAB6FAB6EBB6FAB71BB6FAB71BB70AB71BB71BB6FAB70AB64BB67BB65AB62AB66AB66AB66AB65AB62AB67BB6EBB6DBB6DBB6DBB6FAB6CBB6FAB6DBB6BAB6DBB6DBB6CBB6EBB6FAB6EBB6FAB6FAB70AB6FAB6FAB70AB70AB6FAB70AB6DBB6DBB6BA",
+"expected": 3.57633,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C46_V",
+"formula": "u16(90)*5/65535",
+"bytes": "B69BB6AAB6DBB6CBB6BAB6EBB6DBB6FAB6FAB6EBB6FAB71BB6FAB71BB70AB71BB71BB6FAB70AB64BB67BB65AB62AB66AB66AB66AB65AB62AB67BB6EBB6DBB6DBB6DBB6FAB6CBB6FAB6DBB6BAB6DBB6DBB6CBB6EBB6FAB6EBB6FAB6FAB70AB6FAB6FAB70AB70AB6FAB70AB6DBB6DBB6BA",
+"expected": 3.57382,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C20_V",
+"formula": "u16(38)*5/65535",
+"bytes": "B6CBB6BAB6FAB6DBB6FAB73BB72BB72BB73BB73BB74AB75AB71BB72BB73BB75AB73BB75AB72BB6AAB68BB68BB64BB66AB65AB64BB64BB5CAB63BB68BB6DBB6CBB6EBB6FAB6FAB70AB72BB70AB6FAB70AB70AB74AB72BB75AB73BB74AB73BB75AB72BB77BB75AB73BB73BB70AB70AB6DB",
+"expected": 3.56771,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C50_V",
+"formula": "u16(98)*5/65535",
+"bytes": "B6CBB6BAB6FAB6DBB6FAB73BB72BB72BB73BB73BB74AB75AB71BB72BB73BB75AB73BB75AB72BB6AAB68BB68BB64BB66AB65AB64BB64BB5CAB63BB68BB6DBB6CBB6EBB6FAB6FAB70AB72BB70AB6FAB70AB70AB74AB72BB75AB73BB74AB73BB75AB72BB77BB75AB73BB73BB70AB70AB6DB",
+"expected": 3.58366,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C24_V",
+"formula": "u16(46)*5/65535",
+"bytes": "B77BB7AAB80BB80BB82AB88AB89BB89BB8ABB8ABB8ABB8CAB8ABB8DAB8CAB8DAB8DAB8BBB89BB7FBB7FBB7EAB7AAB7DBB78BB77BB75AB6AAB72BB7BBB7CBB7FBB80BB82AB85BB86BB86BB87AB87AB88AB86BB8FBB8DAB8FBB8ABB8ABB88AB8BBB87AB8ABB85BB84BB81BB80BB7CBB7AA",
+"expected": 3.59098,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C54_V",
+"formula": "u16(106)*5/65535",
+"bytes": "B77BB7AAB80BB80BB82AB88AB89BB89BB8ABB8ABB8ABB8CAB8ABB8DAB8CAB8DAB8DAB8BBB89BB7FBB7FBB7EAB7AAB7DBB78BB77BB75AB6AAB72BB7BBB7CBB7FBB80BB82AB85BB86BB86BB87AB87AB88AB86BB8FBB8DAB8FBB8ABB8ABB88AB8BBB87AB8ABB85BB84BB81BB80BB7CBB7AA",
+"expected": 3.59464,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C28_V",
+"formula": "u16(54)*5/65535",
+"bytes": "B7EAB81BB87AB87AB88AB8EBB8FBB91AB91AB90BB92BB94BB91AB93BB94BB92BB93BB91AB92BB87AB85BB84BB80BB84BB7FBB7DBB7BBB73BB7BBB80BB81BB86BB86BB89BB89BB8EBB8BBB8DAB8EBB8DAB8EBB93BB92BB94BB91AB91AB8EBB90BB8CAB8FBB8BBB8ABB87AB86BB80BB7FB",
+"expected": 3.57877,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C02_V",
+"formula": "u16(2)*5/65535",
+"bytes": "B80BB7EAB7FBB80BB7DBB81BB7FBB81BB81BB80BB82AB81BB80BB82AB81BB81BB84BB82AB82AB78BB79AB78BB76BB78BB79AB79AB79AB79AB81BB81BB81BB7EAB81BB81BB7DBB82AB7DBB7CBB7EAB80BB7FBB81BB81BB81BB83AB81BB81BB81BB82AB82AB81BB82AB81BB7FBB81BB81B",
+"expected": 3.59213,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C32_V",
+"formula": "u16(62)*5/65535",
+"bytes": "B80BB7EAB7FBB80BB7DBB81BB7FBB81BB81BB80BB82AB81BB80BB82AB81BB81BB84BB82AB82AB78BB79AB78BB76BB78BB79AB79AB79AB79AB81BB81BB81BB7EAB81BB81BB7DBB82AB7DBB7CBB7EAB80BB7FBB81BB81BB81BB83AB81BB81BB81BB82AB82AB81BB82AB81BB7FBB81BB81B",
+"expected": 3.59213,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C06_V",
+"formula": "u16(10)*5/65535",
+"bytes": "B8EBB8CAB90BB8CAB8CAB90BB90BB91AB90BB90BB92BB91AB91AB92BB91AB91AB92BB92BB92BB87AB88AB87AB84BB88AB88AB89BB88AB86BB8BBB8DAB8DAB8DAB8FBB8FBB8DAB90BB8DAB8EBB8DAB8FBB8CAB90BB91AB92BB92BB91AB90BB90BB91AB91AB90BB91AB91AB8EBB8FBB8EB",
+"expected": 3.61418,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C36_V",
+"formula": "u16(70)*5/65535",
+"bytes": "B8EBB8CAB90BB8CAB8CAB90BB90BB91AB90BB90BB92BB91AB91AB92BB91AB91AB92BB92BB92BB87AB88AB87AB84BB88AB88AB89BB88AB86BB8BBB8DAB8DAB8DAB8FBB8FBB8DAB90BB8DAB8EBB8DAB8FBB8CAB90BB91AB92BB92BB91AB90BB90BB91AB91AB90BB91AB91AB8EBB8FBB8EB",
+"expected": 3.61418,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C10_V",
+"formula": "u16(18)*5/65535",
+"bytes": "BA0ABA1BBA8BBA6BBABBBAEABAFBBAFBBB0BBB0BBB3ABB3ABACBBACBBACBBAEABABBBADBBABBBA7BBA7BBA5BBA2BBA2BBA0AB9FAB9EBB95BB9BABA3BB9FAB9DBBA4ABA4ABA4ABA7BBA9ABAEABAEABAEABACBBB4BBB1BBB6BBB2BBB1BBB0BBB1BBAEABAABBA7BBA5BBA4ABA1BB9DBB98B",
+"expected": 3.65324,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C40_V",
+"formula": "u16(78)*5/65535",
+"bytes": "BA0ABA1BBA8BBA6BBABBBAEABAFBBAFBBB0BBB0BBB3ABB3ABACBBACBBACBBAEABABBBADBBABBBA7BBA7BBA5BBA2BBA2BBA0AB9FAB9EBB95BB9BABA3BB9FAB9DBBA4ABA4ABA4ABA7BBA9ABAEABAEABAEABACBBB4BBB1BBB6BBB2BBB1BBB0BBB1BBAEABAABBA7BBA5BBA4ABA1BB9DBB98B",
+"expected": 3.65072,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C14_V",
+"formula": "u16(26)*5/65535",
+"bytes": "BA9ABA5BBA8BBA8BBA6BBAABBA8BBAABBACBBA9ABABBBAABBA8BBA9ABAABBA9ABABBBABBBA9AB9FABA0AB9EBB9CBB9EBBA0ABA2BBA0ABA3BBAABBABBBA9ABA6BBA9ABA8BBA7BBA9ABA4ABA7BBA7BBA7BBA8BBA9ABA9ABAABBAABBA9ABAABBAABBAABBAABBABBBAABBA9ABA9ABA9ABA9A",
+"expected": 3.64462,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C44_V",
+"formula": "u16(86)*5/65535",
+"bytes": "BA9ABA5BBA8BBA8BBA6BBAABBA8BBAABBACBBA9ABABBBAABBA8BBA9ABAABBA9ABABBBABBBA9AB9FABA0AB9EBB9CBB9EBBA0ABA2BBA0ABA3BBAABBABBBA9ABA6BBA9ABA8BBA7BBA9ABA4ABA7BBA7BBA7BBA8BBA9ABA9ABAABBAABBA9ABAABBAABBAABBAABBABBBAABBA9ABA9ABA9ABA9A",
+"expected": 3.64591,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C18_V",
+"formula": "u16(34)*5/65535",
+"bytes": "BA9ABA6BBA9ABA7BBA7BBABBBAABBABBBABBBA9ABABBBABBBA9ABACBBACBBACBBABBBAABBAABBA3BBA2BBA1BB9EBBA1BBA2BBA2BBA0ABA0ABA8BBAABBAABBA7BBA9ABA9ABA7BBA9ABA8BBA7BBA5BBA9ABA7BBA9ABA9ABABBBAABBAABBA9ABABBBAABBABBBA9ABAABBA9ABA8BBA9ABAAB",
+"expected": 3.64591,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C48_V",
+"formula": "u16(94)*5/65535",
+"bytes": "BA9ABA6BBA9ABA7BBA7BBABBBAABBABBBABBBA9ABABBBABBBA9ABACBBACBBACBBABBBAABBAABBA3BBA2BBA1BB9EBBA1BBA2BBA2BBA0ABA0ABA8BBAABBAABBA7BBA9ABA9ABA7BBA9ABA8BBA7BBA5BBA9ABA7BBA9ABA9ABABBBAABBAABBA9ABABBBAABBABBBA9ABAABBA9ABA8BBA9ABAAB",
+"expected": 3.64714,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C22_V",
+"formula": "u16(42)*5/65535",
+"bytes": "BAEABACBBAFBBADBBADBBB2BBB1BBB2BBB1BBB2BBB3ABB1BBB2BBB3ABB2BBB1BBB1BBB0BBB2BBA8BBA7BBA7BBA5BBA9ABA6BBA7BBA6BBA4ABABBBADBBADBBADBBADBBADBBAEABB0BBAFBBAEABAFBBB0BBAFBBB3ABB3ABB4BBB1BBB1BBB0BBB2BBB2BBB3ABB2BBB1BBAFBBAEABAFBBB0B",
+"expected": 3.64225,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C52_V",
+"formula": "u16(102)*5/65535",
+"bytes": "BAEABACBBAFBBADBBADBBB2BBB1BBB2BBB1BBB2BBB3ABB1BBB2BBB3ABB2BBB1BBB1BBB0BBB2BBA8BBA7BBA7BBA5BBA9ABA6BBA7BBA6BBA4ABABBBADBBADBBADBBADBBADBBAEABB0BBAFBBAEABAFBBB0BBAFBBB3ABB3ABB4BBB1BBB1BBB0BBB2BBB2BBB3ABB2BBB1BBAFBBAEABAFBBB0B",
+"expected": 3.65446,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C26_V",
+"formula": "u16(50)*5/65535",
+"bytes": "BAFBBABBBACBBAEABABBBAFBBAEABB1BBB2BBAFBBB1BBAFBBB1BBB2BBB2BBB2BBB2BBB2BBB2BBA4ABA7BBA4ABA2BBA6BBA7BBA6BBA6BBA4ABAFBBB0BBB2BBADBBB3ABB1BBAEABB3ABADBBACBBACBBAEABADBBB0BBAEABB0BBAFBBB1BBAFBBAFBBB1BBB3ABB2BBB2BBB2BBB2BBB1BBB3A",
+"expected": 3.64103,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C56_V",
+"formula": "u16(110)*5/65535",
+"bytes": "BAFBBABBBACBBAEABABBBAFBBAEABB1BBB2BBAFBBB1BBAFBBB1BBB2BBB2BBB2BBB2BBB2BBB2BBA4ABA7BBA4ABA2BBA6BBA7BBA6BBA6BBA4ABAFBBB0BBB2BBADBBB3ABB1BBAEABB3ABADBBACBBACBBAEABADBBB0BBAEABB0BBAFBBB1BBAFBBAFBBB1BBB3ABB2BBB2BBB2BBB2BBB1BBB3A",
+"expected": 3.65682,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C30_V",
+"formula": "u16(58)*5/65535",
+"bytes": "BAFBBACBBB0BBADBBADBBB2BBB3ABB4BBB3ABB2BBB5BBB5BBB3ABB5BBB3ABB5BBB5BBB5BBB6BBABBBAABBA9ABA6BBABBBA8BBA9ABA8BBA7BBAFBBAFBBAFBBB0BBAFBBB1BBB0BBB3ABB1BBB0BBAFBBB1BBAFBBB4BBB4BBB6BBB2BBB2BBB1BBB4BBB1BBB5BBB3ABB3ABB1BBB0BBAFBBB1B",
+"expected": 3.65202,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C04_V",
+"formula": "u16(6)*5/65535",
+"bytes": "BB2BBAEABB2BBB0BBADBBB1BBB1BBB3ABB4BBB2BBB4BBB2BBB2BBB3ABB4BBB2BBB4BBB4BBB4BBA9ABAABBA9ABA6BBAABBAABBA9ABA9ABAABBB2BBB4BBB1BBB0BBB2BBB2BBB0BBB2BBB0BBAFBBAFBBB1BBB0BBB3ABB2BBB4BBB2BBB3ABB1BBB3ABB3ABB5BBB2BBB4BBB2BBB1BBB3ABB4B",
+"expected": 3.65324,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C34_V",
+"formula": "u16(66)*5/65535",
+"bytes": "BB2BBAEABB2BBB0BBADBBB1BBB1BBB3ABB4BBB2BBB4BBB2BBB2BBB3ABB4BBB2BBB4BBB4BBB4BBA9ABAABBA9ABA6BBAABBAABBA9ABA9ABAABBB2BBB4BBB1BBB0BBB2BBB2BBB0BBB2BBB0BBAFBBAFBBB1BBB0BBB3ABB2BBB4BBB2BBB3ABB1BBB3ABB3ABB5BBB2BBB4BBB2BBB1BBB3ABB4B",
+"expected": 3.65568,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C08_V",
+"formula": "u16(14)*5/65535",
+"bytes": "BB7ABB4BBB7ABB5BBB4BBB9BBB8CBB7ABB9BBB8CBB9BBB8CBB7ABB8CBB8CBB7ABB8CBB6BBB9BBB0BBAFBBB0BBACBBB1BBAEABAFBBAEABAFBBB3ABB6BBB4BBB4BBB3ABB6BBB3ABB7ABB5BBB7ABB7ABB7ABB5BBBABBB9BBB9BBB9BBB7ABB7ABB9BBB9BBB9BBB7ABB7ABB6BBB8CBB5BBB9B",
+"expected": 3.66171,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C38_V",
+"formula": "u16(74)*5/65535",
+"bytes": "BB7ABB4BBB7ABB5BBB4BBB9BBB8CBB7ABB9BBB8CBB9BBB8CBB7ABB8CBB8CBB7ABB8CBB6BBB9BBB0BBAFBBB0BBACBBB1BBAEABAFBBAEABAFBBB3ABB6BBB4BBB4BBB3ABB6BBB3ABB7ABB5BBB7ABB7ABB7ABB5BBBABBB9BBB9BBB9BBB7ABB7ABB9BBB9BBB9BBB7ABB7ABB6BBB8CBB5BBB9B",
+"expected": 3.66171,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C12_V",
+"formula": "u16(22)*5/65535",
+"bytes": "BB8CBB5BBB7ABB6BBB5BBB8CBB7ABB9BBB7ABB8CBB8CBB9BBB7ABB8CBB6BBB7ABB8CBB7ABB8CBB0BBB1BBAFBBADBBB2BBB0BBB0BBB0BBB0BBB6BBB7ABB5BBB4BBB5BBB6BBB4BBB7ABB5BBB5BBB6BBB6BBB6BBB9BBB9BBB9BBB9BBB8CBB8CBB8CBB9BBB9BBB8CBB8CBB6BBB6BBB7ABBAB",
+"expected": 3.66423,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C42_V",
+"formula": "u16(82)*5/65535",
+"bytes": "BB8CBB5BBB7ABB6BBB5BBB8CBB7ABB9BBB7ABB8CBB8CBB9BBB7ABB8CBB6BBB7ABB8CBB7ABB8CBB0BBB1BBAFBBADBBB2BBB0BBB0BBB0BBB0BBB6BBB7ABB5BBB4BBB5BBB6BBB4BBB7ABB5BBB5BBB6BBB6BBB6BBB9BBB9BBB9BBB9BBB8CBB8CBB8CBB9BBB9BBB8CBB8CBB6BBB6BBB7ABBAB",
+"expected": 3.66423,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C16_V",
+"formula": "u16(30)*5/65535",
+"bytes": "BB8CBB6BBB6BBB7ABB4BBB6BBB5BBB7ABB8CBB6BBB9BBB9BBB6BBB8CBB7ABB8CBB8CBB8CBB8CBB0BBB2BBAEABACBBAFBBAFBBB1BBB2BBB0BBB8CBBABBB8CBB5BBB8CBB8CBB6BBB7ABB6BBB4BBB4BBB6BBB4BBB8CBB8CBB9BBB7ABB8CBB8CBB8CBB9BBBABBB7ABB7ABB6BBB8CBB7ABB7A",
+"expected": 3.66308,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C46_V",
+"formula": "u16(90)*5/65535",
+"bytes": "BB8CBB6BBB6BBB7ABB4BBB6BBB5BBB7ABB8CBB6BBB9BBB9BBB6BBB8CBB7ABB8CBB8CBB8CBB8CBB0BBB2BBAEABACBBAFBBAFBBB1BBB2BBB0BBB8CBBABBB8CBB5BBB8CBB8CBB6BBB7ABB6BBB4BBB4BBB6BBB4BBB8CBB8CBB9BBB7ABB8CBB8CBB8CBB9BBBABBB7ABB7ABB6BBB8CBB7ABB7A",
+"expected": 3.66308,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C20_V",
+"formula": "u16(38)*5/65535",
+"bytes": "BBCABB7ABBABBB9BBB8CBBABBBABBBABBBBBBB9BBBBBBBBBBBCABBBBBBCABBBBBBCABBBBBBDBBB2BBB4BBB4BBB1BBB4BBB4BBB4BBB6BBB4BBBDBBBDBBBCABBABBBCABBDBBBABBBCABBABBB8CBB8CBBBBBB8CBBBBBBABBBDBBBABBBDBBBBBBBBBBBABBBDBBBCABBBBBBCABBABBBDBBBDB",
+"expected": 3.65568,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C50_V",
+"formula": "u16(98)*5/65535",
+"bytes": "BBCABB7ABBABBB9BBB8CBBABBBABBBABBBBBBB9BBBBBBBBBBBCABBBBBBCABBBBBBCABBBBBBDBBB2BBB4BBB4BBB1BBB4BBB4BBB4BBB6BBB4BBBDBBBDBBBCABBABBBCABBDBBBABBBCABBABBB8CBB8CBBBBBB8CBBBBBBABBBDBBBABBBDBBBBBBBBBBBABBBDBBBCABBBBBBCABBABBBDBBBDB",
+"expected": 3.66911,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C24_V",
+"formula": "u16(46)*5/65535",
+"bytes": "BBCABBABBBCABBABBBABBBBBBBABBBABBBBBBBABBBCABBDBBBABBBCABBBBBBDBBBDBBBDBBBCABB6BBB6BBB6BBB5BBB8CBB7ABB9BBB9BBB8CBBFBBC0BBBFBBBEBBC0BBBFBBBDBBBFBBBDBBBABBBABBBABBB9BBBCABBABBBCABBCABBCABBCABBDBBBDBBC1ABBFBBBDBBBFBBBEBBBEBBBEB",
+"expected": 3.66308,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C54_V",
+"formula": "u16(106)*5/65535",
+"bytes": "BBCABBABBBCABBABBBABBBBBBBABBBABBBBBBBABBBCABBDBBBABBBCABBBBBBDBBBDBBBDBBBCABB6BBB6BBB6BBB5BBB8CBB7ABB9BBB9BBB8CBBFBBC0BBBFBBBEBBC0BBBFBBBDBBBFBBBDBBBABBBABBBABBB9BBBCABBABBBCABBCABBCABBCABBDBBBDBBC1ABBFBBBDBBBFBBBEBBBEBBBEB",
+"expected": 3.67033,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C28_V",
+"formula": "u16(54)*5/65535",
+"bytes": "BBDBBBABBBDBBBCABBABBBEBBBCABBDBBBEBBBCABBFBBBEBBBDBBBEBBBFBBC0BBBFBBBEBBBFBBB4BBB6BBB5BBB3ABB7ABB6BBB6BBB6BBB6BBBDBBBEBBBEBBBBBBBEBBBDBBBCABBEBBBDBBBCABBABBBDBBBBBBBEBBBDBBBFBBBEBBBDBBBEBBBDBBBEBBC0BBBFBBBFBBBEBBBEBBBDBBBEB",
+"expected": 3.66056,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C02_V",
+"formula": "u16(2)*5/65535",
+"bytes": "BBFBBBBBBBEBBBBBBBCABBFBBBEBBC0BBC3BBC0BBC1ABBFBBBDBBBEBBC0BBC0BBC0BBBFBBC2BBB5BBB5BBB5BBB2BBB5BBB5BBB6BBB7ABB6BBBEBBBFBBBEBBBCABBEBBBDBBBABBBFBBBCABBBBBBABBBDBBBBBBBEBBBDBBC0BBBDBBBEBBBEBBBFBBBEBBBFBBBFBBBFBBBFBBBFBBBEBBC2B",
+"expected": 3.66667,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C32_V",
+"formula": "u16(62)*5/65535",
+"bytes": "BBFBBBBBBBEBBBBBBBCABBFBBBEBBC0BBC3BBC0BBC1ABBFBBBDBBBEBBC0BBC0BBC0BBBFBBC2BBB5BBB5BBB5BBB2BBB5BBB5BBB6BBB7ABB6BBBEBBBFBBBEBBBCABBEBBBDBBBABBBFBBBCABBBBBBABBBDBBBBBBBEBBBDBBC0BBBDBBBEBBBEBBBFBBBEBBBFBBBFBBBFBBBFBBBFBBBEBBC2B",
+"expected": 3.66781,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C06_V",
+"formula": "u16(10)*5/65535",
+"bytes": "BC0BBBEBBBFBBBDBBBCABC0BBBFBBC0BBC1ABBEBBC0BBC0BBBEBBC0BBC0BBC1ABC0BBBFBBC1ABB9BBB9BBB8CBB5BBBABBB8CBBBBBBABBB9BBC0BBBFBBC0BBBDBBBFBBBFBBBEBBBFBBBDBBBDBBBCABBEBBBDBBBFBBC0BBC0BBC0BBC0BBC1ABC0BBC1ABC2BBBEBBC0BBC0BBC1ABC0BBC1A",
+"expected": 3.67277,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C36_V",
+"formula": "u16(70)*5/65535",
+"bytes": "BC0BBBEBBBFBBBDBBBCABC0BBBFBBC0BBC1ABBEBBC0BBC0BBBEBBC0BBC0BBC1ABC0BBBFBBC1ABB9BBB9BBB8CBB5BBBABBB8CBBBBBBABBB9BBC0BBBFBBC0BBBDBBBFBBBFBBBEBBBFBBBDBBBDBBBCABBEBBBDBBBFBBC0BBC0BBC0BBC0BBC1ABC0BBC1ABC2BBBEBBC0BBC0BBC1ABC0BBC1A",
+"expected": 3.67155,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C10_V",
+"formula": "u16(18)*5/65535",
+"bytes": "BCEBBCCBBCEBBCCBBCBCBCEBBCEBBCFBBD0CBCEBBCFBBCFBBCDBBCFBBCFBBCFBBD0CBCFBBD0CBC6ABC6ABC6ABC4BBC9BBC7BBC7BBC6ABC6ABCDBBCEBBCCBBCCBBCCBBCDBBCCBBCEBBCDBBCCBBCCBBCCBBCBCBCFBBCEBBD2BBCEBBCFBBCEBBD0CBCEBBD0CBCFBBCFBBCEBBCFBBCDBBCFB",
+"expected": 3.68986,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C40_V",
+"formula": "u16(78)*5/65535",
+"bytes": "BCEBBCCBBCEBBCCBBCBCBCEBBCEBBCFBBD0CBCEBBCFBBCFBBCDBBCFBBCFBBCFBBD0CBCFBBD0CBC6ABC6ABC6ABC4BBC9BBC7BBC7BBC6ABC6ABCDBBCEBBCCBBCCBBCCBBCDBBCCBBCEBBCDBBCCBBCCBBCCBBCBCBCFBBCEBBD2BBCEBBCFBBCEBBD0CBCEBBD0CBCFBBCFBBCEBBCFBBCDBBCFB",
+"expected": 3.68742,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C14_V",
+"formula": "u16(26)*5/65535",
+"bytes": "BCEBBCDBBD1BBCEBBCEBBD1BBD0CBD1BBD1BBD1BBD3BBD5CBD0CBD0CBD0CBD2BBD2BBD0CBD0CBCABBCBCBCABBC8BBCBCBCABBCBCBC9BBC7BBD0CBD0CBCFBBCEBBCFBBD0CBCFBBD1BBD0CBCFBBCFBBCFBBCEBBD2BBD1BBD3BBD1BBD2BBD3BBD2BBD2BBD1BBCFBBD1BBCFBBD0CBCEBBCFB",
+"expected": 3.69238,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C44_V",
+"formula": "u16(86)*5/65535",
+"bytes": "BCEBBCDBBD1BBCEBBCEBBD1BBD0CBD1BBD1BBD1BBD3BBD5CBD0CBD0CBD0CBD2BBD2BBD0CBD0CBCABBCBCBCABBC8BBCBCBCABBCBCBC9BBC7BBD0CBD0CBCFBBCEBBCFBBD0CBCFBBD1BBD0CBCFBBCFBBCFBBCEBBD2BBD1BBD3BBD1BBD2BBD3BBD2BBD2BBD1BBCFBBD1BBCFBBD0CBCEBBCFB",
+"expected": 3.69596,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C18_V",
+"formula": "u16(34)*5/65535",
+"bytes": "BCFBBCCBBCEBBCCBBCBCBCDBBCCBBCEBBCEBBCCBBCEBBCFBBC9BBCBCBC9BBCCBBCCBBCBCBCABBC7BBC8BBC7BBC5BBC9BBC7BBC9BBCABBCABBD0CBD0CBCDBBCABBCCBBCDBBCABBCBCBCABBCABBCBCBCBCBCBCBCDBBCDBBCEBBCCBBCDBBCEBBCEBBCFBBCCBBCCBBCCBBCBCBCBCBCCBBCDB",
+"expected": 3.68627,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C48_V",
+"formula": "u16(94)*5/65535",
+"bytes": "BCFBBCCBBCEBBCCBBCBCBCDBBCCBBCEBBCEBBCCBBCEBBCFBBC9BBCBCBC9BBCCBBCCBBCBCBCABBC7BBC8BBC7BBC5BBC9BBC7BBC9BBCABBCABBD0CBD0CBCDBBCABBCCBBCDBBCABBCBCBCABBCABBCBCBCBCBCBCBCDBBCDBBCEBBCCBBCDBBCEBBCEBBCFBBCCBBCCBBCCBBCBCBCBCBCCBBCDB",
+"expected": 3.68986,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C22_V",
+"formula": "u16(42)*5/65535",
+"bytes": "BD1BBCFBBD0CBD0CBCFBBD3BBD1BBD2BBD3BBD1BBD3BBD3BBD1BBD2BBD3BBD2BBD1BBD2BBD3BBC9BBCABBC8BBC8BBCCBBCCBBCBCBCBCBCABBD1BBD4ABD0CBD0CBD2BBD0CBD0CBD2BBCDBBD1BBD2BBD0CBCFBBD4ABD3BBD4ABD3BBD3BBD2BBD2BBD5CBD4ABD3BBD3BBD2BBD3BBD2BBD4A",
+"expected": 3.68254,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C52_V",
+"formula": "u16(102)*5/65535",
+"bytes": "BD1BBCFBBD0CBD0CBCFBBD3BBD1BBD2BBD3BBD1BBD3BBD3BBD1BBD2BBD3BBD2BBD1BBD2BBD3BBC9BBCABBC8BBC8BBCCBBCCBBCBCBCBCBCABBD1BBD4ABD0CBD0CBD2BBD0CBD0CBD2BBCDBBD1BBD2BBD0CBCFBBD4ABD3BBD4ABD3BBD3BBD2BBD2BBD5CBD4ABD3BBD3BBD2BBD3BBD2BBD4A",
+"expected": 3.69596,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C26_V",
+"formula": "u16(50)*5/65535",
+"bytes": "BD9ABDABBDFBBDECBE0BBE6BBE5BBE5BBE5BBE4BBE5BBE8CBE6BBE7BBE8CBE8CBE7BBE7BBE7BBDABBDBBBD9ABD7BBD9ABD7BBD4ABD8BBCFBBD6BBDECBDBBBDFBBE0BBE0BBE1BBE6BBE0BBE3CBE3CBE2BBE2BBE8CBE5BBEABBE5BBE5BBE3CBE5BBE3CBE7BBE3CBE4BBE1BBDFBBDDBBDEC",
+"expected": 3.69711,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C56_V",
+"formula": "u16(110)*5/65535",
+"bytes": "BD9ABDABBDFBBDECBE0BBE6BBE5BBE5BBE5BBE4BBE5BBE8CBE6BBE7BBE8CBE8CBE7BBE7BBE7BBDABBDBBBD9ABD7BBD9ABD7BBD4ABD8BBCFBBD6BBDECBDBBBDFBBE0BBE0BBE1BBE6BBE0BBE3CBE3CBE2BBE2BBE8CBE5BBEABBE5BBE5BBE3CBE5BBE3CBE7BBE3CBE4BBE1BBDFBBDDBBDEC",
+"expected": 3.70947,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C30_V",
+"formula": "u16(58)*5/65535",
+"bytes": "BE0BBDBBBDECBDECBDBBBDFBBDECBE0BBE2BBDECBE1BBE1BBDECBDECBE0BBE1BBE0BBDFBBDFBBD5CBD7BBD6BBD3BBD7BBD8BBD9ABD8BBD7BBE2BBE4BBE1BBDECBE1BBDFBBDDBBE0BBDDBBDDBBDCBBE0BBDDBBE0BBDFBBE1BBE0BBE0BBE0BBDFBBE0BBE1BBDFBBDFBBDFBBE0BBDECBDFB",
+"expected": 3.71672,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C04_V",
+"formula": "u16(6)*5/65535",
+"bytes": "BFBCBF8BBFBCBF8BBF9BBFDBBFDBBFCBBFEBBFCBBFFBBFFBBFCBBFEBBFFBC00CC01BBFEBC00CBF4BBF5BBF4BBF1ABF6CBF4BBF4BBF5BBF2CBF9BBFBCBFABBFBCBFCBBFCBBFBCBFEBBFBCBFABBFBCBFBCBFBCBFEBBFCBBFFBBFDBBFEBBFDBBFEBBFCBC01BBFDBBFCBBFCBBFBCBFABBFDB",
+"expected": 3.74113,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C34_V",
+"formula": "u16(66)*5/65535",
+"bytes": "BFBCBF8BBFBCBF8BBF9BBFDBBFDBBFCBBFEBBFCBBFFBBFFBBFCBBFEBBFFBC00CC01BBFEBC00CBF4BBF5BBF4BBF1ABF6CBF4BBF4BBF5BBF2CBF9BBFBCBFABBFBCBFCBBFCBBFBCBFEBBFBCBFABBFBCBFBCBFBCBFEBBFCBBFFBBFDBBFEBBFDBBFEBBFCBC01BBFDBBFCBBFCBBFBCBFABBFDB",
+"expected": 3.74601,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C08_V",
+"formula": "u16(14)*5/65535",
+"bytes": "BFCBBFBCBFDBBFCBBFABBFEBBFDBBFFBBFFBBFDBBFEBC00CBFCBBFEBBFDBBFFBBFDBBFDBBFFBBF7BBF8BBF5BBF5BBF9BBF7BBF7BBF9BBF5BBFEBBFEBBFCBBFBCBFDBBFCBBFCBBFDBBFCBBFBCBFBCBFBCBFBCBFFBBFDBBFFBBFEBBFDBBFEBBFEBBFEBBFEBBFEBBFDBBFEBBFDBBFCBBFEB",
+"expected": 3.74968,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C38_V",
+"formula": "u16(74)*5/65535",
+"bytes": "BFCBBFBCBFDBBFCBBFABBFEBBFDBBFFBBFFBBFDBBFEBC00CBFCBBFEBBFDBBFFBBFDBBFDBBFFBBF7BBF8BBF5BBF5BBF9BBF7BBF7BBF9BBF5BBFEBBFEBBFCBBFBCBFDBBFCBBFCBBFDBBFCBBFBCBFBCBFBCBFBCBFFBBFDBBFFBBFEBBFDBBFEBBFEBBFEBBFEBBFEBBFDBBFEBBFDBBFCBBFEB",
+"expected": 3.74487,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C12_V",
+"formula": "u16(22)*5/65535",
+"bytes": "BFDBBFBCBFEBBFBCBFCBBFFBBFFBC00CBFFBBFFBBFFBBFFBBFCBBFEBBFEBBFEBBFDBBFEBBFFBBF3BBF4BBF5BBF0BBF7BBF3BBF5BBF5BBF5BBFDBBFEBBFCBBF8BBFCBBFCBBFABBFCBBFCBBFABBFCBBFBCBFABBFFBBFDBC00CBFDBBFEBBFDBBFEBC00CBFFBBFCBBFCBBFCBBFCBBFABBFEB",
+"expected": 3.74968,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C42_V",
+"formula": "u16(82)*5/65535",
+"bytes": "BFDBBFBCBFEBBFBCBFCBBFFBBFFBC00CBFFBBFFBBFFBBFFBBFCBBFEBBFEBBFEBBFDBBFEBBFFBBF3BBF4BBF5BBF0BBF7BBF3BBF5BBF5BBF5BBFDBBFEBBFCBBF8BBFCBBFCBBFABBFCBBFCBBFABBFCBBFBCBFABBFFBBFDBC00CBFDBBFEBBFDBBFEBC00CBFFBBFCBBFCBBFCBBFCBBFABBFEB",
+"expected": 3.74968,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C16_V",
+"formula": "u16(30)*5/65535",
+"bytes": "BFFBBFEBBFFBBFDBBFDBC00CBFFBBFFBBFFBBFFBC01BC01BBFEBC00CBFFBC01BBFFBBFFBC00CBF9BBF9BBF8BBF6CBFABBF8BBF9BBFABBF9BC00CC00CBFFBBFEBBFFBBFFBBFFBC01BBFDBBFDBBFDBBFEBBFCBC00CBFEBC03BC00CBFFBBFFBC00CC00CC01BBFFBBFFBBFFBC00CBFEBC01B",
+"expected": 3.75212,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C46_V",
+"formula": "u16(90)*5/65535",
+"bytes": "BFFBBFEBBFFBBFDBBFDBC00CBFFBBFFBBFFBBFFBC01BC01BBFEBC00CBFFBC01BBFFBBFFBC00CBF9BBF9BBF8BBF6CBFABBF8BBF9BBFABBF9BC00CC00CBFFBBFEBBFFBBFFBBFFBC01BBFDBBFDBBFDBBFEBBFCBC00CBFEBC03BC00CBFFBBFFBC00CC00CC01BBFFBBFFBBFFBC00CBFEBC01B",
+"expected": 3.74968,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C20_V",
+"formula": "u16(38)*5/65535",
+"bytes": "C01BBFEBC00CBFEBBFEBC01BC00CC01BC02BC00CC01BC00CC00CC02BC02BC01BC03BC01BC01BBF7BBFABBF9BBF4BBFBCBF9BBF9BBF9BBF8BC00CC00CC01BBFEBC02BC00CBFFBC02BBFEBC00CC00CBFFBBFFBC02BC02BC05CC01BC02BC01BC02BC02BC04BC00CC02BC01BC02BC01BC03B",
+"expected": 3.73991,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C50_V",
+"formula": "u16(98)*5/65535",
+"bytes": "C01BBFEBC00CBFEBBFEBC01BC00CC01BC02BC00CC01BC00CC00CC02BC02BC01BC03BC01BC01BBF7BBFABBF9BBF4BBFBCBF9BBF9BBF9BBF8BC00CC00CC01BBFEBC02BC00CBFFBC02BBFEBC00CC00CBFFBBFFBC02BC02BC05CC01BC02BC01BC02BC02BC04BC00CC02BC01BC02BC01BC03B",
+"expected": 3.75578,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C24_V",
+"formula": "u16(46)*5/65535",
+"bytes": "C01BBFEBC01BBFFBBFEBC02BC01BC02BC03BC02BC03BC02BC00CC02BC03BC02BC03BC02BC03BBFABBFABBFABBF8BBFCBBFABBFBCBFDBBF8BC01BC02BC02BBFFBC01BC00CC00CC03BC00CBFFBC00CC01BC00CC02BC01BC04BC00CC02BC01BC02BC03BC04BC01BC02BC03BC01BC01BC02B",
+"expected": 3.74601,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-prius",
+"signal": "PRIUS_HVBAT_C54_V",
+"formula": "u16(106)*5/65535",
+"bytes": "C01BBFEBC01BBFFBBFEBC02BC01BC02BC03BC02BC03BC02BC00CC02BC03BC02BC03BC02BC03BBFABBFABBFABBF8BBFCBBFABBFBCBFDBBF8BC01BC02BC02BBFFBC01BC00CC00CC03BC00CBFFBC00CC01BC00CC02BC01BC04BC00CC02BC01BC02BC03BC04BC01BC02BC03BC01BC01BC02B",
+"expected": 3.75212,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_V",
+"formula": "u16(2)*156.25/10000",
+"bytes": "0E003E80005F",
+"expected": 250,
+"lo": 0,
+"hi": 1023
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_BATTERY_VOLTAGE",
+"formula": "A/10",
+"bytes": "7E",
+"expected": 12.6,
+"lo": 0,
+"hi": 20
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_FL_WHEEL_VSS",
+"formula": "u16(2)/100-327.68",
+"bytes": "99FF9A0F9A169A0D",
+"expected": 66.71,
+"lo": -327.68,
+"hi": 327.67
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_TRANSAXLE_OIL_T",
+"formula": "C-40",
+"bytes": "9F0064",
+"expected": 60,
+"lo": -40,
+"hi": 215
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_RM_INVRT_COOL_T",
+"formula": "A-40",
+"bytes": "353436",
+"expected": 13,
+"lo": -40,
+"hi": 215
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_LNG_G",
+"formula": "s8(B)/50",
+"bytes": "F5FF687945",
+"expected": -0.02,
+"lo": -2.5,
+"hi": 2.5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_12V_T",
+"formula": "u16(0)/10-40",
+"bytes": "0293",
+"expected": 25.9,
+"lo": -40,
+"hi": 6513.5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_BAT_T_05",
+"formula": "u16(8)*19531/5000000-50",
+"bytes": "4500450C450044E344EB4500",
+"expected": 18.91709,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_BAT_T_05",
+"formula": "u16(8)*19531/5000000-50",
+"bytes": "512850E85119511950A350D4",
+"expected": 30.63569,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_BAT_T_05",
+"formula": "u16(8)*19531/5000000-50",
+"bytes": "5533558A54F85533556B54F8",
+"expected": 35.41688,
+"lo": -50,
+"hi": 205
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_EXHAUST_VVT_HOLD_LEARN_B1",
+"formula": "u16(0)*399.9/65535",
+"bytes": "1FC7",
+"expected": 49.64044,
+"lo": 0,
+"hi": 399.9
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HYBRID_BAT_IAT_1",
+"formula": "u16(0)*458/65535-58",
+"bytes": "5294",
+"expected": 89.73968,
+"lo": -58,
+"hi": 400
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_V",
+"formula": "u16(2)*156.25/10000",
+"bytes": "0E003EC0FFF4",
+"expected": 251,
+"lo": 0,
+"hi": 1023
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_LOW_FUEL_PRESSURE",
+"formula": "u16(8)*10",
+"bytes": "1B019002DE000028002900",
+"expected": 410,
+"lo": 0,
+"hi": 655350
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_A_F_RATIO_LEARNED_MID_1_BANK_1",
+"formula": "C*100/255-50",
+"bytes": "7474736E69",
+"expected": -4.90196,
+"lo": -50,
+"hi": 50
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_EXHAUST_VVT_TARGET_ANGLE_B1",
+"formula": "u16(0)*639.9/65535",
+"bytes": "04D0",
+"expected": 12.02955,
+"lo": 0,
+"hi": 639.9
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "AF0BAF1AAEEAAEEAAF0BAEEAAF0BAF0BAEFAAF2AAEEAAEFAAF1AAF3AAF2AAF2AAF3AAF5BAEFAAF2AAF3AAF4AAF5BAF3AAEFAAEFAAEEAAEEAAECBAEEAAF2AAF0BAEDAAEFAAF2AAF5BAF6AAF6AAF6AAF6AAF6AAF6AAF5BAF7AAF5BAF8AAF0BAF2AAF0BAF1AAF0BAF0BAF1AAF3AAF3AAF0BAF4AAF4AAF4AAF7AAF2AAF5BAF5BAF4AAF7AAF4AAF4AAF6AAF5BAF8A",
+"expected": 3.41886,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "AF0BAF1AAEEAAEEAAF0BAEEAAF0BAF0BAEFAAF2AAEEAAEFAAF1AAF3AAF2AAF2AAF3AAF5BAEFAAF2AAF3AAF4AAF5BAF3AAEFAAEFAAEEAAEEAAECBAEEAAF2AAF0BAEDAAEFAAF2AAF5BAF6AAF6AAF6AAF6AAF6AAF6AAF5BAF7AAF5BAF8AAF0BAF2AAF0BAF1AAF0BAF0BAF1AAF3AAF3AAF0BAF4AAF4AAF4AAF7AAF2AAF5BAF5BAF4AAF7AAF4AAF4AAF6AAF5BAF8A",
+"expected": 3.42611,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "AF0BAF1AAEEAAEEAAF0BAEEAAF0BAF0BAEFAAF2AAEEAAEFAAF1AAF3AAF2AAF2AAF3AAF5BAEFAAF2AAF3AAF4AAF5BAF3AAEFAAEFAAEEAAEEAAECBAEEAAF2AAF0BAEDAAEFAAF2AAF5BAF6AAF6AAF6AAF6AAF6AAF6AAF5BAF7AAF5BAF8AAF0BAF2AAF0BAF1AAF0BAF0BAF1AAF3AAF3AAF0BAF4AAF4AAF4AAF7AAF2AAF5BAF5BAF4AAF7AAF4AAF4AAF6AAF5BAF8A",
+"expected": 3.42367,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "AFABAFABAF7AAF8AAF8AAFABAFBAAF9AAF8AAFBAAF9AAF9AAFBAAFABAFBAAFABAFCAAFCAAFABAFDAAFBAAFCAAFDAAFCAAF8AAF8AAF8AAF9AAF7AAF9AAFBAAFBAAF9AAF9AAFABAFBAAFEAAFFBAFDAAFEAAFFBAFDAAFDAAFFBAFCAAFFBAFABAFCAAFABAFBAAFABAFABAFCAAFDAAFDAAFBAAFBAAFDAAFCAAFFBAFBAAFFBAFDAAFCAAFFBAFEAAFDAAFEAAFEAAFFB",
+"expected": 3.42855,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "AFABAFABAF7AAF8AAF8AAFABAFBAAF9AAF8AAFBAAF9AAF9AAFBAAFABAFBAAFABAFCAAFCAAFABAFDAAFBAAFCAAFDAAFCAAF8AAF8AAF8AAF9AAF7AAF9AAFBAAFBAAF9AAF9AAFABAFBAAFEAAFFBAFDAAFEAAFFBAFDAAFDAAFFBAFCAAFFBAFABAFCAAFABAFBAAFABAFABAFCAAFDAAFDAAFBAAFBAAFDAAFCAAFFBAFBAAFFBAFDAAFCAAFFBAFEAAFDAAFEAAFEAAFFB",
+"expected": 3.43221,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "AFABAFCAAFBAAFCAAFBAAFCAAFBAAFDAAF9AAFDAAFABAFBAAF9AAFABAFBAAFCAAFBAAFBAAF9AAFCAAFEAAFCAAFDAAFABAF9AAFCAAFBAAF9AAF8AAFABAFFBAFDAAFBAAFDAAFFBAFDAB00AB01AAFEAAFEAAFEAAFFBAFDAAFFBAFDAB01AAFCAAFEAAFCAAFEAAFBAAFCAAFDAAFDAB00AAFBAAFEAAFFBAFEAAFFBAFCAB00AAFCAAFFBB00AAFDAAFEAB01AB00AB00A",
+"expected": 3.43221,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "AFABAFCAAFBAAFCAAFBAAFCAAFBAAFDAAF9AAFDAAFABAFBAAF9AAFABAFBAAFCAAFBAAFBAAF9AAFCAAFEAAFCAAFDAAFABAF9AAFCAAFBAAF9AAF8AAFABAFFBAFDAAFBAAFDAAFFBAFDAB00AB01AAFEAAFEAAFEAAFFBAFDAAFFBAFDAB01AAFCAAFEAAFCAAFEAAFBAAFCAAFDAAFDAB00AAFBAAFEAAFFBAFEAAFFBAFCAB00AAFCAAFFBB00AAFDAAFEAB01AB00AB00A",
+"expected": 3.43343,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "B03BB04BB03BB00AB02AB02AB03BB02AB02AB04BB03BB02AB02AB03BB03BB02AB03BB04BB03BB04BB08BB03BB05AB02AB01AB01AB02AB02AB00AB01AB04BB04BB04BB03BB05AB06AB06AB06AB07AB06AB06AB06AB04BB07AB03BB06AB04BB05AB03BB05AB05AB03BB06AB04BB06AB03BB05AB06AB04BB07AB02AB05AB06AB05AB06AB04BB05AB06AB06AB08B",
+"expected": 3.44205,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "B03BB04BB03BB00AB02AB02AB03BB02AB02AB04BB03BB02AB02AB03BB03BB02AB03BB04BB03BB04BB08BB03BB05AB02AB01AB01AB02AB02AB00AB01AB04BB04BB04BB03BB05AB06AB06AB06AB07AB06AB06AB06AB04BB07AB03BB06AB04BB05AB03BB05AB05AB03BB06AB04BB06AB03BB05AB06AB04BB07AB02AB05AB06AB05AB06AB04BB05AB06AB06AB08B",
+"expected": 3.44564,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "B03BB04BB03BB00AB02AB02AB03BB02AB02AB04BB03BB02AB02AB03BB03BB02AB03BB04BB03BB04BB08BB03BB05AB02AB01AB01AB02AB02AB00AB01AB04BB04BB04BB03BB05AB06AB06AB06AB07AB06AB06AB06AB04BB07AB03BB06AB04BB05AB03BB05AB05AB03BB06AB04BB06AB03BB05AB06AB04BB07AB02AB05AB06AB05AB06AB04BB05AB06AB06AB08B",
+"expected": 3.44442,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "B06AB07AB04BB03BB05AB04BB06AB06AB06AB06AB05AB06AB0AAB0AAB0BAB0BAB0BAB0CAB08BB0BAB0DBB0CAB0DBB09BB04BB06AB04BB02AB02AB03BB08BB07AB05AB07AB09BB10AB0EAB11AB0EAB0FAB0FAB0DBB0EAB0FAB0DBB11AB06AB08BB06AB07AB05AB04BB07AB07AB09BB07AB0AAB09BB0DBB10AB0CAB0EAB0FAB0DBB10AB0DBB0EAB0FAB0EAB10A",
+"expected": 3.44327,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "B06AB07AB04BB03BB05AB04BB06AB06AB06AB06AB05AB06AB0AAB0AAB0BAB0BAB0BAB0CAB08BB0BAB0DBB0CAB0DBB09BB04BB06AB04BB02AB02AB03BB08BB07AB05AB07AB09BB10AB0EAB11AB0EAB0FAB0FAB0DBB0EAB0FAB0DBB11AB06AB08BB06AB07AB05AB04BB07AB07AB09BB07AB0AAB09BB0DBB10AB0CAB0EAB0FAB0DBB10AB0DBB0EAB0FAB0EAB10A",
+"expected": 3.45052,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "B0BAB0CAB0AAB09BB0BAB0AAB0CAB0AAB0AAB0EAB0AAB09BB0CAB0AAB0DBB0BAB0DBB0DBB0BAB0DBB10AB0CAB10AB0BAB09BB0BAB0BAB08BB08BB09BB0EAB0DBB0BAB0BAB0DBB0EAB0FAB12BB11AB0FAB11AB0FAB10AB11AB10AB12BB0DBB0EAB0BAB0CAB0CAB0AAB0DBB0EAB0FAB0CAB0DBB0FAB0EAB13AB0EAB11AB0FAB10AB12BB0FAB0FAB12BB10AB13A",
+"expected": 3.45426,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "B0BAB0CAB0AAB09BB0BAB0AAB0CAB0AAB0AAB0EAB0AAB09BB0CAB0AAB0DBB0BAB0DBB0DBB0BAB0DBB10AB0CAB10AB0BAB09BB0BAB0BAB08BB08BB09BB0EAB0DBB0BAB0BAB0DBB0EAB0FAB12BB11AB0FAB11AB0FAB10AB11AB10AB12BB0DBB0EAB0BAB0CAB0CAB0AAB0DBB0EAB0FAB0CAB0DBB0FAB0EAB13AB0EAB11AB0FAB10AB12BB0FAB0FAB12BB10AB13A",
+"expected": 3.45426,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "B0DBB0FAB0CAB0DBB0CAB0DBB0FAB0DBB0BAB0EAB0EAB0EAB0BAB0BAB0BAB0CAB0BAB0CAB0BAB0CAB0EAB0DBB0DBB0AAB0BAB0DBB0CAB0BAB0AAB0CAB10AB0EAB0DBB0CAB0FAB0CAB0EAB0FAB0EAB0FAB0FAB0FAB10AB10AB0DBB11AB0FAB11AB10AB0EAB0EAB0DBB0FAB11AB12BB0EAB12BB11AB0EAB10AB0DBB0FAB0FAB0EAB11AB0EAB0FAB10AB0EAB10A",
+"expected": 3.45663,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "B0DBB0FAB0CAB0DBB0CAB0DBB0FAB0DBB0BAB0EAB0EAB0EAB0BAB0BAB0BAB0CAB0BAB0CAB0BAB0CAB0EAB0DBB0DBB0AAB0BAB0DBB0CAB0BAB0AAB0CAB10AB0EAB0DBB0CAB0FAB0CAB0EAB0FAB0EAB0FAB0FAB0FAB10AB10AB0DBB11AB0FAB11AB10AB0EAB0EAB0DBB0FAB11AB12BB0EAB12BB11AB0EAB10AB0DBB0FAB0FAB0EAB11AB0EAB0FAB10AB0EAB10A",
+"expected": 3.45541,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "B0DBB0FAB0CAB0DBB0CAB0DBB0FAB0DBB0BAB0EAB0EAB0EAB0BAB0BAB0BAB0CAB0BAB0CAB0BAB0CAB0EAB0DBB0DBB0AAB0BAB0DBB0CAB0BAB0AAB0CAB10AB0EAB0DBB0CAB0FAB0CAB0EAB0FAB0EAB0FAB0FAB0FAB10AB10AB0DBB11AB0FAB11AB10AB0EAB0EAB0DBB0FAB11AB12BB0EAB12BB11AB0EAB10AB0DBB0FAB0FAB0EAB11AB0EAB0FAB10AB0EAB10A",
+"expected": 3.45663,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "B0EAB0EAB0CAB0CAB0DBB0DBB0FAB0CAB0CAB0DBB0EAB0DBB0CAB0BAB0EAB0DBB0DBB0DBB0CAB0EAB0EAB0EAB10AB0DBB0DBB0DBB0CAB0BAB0BAB0DBB0FAB0DBB0DBB0DBB0FAB0CAB0EAB0FAB0DBB10AB10AB0FAB0EAB10AB0DBB11AB10AB0FAB0EAB0EAB0EAB0EAB0FAB11AB11AB0EAB0FAB11AB0EAB11AB0DBB10AB0EAB0FAB0EAB0EAB0DBB10AB0EAB11A",
+"expected": 3.45296,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "B0EAB0EAB0CAB0CAB0DBB0DBB0FAB0CAB0CAB0DBB0EAB0DBB0CAB0BAB0EAB0DBB0DBB0DBB0CAB0EAB0EAB0EAB10AB0DBB0DBB0DBB0CAB0BAB0BAB0DBB0FAB0DBB0DBB0DBB0FAB0CAB0EAB0FAB0DBB10AB10AB0FAB0EAB10AB0DBB11AB10AB0FAB0EAB0EAB0EAB0EAB0FAB11AB11AB0EAB0FAB11AB0EAB11AB0DBB10AB0EAB0FAB0EAB0EAB0DBB10AB0EAB11A",
+"expected": 3.45663,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "B1FAB20BB1FAB1FAB20BB1FAB21BB20BB1FAB22AB1DAB1FAB23AB24AB24AB24AB24AB26BB22AB25BB25BB23AB25BB24AB1EAB1FAB1FAB1FAB1CBB1EAB22AB22AB1FAB21BB22AB27AB28AB2ABB28AB27AB27AB27AB26BB29AB26BB29AB21BB22AB21BB23AB20BB20BB22AB22AB23AB20BB23AB22AB26BB28AB25BB28AB26BB26BB29AB25BB28AB28AB26BB29A",
+"expected": 3.48226,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "B1FAB20BB1FAB1FAB20BB1FAB21BB20BB1FAB22AB1DAB1FAB23AB24AB24AB24AB24AB26BB22AB25BB25BB23AB25BB24AB1EAB1FAB1FAB1FAB1CBB1EAB22AB22AB1FAB21BB22AB27AB28AB2ABB28AB27AB27AB27AB26BB29AB26BB29AB21BB22AB21BB23AB20BB20BB22AB22AB23AB20BB23AB22AB26BB28AB25BB28AB26BB26BB29AB25BB28AB28AB26BB29A",
+"expected": 3.47868,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "B26BB29AB26BB24AB27AB27AB29AB28AB27AB29AB28AB27AB26BB24AB28AB27AB28AB28AB25BB27AB2ABB27AB2ABB26BB26BB27AB28AB25BB24AB25BB2ABB29AB28AB27AB2ABB28AB28AB2ABB2ABB2ABB2ABB28AB2BAB2CAB29AB2DAB29AB2ABB2ABB2ABB28AB27AB2BAB2CAB2DAB2ABB2CAB2CAB30AB33BB2DAB33BB30AB31AB32AB2FBB31AB32AB30AB34B",
+"expected": 3.48836,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "B26BB29AB26BB24AB27AB27AB29AB28AB27AB29AB28AB27AB26BB24AB28AB27AB28AB28AB25BB27AB2ABB27AB2ABB26BB26BB27AB28AB25BB24AB25BB2ABB29AB28AB27AB2ABB28AB28AB2ABB2ABB2ABB2ABB28AB2BAB2CAB29AB2DAB29AB2ABB2ABB2ABB28AB27AB2BAB2CAB2DAB2ABB2CAB2CAB30AB33BB2DAB33BB30AB31AB32AB2FBB31AB32AB30AB34B",
+"expected": 3.48714,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "B26BB29AB26BB24AB27AB27AB29AB28AB27AB29AB28AB27AB26BB24AB28AB27AB28AB28AB25BB27AB2ABB27AB2ABB26BB26BB27AB28AB25BB24AB25BB2ABB29AB28AB27AB2ABB28AB28AB2ABB2ABB2ABB2ABB28AB2BAB2CAB29AB2DAB29AB2ABB2ABB2ABB28AB27AB2BAB2CAB2DAB2ABB2CAB2CAB30AB33BB2DAB33BB30AB31AB32AB2FBB31AB32AB30AB34B",
+"expected": 3.49813,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "B2DAB2EBB2BAB2DAB2CAB2DAB2FBB2DAB2CAB2DAB2EBB2EBB2CAB2EBB2DAB2EBB2DAB2FBB2CAB2EBB2FBB2FBB30AB2DAB2ABB30AB2DAB2CAB2BAB2DAB2FBB2EBB2DAB2EBB2FBB2FBB2FBB32AB30AB32AB31AB30AB32AB32AB2EBB33BB2EBB30AB2EBB2EBB2EBB2CAB30AB2EBB32AB31AB31AB31AB2FBB33BB2EBB32AB30AB2FBB31AB2FBB30AB31AB30AB31A",
+"expected": 3.49325,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "B2DAB2EBB2BAB2DAB2CAB2DAB2FBB2DAB2CAB2DAB2EBB2EBB2CAB2EBB2DAB2EBB2DAB2FBB2CAB2EBB2FBB2FBB30AB2DAB2ABB30AB2DAB2CAB2BAB2DAB2FBB2EBB2DAB2EBB2FBB2FBB2FBB32AB30AB32AB31AB30AB32AB32AB2EBB33BB2EBB30AB2EBB2EBB2EBB2CAB30AB2EBB32AB31AB31AB31AB2FBB33BB2EBB32AB30AB2FBB31AB2FBB30AB31AB30AB31A",
+"expected": 3.49813,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "B2EBB2FBB2DAB2DAB30AB2EBB2EBB2FBB2CAB30AB2DAB2FBB2EBB2EBB2FBB30AB30AB2FBB2DAB2FBB32AB2FBB31AB2EBB2CAB2FBB2FBB2DAB2CAB2EBB32AB30AB2FBB30AB30AB30AB33BB34BB32AB33BB32AB31AB32AB33BB30AB35AB30AB31AB30AB30AB2FBB2EBB30AB32AB32AB30AB32AB32AB30AB33BB2EBB32AB31AB32AB32AB2FBB32AB33BB32AB32A",
+"expected": 3.49691,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "B2EBB2FBB2DAB2DAB30AB2EBB2EBB2FBB2CAB30AB2DAB2FBB2EBB2EBB2FBB30AB30AB2FBB2DAB2FBB32AB2FBB31AB2EBB2CAB2FBB2FBB2DAB2CAB2EBB32AB30AB2FBB30AB30AB30AB33BB34BB32AB33BB32AB31AB32AB33BB30AB35AB30AB31AB30AB30AB2FBB2EBB30AB32AB32AB30AB32AB32AB30AB33BB2EBB32AB31AB32AB32AB2FBB32AB33BB32AB32A",
+"expected": 3.49691,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "B2FBB2FBB2DAB2FBB2EBB2EBB30AB2FBB2DAB2FBB31AB2FBB2DAB2EBB30AB2EBB2FBB31AB2FBB2EBB30AB30AB30AB2FBB2CAB30AB2FBB2DAB2BAB2EBB32AB2FBB2EBB2EBB31AB31AB34BB33BB33BB33BB33BB32AB31AB33BB31AB34BB31AB32AB31AB33BB30AB2FBB31AB31AB32AB30AB32AB33BB31AB34BB2FBB34BB33BB31AB34BB31AB31AB32AB33BB33B",
+"expected": 3.49691,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "B2FBB2FBB2DAB2FBB2EBB2EBB30AB2FBB2DAB2FBB31AB2FBB2DAB2EBB30AB2EBB2FBB31AB2FBB2EBB30AB30AB30AB2FBB2CAB30AB2FBB2DAB2BAB2EBB32AB2FBB2EBB2EBB31AB31AB34BB33BB33BB33BB33BB32AB31AB33BB31AB34BB31AB32AB31AB33BB30AB2FBB31AB31AB32AB30AB32AB33BB31AB34BB2FBB34BB33BB31AB34BB31AB31AB32AB33BB33B",
+"expected": 3.50187,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "B2FBB2FBB2DAB2FBB2EBB2EBB30AB2FBB2DAB2FBB31AB2FBB2DAB2EBB30AB2EBB2FBB31AB2FBB2EBB30AB30AB30AB2FBB2CAB30AB2FBB2DAB2BAB2EBB32AB2FBB2EBB2EBB31AB31AB34BB33BB33BB33BB33BB32AB31AB33BB31AB34BB31AB32AB31AB33BB30AB2FBB31AB31AB32AB30AB32AB33BB31AB34BB2FBB34BB33BB31AB34BB31AB31AB32AB33BB33B",
+"expected": 3.49813,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "B32AB34BB31AB31AB31AB32AB34BB32AB32AB33BB31AB32AB2DAB2FBB30AB30AB30AB32AB2EBB30AB32AB30AB31AB2FBB31AB32AB32AB31AB30AB31AB36AB34BB34BB34BB35AB33BB36AB35AB34BB33BB34BB33BB34BB36AB32AB35AB35AB34BB34BB35AB34BB33BB36AB36AB37AB34BB38BB36AB31AB36AB31AB32AB34BB33BB36AB32AB33BB36AB33BB35A",
+"expected": 3.49935,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "B32AB34BB31AB31AB31AB32AB34BB32AB32AB33BB31AB32AB2DAB2FBB30AB30AB30AB32AB2EBB30AB32AB30AB31AB2FBB31AB32AB32AB31AB30AB31AB36AB34BB34BB34BB35AB33BB36AB35AB34BB33BB34BB33BB34BB36AB32AB35AB35AB34BB34BB35AB34BB33BB36AB36AB37AB34BB38BB36AB31AB36AB31AB32AB34BB33BB36AB32AB33BB36AB33BB35A",
+"expected": 3.50675,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "B33BB33BB32AB31AB31AB31AB34BB31AB31AB34BB33BB31AB2FBB30AB31AB32AB31AB32AB2FBB32AB33BB33BB34BB30AB30AB33BB33BB31AB30AB31AB35AB33BB33BB33BB36AB34BB35AB36AB35AB36AB35AB34BB34BB36AB34BB37AB32AB36AB32AB35AB33BB33BB35AB37AB36AB33BB36AB37AB34BB36AB32AB35AB35AB34BB36AB33BB35AB36AB36AB37A",
+"expected": 3.49813,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "B33BB33BB32AB31AB31AB31AB34BB31AB31AB34BB33BB31AB2FBB30AB31AB32AB31AB32AB2FBB32AB33BB33BB34BB30AB30AB33BB33BB31AB30AB31AB35AB33BB33BB33BB36AB34BB35AB36AB35AB36AB35AB34BB34BB36AB34BB37AB32AB36AB32AB35AB33BB33BB35AB37AB36AB33BB36AB37AB34BB36AB32AB35AB35AB34BB36AB33BB35AB36AB36AB37A",
+"expected": 3.49935,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "B3BAB3DBB3CAB3CAB3EBB3CAB3DBB3CAB3CAB3EBB3DBB3CAB3FAB3EBB3FAB3FAB3FAB40AB3DBB3FAB41BB40AB42BB3FAB3BAB3DBB3DBB3CAB3AAB3DBB3FAB3FAB3FAB3EBB3DBB3FAB41BB41BB41BB42BB42BB3FAB40AB41BB40AB42BB3DBB3FAB3DBB3DBB3EBB3CAB3FAB3FAB40AB3DBB40AB41BB40AB43BB40AB41BB40AB41BB42BB40AB41BB42BB41BB41B",
+"expected": 3.51286,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "B3BAB3DBB3CAB3CAB3EBB3CAB3DBB3CAB3CAB3EBB3DBB3CAB3FAB3EBB3FAB3FAB3FAB40AB3DBB3FAB41BB40AB42BB3FAB3BAB3DBB3DBB3CAB3AAB3DBB3FAB3FAB3FAB3EBB3DBB3FAB41BB41BB41BB42BB42BB3FAB40AB41BB40AB42BB3DBB3FAB3DBB3DBB3EBB3CAB3FAB3FAB40AB3DBB40AB41BB40AB43BB40AB41BB40AB41BB42BB40AB41BB42BB41BB41B",
+"expected": 3.51774,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "B3BAB3DBB3CAB3CAB3EBB3CAB3DBB3CAB3CAB3EBB3DBB3CAB3FAB3EBB3FAB3FAB3FAB40AB3DBB3FAB41BB40AB42BB3FAB3BAB3DBB3DBB3CAB3AAB3DBB3FAB3FAB3FAB3EBB3DBB3FAB41BB41BB41BB42BB42BB3FAB40AB41BB40AB42BB3DBB3FAB3DBB3DBB3EBB3CAB3FAB3FAB40AB3DBB40AB41BB40AB43BB40AB41BB40AB41BB42BB40AB41BB42BB41BB41B",
+"expected": 3.51774,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "B3CAB3CAB3AAB39BB3BAB3BAB3CAB3AAB3BAB3DBB3BAB3BAB3CAB3CAB3CAB3CAB3DBB3FAB39BB3CAB40AB3CAB3FAB3CAB39BB3BAB3BAB38BB36AB39BB3FAB3CAB3CAB3CAB3DBB40AB42BB42BB42BB41BB40AB40AB40AB41BB40AB42BB3CAB3EBB3CAB3EBB3DBB3AAB3EBB3EBB40AB3CAB40AB3FAB3FAB42BB3CAB41BB40AB40AB42BB3EBB41BB41BB40AB43B",
+"expected": 3.51034,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "B3CAB3CAB3AAB39BB3BAB3BAB3CAB3AAB3BAB3DBB3BAB3BAB3CAB3CAB3CAB3CAB3DBB3FAB39BB3CAB40AB3CAB3FAB3CAB39BB3BAB3BAB38BB36AB39BB3FAB3CAB3CAB3CAB3DBB40AB42BB42BB42BB41BB40AB40AB40AB41BB40AB42BB3CAB3EBB3CAB3EBB3DBB3AAB3EBB3EBB40AB3CAB40AB3FAB3FAB42BB3CAB41BB40AB40AB42BB3EBB41BB41BB40AB43B",
+"expected": 3.51644,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "B3CAB3DBB3BAB3BAB3AAB3CAB3DBB3CAB3CAB3DBB3CAB3CAB37AB39BB37AB38BB3AAB3CAB37AB39BB3AAB38BB3AAB39BB3AAB3CAB3CAB3AAB39BB3CAB3FAB3DBB3DBB3CAB3FAB3BAB3CAB3DBB3CAB3DBB3BAB3CAB3CAB3DBB3BAB3DBB3DBB3EBB3DBB3DBB3DBB3CAB3FAB3FAB41BB3DBB41BB40AB3AAB3DBB3AAB3CAB3CAB3AAB3BAB3BAB3AAB3DBB3AAB3CA",
+"expected": 3.50912,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "B3CAB3DBB3BAB3BAB3AAB3CAB3DBB3CAB3CAB3DBB3CAB3CAB37AB39BB37AB38BB3AAB3CAB37AB39BB3AAB38BB3AAB39BB3AAB3CAB3CAB3AAB39BB3CAB3FAB3DBB3DBB3CAB3FAB3BAB3CAB3DBB3CAB3DBB3BAB3CAB3CAB3DBB3BAB3DBB3DBB3EBB3DBB3DBB3DBB3CAB3FAB3FAB41BB3DBB41BB40AB3AAB3DBB3AAB3CAB3CAB3AAB3BAB3BAB3AAB3DBB3AAB3CA",
+"expected": 3.51286,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "B40AB40AB3EBB40AB3FAB41BB41BB41BB40AB41BB3FAB40AB3EBB3FAB40AB3FAB40AB41BB3EBB3FAB42BB40AB42BB3FAB3DBB41BB40AB3EBB3DBB3FAB44AB41BB41BB41BB42BB42BB43BB45AB44AB45AB45AB42BB43BB45AB42BB45AB41BB41BB40AB41BB40AB3FAB43BB43BB44AB41BB44AB42BB42BB45AB41BB44AB43BB42BB45AB43BB44AB44AB42BB46B",
+"expected": 3.51774,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "B40AB40AB3EBB40AB3FAB41BB41BB41BB40AB41BB3FAB40AB3EBB3FAB40AB3FAB40AB41BB3EBB3FAB42BB40AB42BB3FAB3DBB41BB40AB3EBB3DBB3FAB44AB41BB41BB41BB42BB42BB43BB45AB44AB45AB45AB42BB43BB45AB42BB45AB41BB41BB40AB41BB40AB3FAB43BB43BB44AB41BB44AB42BB42BB45AB41BB44AB43BB42BB45AB43BB44AB44AB42BB46B",
+"expected": 3.52018,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "B40AB40AB3EBB40AB3FAB41BB41BB41BB40AB41BB3FAB40AB3EBB3FAB40AB3FAB40AB41BB3EBB3FAB42BB40AB42BB3FAB3DBB41BB40AB3EBB3DBB3FAB44AB41BB41BB41BB42BB42BB43BB45AB44AB45AB45AB42BB43BB45AB42BB45AB41BB41BB40AB41BB40AB3FAB43BB43BB44AB41BB44AB42BB42BB45AB41BB44AB43BB42BB45AB43BB44AB44AB42BB46B",
+"expected": 3.52132,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "B41BB44AB41BB41BB41BB42BB42BB43BB41BB42BB42BB41BB41BB41BB42BB43BB42BB42BB40AB42BB44AB42BB44AB40AB40AB42BB41BB40AB3FAB40AB45AB43BB42BB43BB45AB44AB46BB47BB46BB45AB45AB45AB45AB47BB43BB47BB43BB46BB42BB45AB42BB42BB45AB45AB45AB43BB46BB45AB43BB47BB42BB45AB45AB44AB46BB41BB43BB46BB46BB47B",
+"expected": 3.51774,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "B41BB44AB41BB41BB41BB42BB42BB43BB41BB42BB42BB41BB41BB41BB42BB43BB42BB42BB40AB42BB44AB42BB44AB40AB40AB42BB41BB40AB3FAB40AB45AB43BB42BB43BB45AB44AB46BB47BB46BB45AB45AB45AB45AB47BB43BB47BB43BB46BB42BB45AB42BB42BB45AB45AB45AB43BB46BB45AB43BB47BB42BB45AB45AB44AB46BB41BB43BB46BB46BB47B",
+"expected": 3.52384,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "B43BB42BB3EBB3FAB3FAB40AB42BB40AB40AB42BB40AB3FAB3FAB40AB40AB40AB41BB42BB40AB41BB44AB42BB42BB41BB3FAB41BB41BB3FAB3EBB40AB43BB42BB41BB41BB43BB44AB44AB44AB45AB44AB44AB43BB44AB45AB41BB45AB41BB41BB40AB42BB42BB3FAB43BB43BB43BB41BB44AB42BB43BB46BB44AB44AB43BB43BB45AB44AB44AB46BB44AB45A",
+"expected": 3.51774,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "B43BB42BB3EBB3FAB3FAB40AB42BB40AB40AB42BB40AB3FAB3FAB40AB40AB40AB41BB42BB40AB41BB44AB42BB42BB41BB3FAB41BB41BB3FAB3EBB40AB43BB42BB41BB41BB43BB44AB44AB44AB45AB44AB44AB43BB44AB45AB41BB45AB41BB41BB40AB42BB42BB3FAB43BB43BB43BB41BB44AB42BB43BB46BB44AB44AB43BB43BB45AB44AB44AB46BB44AB45A",
+"expected": 3.51774,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "B43BB43BB40AB3FAB40AB42BB44AB41BB41BB42BB41BB41BB40AB40AB41BB40AB41BB43BB40AB42BB46BB3FAB43BB41BB3EBB41BB40AB41BB3EBB40AB44AB42BB42BB43BB46BB45AB47BB47BB46BB45AB46BB44AB48AB46BB44AB47BB43BB44AB43BB43BB43BB42BB45AB45AB46BB43BB46BB46BB44AB46BB42BB45AB44AB44AB47BB44AB45AB46BB45AB47B",
+"expected": 3.52132,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "B43BB43BB40AB3FAB40AB42BB44AB41BB41BB42BB41BB41BB40AB40AB41BB40AB41BB43BB40AB42BB46BB3FAB43BB41BB3EBB41BB40AB41BB3EBB40AB44AB42BB42BB43BB46BB45AB47BB47BB46BB45AB46BB44AB48AB46BB44AB47BB43BB44AB43BB43BB43BB42BB45AB45AB46BB43BB46BB46BB44AB46BB42BB45AB44AB44AB47BB44AB45AB46BB45AB47B",
+"expected": 3.52506,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "B43BB43BB40AB3FAB40AB42BB44AB41BB41BB42BB41BB41BB40AB40AB41BB40AB41BB43BB40AB42BB46BB3FAB43BB41BB3EBB41BB40AB41BB3EBB40AB44AB42BB42BB43BB46BB45AB47BB47BB46BB45AB46BB44AB48AB46BB44AB47BB43BB44AB43BB43BB43BB42BB45AB45AB46BB43BB46BB46BB44AB46BB42BB45AB44AB44AB47BB44AB45AB46BB45AB47B",
+"expected": 3.52255,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "BB4BBB3ABB2BBB3ABB3ABB4BBB4BBB3ABB3ABB3ABB4BBB3ABB4BBB5BBB4BBB5BBB6BBB6BBB5BBB5BBB5BBB5BBB6BBB4BBB1BBB3ABB2BBB0BBB1BBB2BBB5BBB4BBB3ABB5BBB6BBB6BBB7ABB6BBB6BBB8CBB5BBB7ABB5BBB7ABB5BBB8CBB4BBB5BBB5BBB5BBB5BBB3ABB5BBB6BBB4BBB3ABB5BBB4BBB5BBB6BBB4BBB6BBB5BBB5BBB7ABB6BBB6BBB6BBB7ABB5B",
+"expected": 3.65568,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "BB4BBB3ABB2BBB3ABB3ABB4BBB4BBB3ABB3ABB3ABB4BBB3ABB4BBB5BBB4BBB5BBB6BBB6BBB5BBB5BBB5BBB5BBB6BBB4BBB1BBB3ABB2BBB0BBB1BBB2BBB5BBB4BBB3ABB5BBB6BBB6BBB7ABB6BBB6BBB8CBB5BBB7ABB5BBB7ABB5BBB8CBB4BBB5BBB5BBB5BBB5BBB3ABB5BBB6BBB4BBB3ABB5BBB4BBB5BBB6BBB4BBB6BBB5BBB5BBB7ABB6BBB6BBB6BBB7ABB5B",
+"expected": 3.65934,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "BB4BBB5BBB5BBB3ABB5BBB4BBB5BBB4BBB4BBB7ABB6BBB5BBB5BBB6BBB5BBB5BBB6BBB6BBB5BBB6BBB7ABB5BBB7ABB5BBB3ABB4BBB3ABB2BBB2BBB3ABB5BBB6BBB4BBB4BBB4BBB5BBB8CBB6BBB6BBB7ABB7ABB6BBB7ABB6BBB6BBB8CBB4BBB6BBB3ABB5BBB4BBB3ABB5BBB5BBB5BBB4BBB7ABB6BBB5BBB7ABB5BBB7ABB6BBB6BBB7ABB6BBB6BBB8CBB7ABB7A",
+"expected": 3.66056,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "BB4BBB5BBB5BBB3ABB5BBB4BBB5BBB4BBB4BBB7ABB6BBB5BBB5BBB6BBB5BBB5BBB6BBB6BBB5BBB6BBB7ABB5BBB7ABB5BBB3ABB4BBB3ABB2BBB2BBB3ABB5BBB6BBB4BBB4BBB4BBB5BBB8CBB6BBB6BBB7ABB7ABB6BBB7ABB6BBB6BBB8CBB4BBB6BBB3ABB5BBB4BBB3ABB5BBB5BBB5BBB4BBB7ABB6BBB5BBB7ABB5BBB7ABB6BBB6BBB7ABB6BBB6BBB8CBB7ABB7A",
+"expected": 3.65812,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "BB6BBB7ABB6BBB4BBB6BBB6BBB9BBB7ABB6BBB7ABB6BBB6BBB7ABB8CBB8CBB7ABB8CBB8CBB7ABB9BBB9BBB8CBB8CBBABBB6BBB5BBB4BBB6BBB6BBB5BBB7ABB7ABB6BBB7ABB7ABB8CBB9BBB9BBB8CBBABBBABBB8CBB9BBBABBB8CBBABBB7ABB8CBB7ABB6BBB6BBB7ABB7ABB7ABB8CBB7ABB8CBB9BBB9BBBABBB8CBB9BBB8CBB8CBB9BBB9BBB9BBB8CBB8CBB9B",
+"expected": 3.66423,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "BB6BBB7ABB6BBB4BBB6BBB6BBB9BBB7ABB6BBB7ABB6BBB6BBB7ABB8CBB8CBB7ABB8CBB8CBB7ABB9BBB9BBB8CBB8CBBABBB6BBB5BBB4BBB6BBB6BBB5BBB7ABB7ABB6BBB7ABB7ABB8CBB9BBB9BBB8CBBABBBABBB8CBB9BBBABBB8CBBABBB7ABB8CBB7ABB6BBB6BBB7ABB7ABB7ABB8CBB7ABB8CBB9BBB9BBBABBB8CBB9BBB8CBB8CBB9BBB9BBB9BBB8CBB8CBB9B",
+"expected": 3.66423,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "BB6BBB7ABB6BBB4BBB6BBB6BBB9BBB7ABB6BBB7ABB6BBB6BBB7ABB8CBB8CBB7ABB8CBB8CBB7ABB9BBB9BBB8CBB8CBBABBB6BBB5BBB4BBB6BBB6BBB5BBB7ABB7ABB6BBB7ABB7ABB8CBB9BBB9BBB8CBBABBBABBB8CBB9BBBABBB8CBBABBB7ABB8CBB7ABB6BBB6BBB7ABB7ABB7ABB8CBB7ABB8CBB9BBB9BBBABBB8CBB9BBB8CBB8CBB9BBB9BBB9BBB8CBB8CBB9B",
+"expected": 3.66423,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "BB6BBB7ABB8CBB7ABB8CBB6BBB8CBB8CBB6BBB9BBB7ABB8CBB8CBB9BBB9BBB7ABB9BBB8CBB7ABB8CBBBBBB7ABBABBB7ABB5BBB6BBB5BBB5BBB5BBB6BBB8CBB6BBB7ABB8CBB8CBB7ABB9BBBABBB9BBB9BBB9BBBABBB9BBB9BBB8CBB8CBB7ABB8CBB8CBB8CBB6BBB7ABB8CBB9BBB8CBBABBBABBB8CBB8CBB9BBB7ABB8CBB7ABB8CBBABBB8CBB9BBB8CBB9BBB9B",
+"expected": 3.65934,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "BB6BBB7ABB8CBB7ABB8CBB6BBB8CBB8CBB6BBB9BBB7ABB8CBB8CBB9BBB9BBB7ABB9BBB8CBB7ABB8CBBBBBB7ABBABBB7ABB5BBB6BBB5BBB5BBB5BBB6BBB8CBB6BBB7ABB8CBB8CBB7ABB9BBBABBB9BBB9BBB9BBBABBB9BBB9BBB8CBB8CBB7ABB8CBB8CBB8CBB6BBB7ABB8CBB9BBB8CBBABBBABBB8CBB8CBB9BBB7ABB8CBB7ABB8CBBABBB8CBB9BBB8CBB9BBB9B",
+"expected": 3.66545,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "BB6BBB8CBB8CBB8CBB7ABB7ABB9BBB7ABB7ABB8CBBBBBB8CBB7ABB8CBB9BBB8CBB9BBB8CBB9BBB8CBBABBB9BBBABBB9BBB5BBB8CBB7ABB5BBB5BBB7ABB9BBB8CBB7ABB8CBB7ABB9BBBABBBABBBABBBABBB9BBBBBBBBBBBABBB8CBBABBB8CBB8CBB8CBB7ABB6BBB7ABBABBB9BBB8CBB7ABB9BBB9BBB8CBBABBB8CBBABBB8CBBABBBABBB8CBB9BBBABBB8CBBAB",
+"expected": 3.66423,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "BB6BBB8CBB8CBB8CBB7ABB7ABB9BBB7ABB7ABB8CBBBBBB8CBB7ABB8CBB9BBB8CBB9BBB8CBB9BBB8CBBABBB9BBBABBB9BBB5BBB8CBB7ABB5BBB5BBB7ABB9BBB8CBB7ABB8CBB7ABB9BBBABBBABBBABBBABBB9BBBBBBBBBBBABBB8CBBABBB8CBB8CBB8CBB7ABB6BBB7ABBABBB9BBB8CBB7ABB9BBB9BBB8CBBABBB8CBBABBB8CBBABBBABBB8CBB9BBBABBB8CBBAB",
+"expected": 3.66308,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "BB7ABB6BBB7ABB7ABB7ABB7ABB7ABB6BBB7ABB8CBB8CBB7ABB5BBB8CBB8CBB8CBB9BBB8CBB8CBB8CBBABBB8CBBABBB7ABB5BBB7ABB6BBB5BBB4BBB7ABB8CBB6BBB7ABB7ABB8CBB9BBBABBB9BBB9BBBABBB9BBB9BBB9BBBABBB9BBB9BBB9BBB8CBB7ABB7ABB7ABB7ABB9BBB9BBBABBB6BBB7ABB8CBB7ABB9BBB8CBB9BBB8CBB9BBBABBB8CBBABBB9BBBABBB9B",
+"expected": 3.66171,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "BB7ABB6BBB7ABB7ABB7ABB7ABB7ABB6BBB7ABB8CBB8CBB7ABB5BBB8CBB8CBB8CBB9BBB8CBB8CBB8CBBABBB8CBBABBB7ABB5BBB7ABB6BBB5BBB4BBB7ABB8CBB6BBB7ABB7ABB8CBB9BBBABBB9BBB9BBBABBB9BBB9BBB9BBBABBB9BBB9BBB9BBB8CBB7ABB7ABB7ABB7ABB9BBB9BBBABBB6BBB7ABB8CBB7ABB9BBB8CBB9BBB8CBB9BBBABBB8CBBABBB9BBBABBB9B",
+"expected": 3.66545,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "BB7ABB6BBB7ABB7ABB7ABB7ABB7ABB6BBB7ABB8CBB8CBB7ABB5BBB8CBB8CBB8CBB9BBB8CBB8CBB8CBBABBB8CBBABBB7ABB5BBB7ABB6BBB5BBB4BBB7ABB8CBB6BBB7ABB7ABB8CBB9BBBABBB9BBB9BBBABBB9BBB9BBB9BBBABBB9BBB9BBB9BBB8CBB7ABB7ABB7ABB7ABB9BBB9BBBABBB6BBB7ABB8CBB7ABB9BBB8CBB9BBB8CBB9BBBABBB8CBBABBB9BBBABBB9B",
+"expected": 3.66545,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "BB7ABB7ABB6BBB5BBB4BBB5BBB7ABB5BBB6BBB6BBB6BBB7ABB6BBB6BBB7ABB6BBB7ABB8CBB6BBB7ABB8CBB7ABB7ABB6BBB5BBB5BBB5BBB3ABB4BBB5BBB6BBB6BBB4BBB6BBB8CBB6BBB9BBB8CBB8CBB7ABB7ABB7ABB9BBB9BBB7ABB9BBB6BBB7ABB6BBB7ABB6BBB5BBB8CBB8CBB7ABB6BBB7ABB7ABB7ABB7ABB7ABB8CBB7ABB7ABB8CBB9BBB8CBB7ABB8CBB8C",
+"expected": 3.65934,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "BB7ABB7ABB6BBB5BBB4BBB5BBB7ABB5BBB6BBB6BBB6BBB7ABB6BBB6BBB7ABB6BBB7ABB8CBB6BBB7ABB8CBB7ABB7ABB6BBB5BBB5BBB5BBB3ABB4BBB5BBB6BBB6BBB4BBB6BBB8CBB6BBB9BBB8CBB8CBB7ABB7ABB7ABB9BBB9BBB7ABB9BBB6BBB7ABB6BBB7ABB6BBB5BBB8CBB8CBB7ABB6BBB7ABB7ABB7ABB7ABB7ABB8CBB7ABB7ABB8CBB9BBB8CBB7ABB8CBB8C",
+"expected": 3.66171,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "BB9BBBABBB8CBB7ABB8CBB9BBBBBBB9BBBABBBBBBB8CBB8CBB6BBB8CBB8CBB8CBBABBB9BBB7ABB9BBB9BBB9BBBABBB7ABB6BBB9BBB6BBB8CBB8CBB7ABBABBBABBB8CBBABBBDBBBBBBBCABBBBBBBBBBBBBBBBBB9BBBABBBBBBB8CBBBBBB9BBBCABBABBB9BBB9BBB9BBBBBBBBBBBBBBB9BBBBBBBBBBB8CBBBBBB7ABBABBB9BBB8CBBABBBABBBEBBB9BBB9BBBAB",
+"expected": 3.66545,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "BB9BBBABBB8CBB7ABB8CBB9BBBBBBB9BBBABBBBBBB8CBB8CBB6BBB8CBB8CBB8CBBABBB9BBB7ABB9BBB9BBB9BBBABBB7ABB6BBB9BBB6BBB8CBB8CBB7ABBABBBABBB8CBBABBBDBBBBBBBCABBBBBBBBBBBBBBBBBB9BBBABBBBBBB8CBBBBBB9BBBCABBABBB9BBB9BBB9BBBBBBBBBBBBBBB9BBBBBBBBBBB8CBBBBBB7ABBABBB9BBB8CBBABBBABBBEBBB9BBB9BBBAB",
+"expected": 3.66423,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "BFABBFEBBF9BBFDBBF9BBFEBBFABBFDBBF9BBFEBBFABBFDBBF9BBF5BBFABBF5BBFBCBF4BBF8BBF7BBFABBF6CBFABBF7BBF9BBFDBBF8BBFBCBF9BBFBCBFBCBFDBBFCBBFDBBFDBBF9BBFBCBFABBFBCBFCBBF8BBFABBFBCBFABBF7BBF9BBFEBBFCBBFDBBFCBBFCBBFABBFFBBFCBBFFBBFCBC00CBFDBBFFBBFFBBFFBC00CC00CBFDBC00CBFDBC00CBFFBBFFBBFEB",
+"expected": 3.74357,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "BFABBFEBBF9BBFDBBF9BBFEBBFABBFDBBF9BBFEBBFABBFDBBF9BBF5BBFABBF5BBFBCBF4BBF8BBF7BBFABBF6CBFABBF7BBF9BBFDBBF8BBFBCBF9BBFBCBFBCBFDBBFCBBFDBBFDBBF9BBFBCBFABBFBCBFCBBF8BBFABBFBCBFABBF7BBF9BBFEBBFCBBFDBBFCBBFCBBFABBFFBBFCBBFFBBFCBC00CBFDBBFFBBFFBBFFBC00CC00CBFDBC00CBFDBC00CBFFBBFFBBFEB",
+"expected": 3.74487,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "BFABBFEBBF9BBFDBBF9BBFEBBFABBFDBBF9BBFEBBFABBFDBBF9BBF5BBFABBF5BBFBCBF4BBF8BBF7BBFABBF6CBFABBF7BBF9BBFDBBF8BBFBCBF9BBFBCBFBCBFDBBFCBBFDBBFDBBF9BBFBCBFABBFBCBFCBBF8BBFABBFBCBFABBF7BBF9BBFEBBFCBBFDBBFCBBFCBBFABBFFBBFCBBFFBBFCBC00CBFDBBFFBBFFBBFFBC00CC00CBFDBC00CBFDBC00CBFFBBFFBBFEB",
+"expected": 3.75097,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "BFBCBFBCBF9BBF9BBFABBF9BBFBCBFABBFBCBFBCBFCBBFABBFCBBFDBBFDBBFCBBFDBBFDBBFCBBFDBBFEBBFDBBFEBBFDBBF8BBFABBF9BBF8BBF9BBF8BBFCBBF9BBFBCBFABBFCBBFEBC00CC00CC00CBFFBBFEBBFDBC00CBFFBBFDBBFEBBFBCBFCBBFABBFABBFBCBF9BBFCBBFBCBFDBBFBCBFCBBFCBBFFBC01BBFDBC00CBFFBBFDBC00CBFDBBFEBBFEBBFEBC00C",
+"expected": 3.74235,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "BFBCBFBCBF9BBF9BBFABBF9BBFBCBFABBFBCBFBCBFCBBFABBFCBBFDBBFDBBFCBBFDBBFDBBFCBBFDBBFEBBFDBBFEBBFDBBF8BBFABBF9BBF8BBF9BBF8BBFCBBF9BBFBCBFABBFCBBFEBC00CC00CC00CBFFBBFEBBFDBC00CBFFBBFDBBFEBBFBCBFCBBFABBFABBFBCBF9BBFCBBFBCBFDBBFBCBFCBBFCBBFFBC01BBFDBC00CBFFBBFDBC00CBFDBBFEBBFEBBFEBC00C",
+"expected": 3.74601,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "BFBCBFCBBF9BBF9BBFBCBFBCBFCBBFBCBFBCBFCBBFBCBFBCBFBCBFBCBFCBBFCBBFDBBFEBBFCBBFDBBFEBBFCBBFDBBFBCBFABBFBCBFBCBF9BBFABBFABBFBCBFCBBFBCBFEBBFBCBFDBBFFBBFEBBFDBC00CBFFBBFEBBFFBBFEBBFDBBFEBBFCBBFCBBFBCBFBCBFCBBFBCBFEBBFBCBFFBBFDBBFEBBFEBBFEBBFFBBFEBBFFBBFFBBFCBBFFBBFCBBFEBBFBCBFDBBFDB",
+"expected": 3.74723,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "BFBCBFCBBF9BBF9BBFBCBFBCBFCBBFBCBFBCBFCBBFBCBFBCBFBCBFBCBFCBBFCBBFDBBFEBBFCBBFDBBFEBBFCBBFDBBFBCBFABBFBCBFBCBF9BBFABBFABBFBCBFCBBFBCBFEBBFBCBFDBBFFBBFEBBFDBC00CBFFBBFEBBFFBBFEBBFDBBFEBBFCBBFCBBFBCBFBCBFCBBFBCBFEBBFBCBFFBBFDBBFEBBFEBBFEBBFFBBFEBBFFBBFFBBFCBBFFBBFCBBFEBBFBCBFDBBFDB",
+"expected": 3.74601,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C07_V",
+"formula": "u16(12)*5/65535",
+"bytes": "BFCBBFCBBF9BBFABBFABBFBCBFBCBFCBBFABBFDBBFBCBFCBBFABBFCBBFDBBFCBBFDBBFEBBFCBBFCBBFEBBFCBBFEBBFCBBF9BBFCBBF9BBFABBFABBFBCBFCBBFCBBFBCBFBCBFCBBFCBBFEBBFEBBFFBBFFBBFEBBFFBBFFBBFFBBFCBBFFBBFCBBFBCBFBCBFDBBFCBBFBCBFDBBFDBC00CBFDBBFFBBFFBBFCBC00CBFEBC00CBFEBBFDBBFEBBFEBBFEBBFDBBFCBBFEB",
+"expected": 3.74487,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C37_V",
+"formula": "u16(72)*5/65535",
+"bytes": "BFCBBFCBBF9BBFABBFABBFBCBFBCBFCBBFABBFDBBFBCBFCBBFABBFCBBFDBBFCBBFDBBFEBBFCBBFCBBFEBBFCBBFEBBFCBBF9BBFCBBF9BBFABBFABBFBCBFCBBFCBBFBCBFBCBFCBBFCBBFEBBFEBBFFBBFFBBFEBBFFBBFFBBFFBBFCBBFFBBFCBBFBCBFBCBFDBBFCBBFBCBFDBBFDBC00CBFDBBFFBBFFBBFCBC00CBFEBC00CBFEBBFDBBFEBBFEBBFEBBFDBBFCBBFEB",
+"expected": 3.74846,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C67_V",
+"formula": "u16(132)*5/65535",
+"bytes": "BFCBBFCBBF9BBFABBFABBFBCBFBCBFCBBFABBFDBBFBCBFCBBFABBFCBBFDBBFCBBFDBBFEBBFCBBFCBBFEBBFCBBFEBBFCBBF9BBFCBBF9BBFABBFABBFBCBFCBBFCBBFBCBFBCBFCBBFCBBFEBBFEBBFFBBFFBBFEBBFFBBFFBBFFBBFCBBFFBBFCBBFBCBFBCBFDBBFCBBFBCBFDBBFDBC00CBFDBBFFBBFFBBFCBC00CBFEBC00CBFEBBFDBBFEBBFEBBFEBBFDBBFCBBFEB",
+"expected": 3.74846,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C27_V",
+"formula": "u16(52)*5/65535",
+"bytes": "BFCBBFCBBFABBF9BBFABBFCBBFDBBFBCBFCBBFDBBFBCBFBCBFDBBFEBBFDBBFDBBFFBBFEBBFDBBFEBC00CBFEBC01BBFEBBFABBFCBBFABBF9BBFABBFBCBFDBBFDBBFBCBFCBBFEBBFFBC00CC01BBFFBC01BBFFBBFFBC00CC01BC00CC00CBFCBBFDBBFCBBFCBBFDBBFABBFEBBFCBBFEBBFDBBFFBBFEBC00CC00CBFEBC01BBFFBBFEBC00CBFDBC01BC00CC01BBFFB",
+"expected": 3.74357,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C57_V",
+"formula": "u16(112)*5/65535",
+"bytes": "BFCBBFCBBFABBF9BBFABBFCBBFDBBFBCBFCBBFDBBFBCBFBCBFDBBFEBBFDBBFDBBFFBBFEBBFDBBFEBC00CBFEBC01BBFEBBFABBFCBBFABBF9BBFABBFBCBFDBBFDBBFBCBFCBBFEBBFFBC00CC01BBFFBC01BBFFBBFFBC00CC01BC00CC00CBFCBBFDBBFCBBFCBBFDBBFABBFEBBFCBBFEBBFDBBFFBBFEBC00CC00CBFEBC01BBFFBBFEBC00CBFDBC01BC00CC01BBFFB",
+"expected": 3.74968,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C17_V",
+"formula": "u16(32)*5/65535",
+"bytes": "BFCBBFCBBFBCBFABBFBCBFCBBFDBBFBCBFCBBFDBBFBCBFCBBFDBBFDBBFCBBFCBBFEBBFEBBFEBBFCBBFFBBFDBC00CBFFBBFABBFCBBFBCBFBCBFABBFABBFDBBFDBBFCBBFDBBFEBBFEBC01BBFFBBFEBBFFBBFEBBFEBBFFBC01BBFEBC00CBFCBBFEBBFBCBFDBBFCBBFCBBFEBBFEBBFFBBFDBC00CBFEBBFDBC00CBFEBC00CBFEBBFEBBFFBBFEBBFFBC00CBFEBBFFB",
+"expected": 3.74846,
+"lo": 0,
+"hi": 5
+},
+{
+"vehicle": "obdb-toyota-rav4-hybrid",
+"signal": "RAV4HYBRID_HVBAT_C47_V",
+"formula": "u16(92)*5/65535",
+"bytes": "BFCBBFCBBFBCBFABBFBCBFCBBFDBBFBCBFCBBFDBBFBCBFCBBFDBBFDBBFCBBFCBBFEBBFEBBFEBBFCBBFFBBFDBC00CBFFBBFABBFCBBFBCBFBCBFABBFABBFDBBFDBBFCBBFDBBFEBBFEBC01BBFFBBFEBBFFBBFEBBFEBBFFBC01BBFEBC00CBFCBBFEBBFBCBFDBBFCBBFCBBFEBBFEBBFFBBFDBC00CBFEBBFDBC00CBFEBC00CBFEBBFEBBFFBBFEBBFFBC00CBFEBBFFB",
+"expected": 3.74601,
+"lo": 0,
+"hi": 5
+}
+]

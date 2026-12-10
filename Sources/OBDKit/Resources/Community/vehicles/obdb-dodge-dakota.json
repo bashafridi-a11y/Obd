@@ -1,0 +1,1 @@
+{"id":"obdb-dodge-dakota","make":"Dodge","model":"Dakota","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/Dodge-Dakota","requests":[{"h":"7E1","c":"21 18","s":[{"i":"DAKOTA_ATF_T_3RDGEN","n":"Automatic transmission fluid temperature","f":"u16(0)/64-40","u":"°F","lo":-40,"hi":983.9843,"p":"Engine"}],"r":"7E9","fc":true}]}

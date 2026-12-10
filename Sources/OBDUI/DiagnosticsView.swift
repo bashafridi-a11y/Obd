@@ -47,6 +47,16 @@ public struct DiagnosticsView: View {
                     } label: {
                         Label("VIN decoder", systemImage: "barcode.viewfinder")
                     }
+                    NavigationLink {
+                        DTCLookupView(model: model)
+                    } label: {
+                        Label("Trouble code lookup", systemImage: "magnifyingglass")
+                    }
+                    NavigationLink {
+                        CreditsView()
+                    } label: {
+                        Label("Data sources & licences", systemImage: "doc.text")
+                    }
                 }
 
                 Section("Stored codes (\(model.dtcs.count))") {
@@ -54,7 +64,11 @@ public struct DiagnosticsView: View {
                         Text(model.dtcsReadAt == nil ? "Not read yet" : "No codes").foregroundColor(.secondary)
                     }
                     ForEach(model.dtcs) { code in
-                        DTCRow(code: code, text: model.describe(code))
+                        NavigationLink {
+                            DTCDetailView(code: code.code, title: model.describe(code))
+                        } label: {
+                            DTCRow(code: code, text: model.describe(code))
+                        }
                             .swipeActions { explainAction(code) }
                             .contextMenu { explainAction(code) }
                     }
@@ -69,7 +83,11 @@ public struct DiagnosticsView: View {
                 if !model.pendingDTCs.isEmpty {
                     Section("Pending codes (\(model.pendingDTCs.count))") {
                         ForEach(model.pendingDTCs) { code in
+                            NavigationLink {
+                            DTCDetailView(code: code.code, title: model.describe(code))
+                        } label: {
                             DTCRow(code: code, text: model.describe(code))
+                        }
                                 .swipeActions { explainAction(code) }
                                 .contextMenu { explainAction(code) }
                         }

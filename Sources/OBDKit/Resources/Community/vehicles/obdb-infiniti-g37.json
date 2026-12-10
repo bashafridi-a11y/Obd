@@ -1,0 +1,1 @@
+{"id":"obdb-infiniti-g37","make":"Infiniti","model":"G37","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/INFINITI-G37","requests":[{"h":"7E0","c":"22 12 2B","s":[{"i":"G37_CC_S","n":"Cruise control set speed","f":"u16(0)*9/160","u":"km/h","lo":0,"hi":3686,"p":"Cruise control"}],"r":"7E8"}]}

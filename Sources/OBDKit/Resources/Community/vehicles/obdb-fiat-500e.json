@@ -1,0 +1,1 @@
+{"id":"obdb-fiat-500e","make":"FIAT","model":"500e","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/FIAT-500e","requests":[{"h":"18DA40F1","c":"22 10 04","s":[{"i":"500E_BCM_BAT_V","n":"Battery voltage, BCM","f":"A/10","u":"V","lo":0,"hi":25.5,"p":"Battery"}],"r":"18DAF140"}]}

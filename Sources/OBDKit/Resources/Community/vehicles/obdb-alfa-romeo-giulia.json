@@ -1,0 +1,1 @@
+{"id":"obdb-alfa-romeo-giulia","make":"Alfa Romeo","model":"Giulia","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/Alfa-Romeo-Giulia","requests":[{"h":"7E1","c":"22 04 FE","s":[{"i":"GIULIA_ATF_T","n":"Transmission temperature","f":"A*1.8-40","u":"°F","lo":-30,"hi":300,"p":"Transmission"}],"r":"7E9"}]}

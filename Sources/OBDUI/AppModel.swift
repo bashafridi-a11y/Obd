@@ -362,7 +362,7 @@ public final class AppModel: ObservableObject {
     }
 
     public func describe(_ code: DiagnosticTroubleCode) -> String {
-        dtcLibrary.describe(code.code)?.text ?? "No description available"
+        dtcLibrary.describe(code.code, make: brainMake)?.text ?? "No description available"
     }
 
     /// VIN, readiness and Mode 06 (standard OBD-II only).

@@ -48,6 +48,18 @@ python3 tools/test_tools.py && python3 tools/test_emulator.py
 swift test                                                         # on macOS
 ```
 
+## Bundled community data
+
+* **Community PID library**: manufacturer requests for about 550 vehicles, from OBDb (CC BY-SA 4.0),
+  A Better Routeplanner's ev-obd-pids and MG-EV-OBD-PID (Apache-2.0). Open it under Diagnostics → Vehicle brain →
+  Community library. Each request opens in learn mode, which reads it from your car and keeps only signals
+  that check out. The OBDb conversions reproduce all 211,398 values in OBDb's own recorded test replies.
+* **Trouble codes**: OBDex (CC0) gives titles, causes, symptoms and repair notes for 9,533 generic codes;
+  dtc-database (MIT) gives manufacturer codes for 32 makes, looked up by your car's make.
+* **VIN**: offline decoder, plus an optional online lookup with NHTSA vPIC.
+
+Sources, licences and how to regenerate the data: [CREDITS.md](CREDITS.md).
+
 ## Status
 
 * Phase 1 and the Phase 2 core are implemented: the transport layer, ProtocolEngine, K-Line

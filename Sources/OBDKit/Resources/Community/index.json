@@ -1,0 +1,4421 @@
+{
+"generated_by": "tools/import_community.py",
+"vehicles": [
+{
+"id": "obdb-acura-csx",
+"make": "Acura",
+"model": "CSX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 7
+},
+{
+"id": "obdb-acura-ilx",
+"make": "Acura",
+"model": "ILX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 3,
+"signals": 10
+},
+{
+"id": "obdb-acura-integra",
+"make": "Acura",
+"model": "Integra",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 20,
+"signals": 35
+},
+{
+"id": "obdb-acura-mdx",
+"make": "Acura",
+"model": "MDX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 29,
+"signals": 65
+},
+{
+"id": "obdb-acura-rdx",
+"make": "Acura",
+"model": "RDX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 33,
+"signals": 73
+},
+{
+"id": "obdb-acura-tlx",
+"make": "Acura",
+"model": "TLX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 21,
+"signals": 43
+},
+{
+"id": "obdb-acura-tsx",
+"make": "Acura",
+"model": "TSX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 20,
+"signals": 48
+},
+{
+"id": "obdb-aiways-u5",
+"make": "Aiways",
+"model": "U5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 28,
+"signals": 29
+},
+{
+"id": "obdb-alfa-romeo-giulia",
+"make": "Alfa Romeo",
+"model": "Giulia",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-audi-a1",
+"make": "Audi",
+"model": "A1",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 279,
+"signals": 300
+},
+{
+"id": "obdb-audi-a3",
+"make": "Audi",
+"model": "A3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 545,
+"signals": 613
+},
+{
+"id": "obdb-audi-a3-e-tron",
+"make": "Audi",
+"model": "A3 e tron",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 318,
+"signals": 365
+},
+{
+"id": "obdb-audi-a4",
+"make": "Audi",
+"model": "A4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 10
+},
+{
+"id": "obdb-audi-a5",
+"make": "Audi",
+"model": "A5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 483,
+"signals": 535
+},
+{
+"id": "obdb-audi-a6",
+"make": "Audi",
+"model": "A6",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 14
+},
+{
+"id": "obdb-audi-a7",
+"make": "Audi",
+"model": "A7",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 479,
+"signals": 501
+},
+{
+"id": "obdb-audi-e-tron",
+"make": "Audi",
+"model": "e tron",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 349,
+"signals": 758
+},
+{
+"id": "obdb-audi-e-tron-gt",
+"make": "Audi",
+"model": "e tron GT",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 128,
+"signals": 533
+},
+{
+"id": "obdb-audi-q2",
+"make": "Audi",
+"model": "Q2",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 189,
+"signals": 217
+},
+{
+"id": "obdb-audi-q3",
+"make": "Audi",
+"model": "Q3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 319,
+"signals": 349
+},
+{
+"id": "obdb-audi-q4-e-tron",
+"make": "Audi",
+"model": "Q4 e tron",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 222,
+"signals": 260
+},
+{
+"id": "obdb-audi-q5",
+"make": "Audi",
+"model": "Q5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 710,
+"signals": 757
+},
+{
+"id": "obdb-audi-q6-e-tron",
+"make": "Audi",
+"model": "Q6 e tron",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 17,
+"signals": 40
+},
+{
+"id": "obdb-audi-q7",
+"make": "Audi",
+"model": "Q7",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 570,
+"signals": 606
+},
+{
+"id": "obdb-audi-q8",
+"make": "Audi",
+"model": "Q8",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 410,
+"signals": 450
+},
+{
+"id": "obdb-audi-q8-e-tron",
+"make": "Audi",
+"model": "Q8 e tron",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 55,
+"signals": 68
+},
+{
+"id": "obdb-audi-rs-3",
+"make": "Audi",
+"model": "RS 3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 13,
+"signals": 15
+},
+{
+"id": "obdb-audi-rs-5",
+"make": "Audi",
+"model": "RS 5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 63,
+"signals": 74
+},
+{
+"id": "obdb-audi-rs-6",
+"make": "Audi",
+"model": "RS 6",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 422,
+"signals": 461
+},
+{
+"id": "obdb-audi-rs-e-tron",
+"make": "Audi",
+"model": "RS e tron",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 116,
+"signals": 524
+},
+{
+"id": "obdb-audi-s3",
+"make": "Audi",
+"model": "S3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 196,
+"signals": 226
+},
+{
+"id": "obdb-audi-s4",
+"make": "Audi",
+"model": "S4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 602,
+"signals": 639
+},
+{
+"id": "obdb-audi-s5",
+"make": "Audi",
+"model": "S5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 475,
+"signals": 510
+},
+{
+"id": "obdb-audi-s6",
+"make": "Audi",
+"model": "S6",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 110,
+"signals": 122
+},
+{
+"id": "obdb-audi-s8",
+"make": "Audi",
+"model": "S8",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 336,
+"signals": 344
+},
+{
+"id": "obdb-audi-sq2",
+"make": "Audi",
+"model": "SQ2",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 197,
+"signals": 225
+},
+{
+"id": "obdb-audi-sq5",
+"make": "Audi",
+"model": "SQ5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 12,
+"signals": 12
+},
+{
+"id": "obdb-audi-sq7",
+"make": "Audi",
+"model": "SQ7",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 43,
+"signals": 53
+},
+{
+"id": "obdb-audi-sq8",
+"make": "Audi",
+"model": "SQ8",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 11,
+"signals": 17
+},
+{
+"id": "obdb-audi-tt",
+"make": "Audi",
+"model": "TT",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 5
+},
+{
+"id": "obdb-audi-tts",
+"make": "Audi",
+"model": "TTS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 21,
+"signals": 21
+},
+{
+"id": "obdb-buick-enclave",
+"make": "Buick",
+"model": "Enclave",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-buick-encore",
+"make": "Buick",
+"model": "Encore",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 67,
+"signals": 67
+},
+{
+"id": "obdb-buick-lacrosse",
+"make": "Buick",
+"model": "LaCrosse",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 66,
+"signals": 66
+},
+{
+"id": "obdb-buick-lucerne",
+"make": "Buick",
+"model": "Lucerne",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 51,
+"signals": 51
+},
+{
+"id": "obdb-byd-atto-3",
+"make": "BYD",
+"model": "Atto 3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 64,
+"signals": 69
+},
+{
+"id": "obdb-cadillac-ats",
+"make": "Cadillac",
+"model": "ATS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-cadillac-ct4",
+"make": "Cadillac",
+"model": "CT4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 59,
+"signals": 62
+},
+{
+"id": "obdb-cadillac-ct6",
+"make": "Cadillac",
+"model": "CT6",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 106,
+"signals": 106
+},
+{
+"id": "obdb-cadillac-dts",
+"make": "Cadillac",
+"model": "DTS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-cadillac-escalade",
+"make": "Cadillac",
+"model": "Escalade",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 123,
+"signals": 126
+},
+{
+"id": "obdb-cadillac-lyriq",
+"make": "Cadillac",
+"model": "LYRIQ",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 23,
+"signals": 28
+},
+{
+"id": "obdb-cadillac-srx",
+"make": "Cadillac",
+"model": "SRX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-cadillac-xt5",
+"make": "Cadillac",
+"model": "XT5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 76,
+"signals": 76
+},
+{
+"id": "obdb-chevrolet-avalanche",
+"make": "Chevrolet",
+"model": "Avalanche",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 47,
+"signals": 47
+},
+{
+"id": "obdb-chevrolet-aveo",
+"make": "Chevrolet",
+"model": "Aveo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-chevrolet-blazer",
+"make": "Chevrolet",
+"model": "Blazer",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 78,
+"signals": 78
+},
+{
+"id": "obdb-chevrolet-bolt-euv",
+"make": "Chevrolet",
+"model": "Bolt EUV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 290,
+"signals": 291
+},
+{
+"id": "obdb-chevrolet-bolt-ev",
+"make": "Chevrolet",
+"model": "Bolt EV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 306,
+"signals": 307
+},
+{
+"id": "obdb-chevrolet-camaro",
+"make": "Chevrolet",
+"model": "Camaro",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 60,
+"signals": 60
+},
+{
+"id": "obdb-chevrolet-colorado",
+"make": "Chevrolet",
+"model": "Colorado",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 107,
+"signals": 107
+},
+{
+"id": "obdb-chevrolet-corvette",
+"make": "Chevrolet",
+"model": "Corvette",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 30,
+"signals": 33
+},
+{
+"id": "obdb-chevrolet-cruze",
+"make": "Chevrolet",
+"model": "Cruze",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 58,
+"signals": 58
+},
+{
+"id": "obdb-chevrolet-cruze-limited",
+"make": "Chevrolet",
+"model": "Cruze Limited",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-chevrolet-equinox",
+"make": "Chevrolet",
+"model": "Equinox",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 85,
+"signals": 85
+},
+{
+"id": "obdb-chevrolet-equinox-ev",
+"make": "Chevrolet",
+"model": "Equinox EV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 4,
+"signals": 6
+},
+{
+"id": "obdb-chevrolet-express",
+"make": "Chevrolet",
+"model": "Express",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-chevrolet-express-cargo",
+"make": "Chevrolet",
+"model": "Express Cargo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 57,
+"signals": 57
+},
+{
+"id": "obdb-chevrolet-hhr",
+"make": "Chevrolet",
+"model": "HHR",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 16,
+"signals": 16
+},
+{
+"id": "obdb-chevrolet-impala",
+"make": "Chevrolet",
+"model": "Impala",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 23,
+"signals": 23
+},
+{
+"id": "obdb-chevrolet-malibu",
+"make": "Chevrolet",
+"model": "Malibu",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 57,
+"signals": 57
+},
+{
+"id": "obdb-chevrolet-onix",
+"make": "Chevrolet",
+"model": "Onix",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 21,
+"signals": 21
+},
+{
+"id": "obdb-chevrolet-orlando",
+"make": "Chevrolet",
+"model": "Orlando",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-chevrolet-s-10",
+"make": "Chevrolet",
+"model": "S 10",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 62,
+"signals": 62
+},
+{
+"id": "obdb-chevrolet-silverado",
+"make": "Chevrolet",
+"model": "Silverado",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-chevrolet-silverado-1500",
+"make": "Chevrolet",
+"model": "Silverado 1500",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 138,
+"signals": 141
+},
+{
+"id": "obdb-chevrolet-silverado-2500",
+"make": "Chevrolet",
+"model": "Silverado 2500",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 194,
+"signals": 197
+},
+{
+"id": "obdb-chevrolet-silverado-3500",
+"make": "Chevrolet",
+"model": "Silverado 3500",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 23,
+"signals": 23
+},
+{
+"id": "obdb-chevrolet-sonic",
+"make": "Chevrolet",
+"model": "Sonic",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 80,
+"signals": 80
+},
+{
+"id": "obdb-chevrolet-spark",
+"make": "Chevrolet",
+"model": "Spark",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 39,
+"signals": 39
+},
+{
+"id": "obdb-chevrolet-spin",
+"make": "Chevrolet",
+"model": "Spin",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 16,
+"signals": 16
+},
+{
+"id": "obdb-chevrolet-tahoe",
+"make": "Chevrolet",
+"model": "Tahoe",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 89,
+"signals": 92
+},
+{
+"id": "obdb-chevrolet-trailblazer",
+"make": "Chevrolet",
+"model": "Trailblazer",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 52,
+"signals": 52
+},
+{
+"id": "obdb-chevrolet-traverse",
+"make": "Chevrolet",
+"model": "Traverse",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 79,
+"signals": 79
+},
+{
+"id": "obdb-chevrolet-trax",
+"make": "Chevrolet",
+"model": "Trax",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 75,
+"signals": 75
+},
+{
+"id": "obdb-chevrolet-volt",
+"make": "Chevrolet",
+"model": "Volt",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 202,
+"signals": 202
+},
+{
+"id": "abrp-gmc-bolt17",
+"make": "Chevrolet/GMC",
+"model": "Bolt EV (2017–2018)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 7,
+"signals": 7
+},
+{
+"id": "abrp-gmc-bolt19",
+"make": "Chevrolet/GMC",
+"model": "Bolt EV (2019 on)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 7,
+"signals": 7
+},
+{
+"id": "obdb-chrysler-200",
+"make": "Chrysler",
+"model": "200",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 52,
+"signals": 71
+},
+{
+"id": "obdb-chrysler-300",
+"make": "Chrysler",
+"model": "300",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 41,
+"signals": 57
+},
+{
+"id": "obdb-chrysler-pacifica",
+"make": "Chrysler",
+"model": "Pacifica",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 61,
+"signals": 92
+},
+{
+"id": "obdb-chrysler-pacifica-hybrid",
+"make": "Chrysler",
+"model": "Pacifica Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 17
+},
+{
+"id": "obdb-citroen-ec4-x",
+"make": "Citroen",
+"model": "eC4 X",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-cupra-born",
+"make": "Cupra",
+"model": "Born",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 214,
+"signals": 251
+},
+{
+"id": "obdb-cupra-formentor",
+"make": "Cupra",
+"model": "Formentor",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 236,
+"signals": 277
+},
+{
+"id": "obdb-cupra-leon",
+"make": "Cupra",
+"model": "Leon",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 330,
+"signals": 377
+},
+{
+"id": "obdb-cupra-tavascan",
+"make": "Cupra",
+"model": "Tavascan",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 210,
+"signals": 244
+},
+{
+"id": "obdb-cupra-terramar",
+"make": "Cupra",
+"model": "Terramar",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 38,
+"signals": 64
+},
+{
+"id": "obdb-dacia-duster",
+"make": "Dacia",
+"model": "Duster",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 106,
+"signals": 114
+},
+{
+"id": "obdb-dacia-sandero",
+"make": "Dacia",
+"model": "Sandero",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 195,
+"signals": 197
+},
+{
+"id": "obdb-dacia-spring",
+"make": "Dacia",
+"model": "Spring",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-daihatsu-hijet",
+"make": "Daihatsu",
+"model": "Hijet",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 11
+},
+{
+"id": "obdb-daihatsu-terios",
+"make": "Daihatsu",
+"model": "Terios",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 13
+},
+{
+"id": "abrp-deepal-s05-deepal-s05-abrp-submit-candidate-clean",
+"make": "Deepal",
+"model": "S05 (community candidate)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 10,
+"signals": 11
+},
+{
+"id": "obdb-dodge-challenger",
+"make": "Dodge",
+"model": "Challenger",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 57,
+"signals": 60
+},
+{
+"id": "obdb-dodge-charger",
+"make": "Dodge",
+"model": "Charger",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 53,
+"signals": 64
+},
+{
+"id": "obdb-dodge-dakota",
+"make": "Dodge",
+"model": "Dakota",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-dodge-dart",
+"make": "Dodge",
+"model": "Dart",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 7
+},
+{
+"id": "obdb-dodge-durango",
+"make": "Dodge",
+"model": "Durango",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 58
+},
+{
+"id": "obdb-dodge-grand-caravan",
+"make": "Dodge",
+"model": "Grand Caravan",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 56,
+"signals": 76
+},
+{
+"id": "obdb-dodge-hornet",
+"make": "Dodge",
+"model": "Hornet",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 4,
+"signals": 5
+},
+{
+"id": "obdb-dodge-journey",
+"make": "Dodge",
+"model": "Journey",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 43,
+"signals": 61
+},
+{
+"id": "obdb-fiat-500",
+"make": "FIAT",
+"model": "500",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "obdb-fiat-500e",
+"make": "FIAT",
+"model": "500e",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-fiat-500x",
+"make": "FIAT",
+"model": "500X",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 11,
+"signals": 11
+},
+{
+"id": "obdb-fiat-fastback",
+"make": "FIAT",
+"model": "Fastback",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 10
+},
+{
+"id": "obdb-fiat-panda",
+"make": "FIAT",
+"model": "Panda",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-fiat-qubo",
+"make": "FIAT",
+"model": "Qubo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-ford-bronco",
+"make": "Ford",
+"model": "Bronco",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 126,
+"signals": 133
+},
+{
+"id": "obdb-ford-bronco-sport",
+"make": "Ford",
+"model": "Bronco Sport",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 146,
+"signals": 156
+},
+{
+"id": "obdb-ford-c-max",
+"make": "Ford",
+"model": "C Max",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 72,
+"signals": 86
+},
+{
+"id": "obdb-ford-c-max-energi",
+"make": "Ford",
+"model": "C Max Energi",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 162,
+"signals": 179
+},
+{
+"id": "obdb-ford-c-max-hybrid",
+"make": "Ford",
+"model": "C Max Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 137,
+"signals": 154
+},
+{
+"id": "obdb-ford-crown-victoria",
+"make": "Ford",
+"model": "Crown Victoria",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 5
+},
+{
+"id": "obdb-ford-e-series",
+"make": "Ford",
+"model": "E Series",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 95,
+"signals": 98
+},
+{
+"id": "obdb-ford-e-series-wagon",
+"make": "Ford",
+"model": "E Series Wagon",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 51,
+"signals": 51
+},
+{
+"id": "obdb-ford-ecosport",
+"make": "Ford",
+"model": "EcoSport",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 115,
+"signals": 125
+},
+{
+"id": "obdb-ford-edge",
+"make": "Ford",
+"model": "Edge",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 44
+},
+{
+"id": "obdb-ford-escape",
+"make": "Ford",
+"model": "Escape",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 111,
+"signals": 115
+},
+{
+"id": "obdb-ford-everest",
+"make": "Ford",
+"model": "Everest",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 156,
+"signals": 164
+},
+{
+"id": "obdb-ford-expedition",
+"make": "Ford",
+"model": "Expedition",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 164,
+"signals": 177
+},
+{
+"id": "obdb-ford-explorer",
+"make": "Ford",
+"model": "Explorer",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 179,
+"signals": 189
+},
+{
+"id": "obdb-ford-explorer-sport-trac",
+"make": "Ford",
+"model": "Explorer Sport Trac",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-ford-f-150",
+"make": "Ford",
+"model": "F 150",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 152,
+"signals": 160
+},
+{
+"id": "obdb-ford-f-150-lightning",
+"make": "Ford",
+"model": "F 150 Lightning",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 121,
+"signals": 131
+},
+{
+"id": "obdb-ford-f-250",
+"make": "Ford",
+"model": "F 250",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 184,
+"signals": 192
+},
+{
+"id": "obdb-ford-f-350",
+"make": "Ford",
+"model": "F 350",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 204,
+"signals": 215
+},
+{
+"id": "obdb-ford-fiesta",
+"make": "Ford",
+"model": "Fiesta",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 123,
+"signals": 130
+},
+{
+"id": "obdb-ford-flex",
+"make": "Ford",
+"model": "Flex",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 109,
+"signals": 112
+},
+{
+"id": "obdb-ford-focus",
+"make": "Ford",
+"model": "Focus",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 172,
+"signals": 189
+},
+{
+"id": "obdb-ford-focus-electric",
+"make": "Ford",
+"model": "Focus Electric",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 46,
+"signals": 55
+},
+{
+"id": "obdb-ford-focus-rs",
+"make": "Ford",
+"model": "Focus RS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 155,
+"signals": 171
+},
+{
+"id": "obdb-ford-focus-st",
+"make": "Ford",
+"model": "Focus ST",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 143,
+"signals": 157
+},
+{
+"id": "obdb-ford-fusion",
+"make": "Ford",
+"model": "Fusion",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 130,
+"signals": 143
+},
+{
+"id": "obdb-ford-fusion-energi",
+"make": "Ford",
+"model": "Fusion Energi",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 31,
+"signals": 31
+},
+{
+"id": "obdb-ford-fusion-hybrid",
+"make": "Ford",
+"model": "Fusion Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 119,
+"signals": 127
+},
+{
+"id": "obdb-ford-ka",
+"make": "Ford",
+"model": "Ka",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 8,
+"signals": 8
+},
+{
+"id": "obdb-ford-kuga",
+"make": "Ford",
+"model": "Kuga",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 118,
+"signals": 122
+},
+{
+"id": "obdb-ford-maverick",
+"make": "Ford",
+"model": "Maverick",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 169,
+"signals": 179
+},
+{
+"id": "obdb-ford-mondeo",
+"make": "Ford",
+"model": "Mondeo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 153,
+"signals": 165
+},
+{
+"id": "obdb-ford-mustang",
+"make": "Ford",
+"model": "Mustang",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 157,
+"signals": 167
+},
+{
+"id": "obdb-ford-mustang-mach-e",
+"make": "Ford",
+"model": "Mustang Mach E",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 133,
+"signals": 143
+},
+{
+"id": "abrp-ford-mache",
+"make": "Ford",
+"model": "Mustang Mach-E",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 7,
+"signals": 7
+},
+{
+"id": "obdb-ford-puma",
+"make": "Ford",
+"model": "Puma",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 101,
+"signals": 104
+},
+{
+"id": "obdb-ford-ranger",
+"make": "Ford",
+"model": "Ranger",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 141,
+"signals": 150
+},
+{
+"id": "obdb-ford-s-max",
+"make": "Ford",
+"model": "S Max",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 79,
+"signals": 83
+},
+{
+"id": "obdb-ford-taurus",
+"make": "Ford",
+"model": "Taurus",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 119,
+"signals": 122
+},
+{
+"id": "obdb-ford-taurus-x",
+"make": "Ford",
+"model": "Taurus X",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 6,
+"signals": 6
+},
+{
+"id": "obdb-ford-territory",
+"make": "Ford",
+"model": "Territory",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 32,
+"signals": 32
+},
+{
+"id": "obdb-ford-tourneo",
+"make": "Ford",
+"model": "Tourneo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 20,
+"signals": 20
+},
+{
+"id": "obdb-ford-transit",
+"make": "Ford",
+"model": "Transit",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 185,
+"signals": 202
+},
+{
+"id": "obdb-ford-transit-connect",
+"make": "Ford",
+"model": "Transit Connect",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 141,
+"signals": 149
+},
+{
+"id": "obdb-ford-transit-custom",
+"make": "Ford",
+"model": "Transit Custom",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 74,
+"signals": 74
+},
+{
+"id": "obdb-gac-aion-v",
+"make": "GAC",
+"model": "Aion V",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 40,
+"signals": 196
+},
+{
+"id": "obdb-genesis-g70",
+"make": "Genesis",
+"model": "G70",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 40,
+"signals": 168
+},
+{
+"id": "obdb-genesis-g80",
+"make": "Genesis",
+"model": "G80",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 40,
+"signals": 180
+},
+{
+"id": "obdb-genesis-gv60",
+"make": "Genesis",
+"model": "GV60",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 407
+},
+{
+"id": "obdb-genesis-gv80",
+"make": "Genesis",
+"model": "GV80",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 29,
+"signals": 137
+},
+{
+"id": "obdb-gmc-acadia",
+"make": "GMC",
+"model": "Acadia",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 70,
+"signals": 73
+},
+{
+"id": "obdb-gmc-canyon",
+"make": "GMC",
+"model": "Canyon",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 99,
+"signals": 102
+},
+{
+"id": "obdb-gmc-sierra-1500",
+"make": "GMC",
+"model": "Sierra 1500",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 27,
+"signals": 27
+},
+{
+"id": "obdb-gmc-sierra-2500hd",
+"make": "GMC",
+"model": "Sierra 2500HD",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 119,
+"signals": 122
+},
+{
+"id": "obdb-gmc-sierra-3500hd",
+"make": "GMC",
+"model": "Sierra 3500HD",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-gmc-terrain",
+"make": "GMC",
+"model": "Terrain",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 123,
+"signals": 126
+},
+{
+"id": "obdb-gmc-yukon",
+"make": "GMC",
+"model": "Yukon",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 99,
+"signals": 102
+},
+{
+"id": "obdb-gmc-yukon-xl",
+"make": "GMC",
+"model": "Yukon XL",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 54,
+"signals": 57
+},
+{
+"id": "obdb-haval-h6-hev",
+"make": "Haval",
+"model": "H6 HEV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 68,
+"signals": 174
+},
+{
+"id": "obdb-haval-jolion",
+"make": "Haval",
+"model": "Jolion",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 25,
+"signals": 28
+},
+{
+"id": "obdb-haval-jolion-hev",
+"make": "Haval",
+"model": "Jolion HEV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 62,
+"signals": 62
+},
+{
+"id": "obdb-holden-colorado",
+"make": "Holden",
+"model": "Colorado",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 4,
+"signals": 4
+},
+{
+"id": "obdb-holden-commodore",
+"make": "Holden",
+"model": "Commodore",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 70,
+"signals": 70
+},
+{
+"id": "obdb-holden-cruze",
+"make": "Holden",
+"model": "Cruze",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 45,
+"signals": 45
+},
+{
+"id": "obdb-honda-accord",
+"make": "Honda",
+"model": "Accord",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 155,
+"signals": 190
+},
+{
+"id": "obdb-honda-accord-hybrid",
+"make": "Honda",
+"model": "Accord Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 32,
+"signals": 155
+},
+{
+"id": "obdb-honda-city",
+"make": "Honda",
+"model": "City",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 12,
+"signals": 20
+},
+{
+"id": "obdb-honda-civic",
+"make": "Honda",
+"model": "Civic",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 174,
+"signals": 334
+},
+{
+"id": "obdb-honda-clarity",
+"make": "Honda",
+"model": "Clarity",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 37,
+"signals": 257
+},
+{
+"id": "obdb-honda-cr-v",
+"make": "Honda",
+"model": "CR V",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 26,
+"signals": 55
+},
+{
+"id": "obdb-honda-cr-v-hybrid",
+"make": "Honda",
+"model": "CR V Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 25,
+"signals": 142
+},
+{
+"id": "obdb-honda-cr-z",
+"make": "Honda",
+"model": "CR Z",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 21,
+"signals": 48
+},
+{
+"id": "obdb-honda-element",
+"make": "Honda",
+"model": "Element",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 9,
+"signals": 17
+},
+{
+"id": "obdb-honda-fit",
+"make": "Honda",
+"model": "Fit",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 126,
+"signals": 215
+},
+{
+"id": "obdb-honda-hr-v",
+"make": "Honda",
+"model": "HR V",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 31,
+"signals": 85
+},
+{
+"id": "obdb-honda-insight",
+"make": "Honda",
+"model": "Insight",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 40,
+"signals": 170
+},
+{
+"id": "obdb-honda-jazz",
+"make": "Honda",
+"model": "Jazz",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 17,
+"signals": 27
+},
+{
+"id": "obdb-honda-odyssey",
+"make": "Honda",
+"model": "Odyssey",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 27,
+"signals": 63
+},
+{
+"id": "obdb-honda-passport",
+"make": "Honda",
+"model": "Passport",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 106,
+"signals": 128
+},
+{
+"id": "obdb-honda-pilot",
+"make": "Honda",
+"model": "Pilot",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 143,
+"signals": 204
+},
+{
+"id": "obdb-honda-prelude",
+"make": "Honda",
+"model": "Prelude",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 19,
+"signals": 134
+},
+{
+"id": "obdb-honda-prologue",
+"make": "Honda",
+"model": "Prologue",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 12,
+"signals": 12
+},
+{
+"id": "obdb-honda-ridgeline",
+"make": "Honda",
+"model": "Ridgeline",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 18,
+"signals": 34
+},
+{
+"id": "obdb-honda-s2000",
+"make": "Honda",
+"model": "S2000",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 15
+},
+{
+"id": "obdb-honda-shuttle",
+"make": "Honda",
+"model": "Shuttle",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 6,
+"signals": 9
+},
+{
+"id": "obdb-honda-zr-v",
+"make": "Honda",
+"model": "ZR V",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 19,
+"signals": 45
+},
+{
+"id": "obdb-hyundai-accent",
+"make": "Hyundai",
+"model": "Accent",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 6,
+"signals": 31
+},
+{
+"id": "obdb-hyundai-avante",
+"make": "Hyundai",
+"model": "Avante",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 19,
+"signals": 88
+},
+{
+"id": "obdb-hyundai-azera",
+"make": "Hyundai",
+"model": "Azera",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 31,
+"signals": 151
+},
+{
+"id": "obdb-hyundai-bayon",
+"make": "Hyundai",
+"model": "Bayon",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 18,
+"signals": 84
+},
+{
+"id": "obdb-hyundai-elantra",
+"make": "Hyundai",
+"model": "Elantra",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 73,
+"signals": 435
+},
+{
+"id": "obdb-hyundai-genesis",
+"make": "Hyundai",
+"model": "Genesis",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 67
+},
+{
+"id": "obdb-hyundai-hb20s",
+"make": "Hyundai",
+"model": "HB20S",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 3,
+"signals": 22
+},
+{
+"id": "obdb-hyundai-i10",
+"make": "Hyundai",
+"model": "i10",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 27,
+"signals": 131
+},
+{
+"id": "obdb-hyundai-i20",
+"make": "Hyundai",
+"model": "i20",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 32,
+"signals": 123
+},
+{
+"id": "obdb-hyundai-i30",
+"make": "Hyundai",
+"model": "i30",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 39,
+"signals": 193
+},
+{
+"id": "obdb-hyundai-i40",
+"make": "Hyundai",
+"model": "i40",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 17,
+"signals": 96
+},
+{
+"id": "obdb-hyundai-ioniq-5",
+"make": "Hyundai",
+"model": "IONIQ 5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 47,
+"signals": 433
+},
+{
+"id": "obdb-hyundai-ioniq-6",
+"make": "Hyundai",
+"model": "IONIQ 6",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 39,
+"signals": 390
+},
+{
+"id": "obdb-hyundai-ioniq-9",
+"make": "Hyundai",
+"model": "IONIQ 9",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 45,
+"signals": 380
+},
+{
+"id": "obdb-hyundai-ioniq-electric",
+"make": "Hyundai",
+"model": "IONIQ Electric",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 17,
+"signals": 159
+},
+{
+"id": "obdb-hyundai-ioniq-hybrid",
+"make": "Hyundai",
+"model": "IONIQ Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 34,
+"signals": 382
+},
+{
+"id": "obdb-hyundai-ioniq-plugin-hybrid",
+"make": "Hyundai",
+"model": "IONIQ PlugIn Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 42,
+"signals": 237
+},
+{
+"id": "obdb-hyundai-kona",
+"make": "Hyundai",
+"model": "Kona",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 34,
+"signals": 235
+},
+{
+"id": "obdb-hyundai-kona-electric",
+"make": "Hyundai",
+"model": "Kona Electric",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 53,
+"signals": 434
+},
+{
+"id": "obdb-hyundai-palisade",
+"make": "Hyundai",
+"model": "Palisade",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 55,
+"signals": 360
+},
+{
+"id": "obdb-hyundai-santa-cruz",
+"make": "Hyundai",
+"model": "Santa Cruz",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 37,
+"signals": 149
+},
+{
+"id": "obdb-hyundai-santa-fe",
+"make": "Hyundai",
+"model": "Santa Fe",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 72,
+"signals": 351
+},
+{
+"id": "obdb-hyundai-santa-fe-hybrid",
+"make": "Hyundai",
+"model": "Santa Fe Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 233
+},
+{
+"id": "obdb-hyundai-sonata",
+"make": "Hyundai",
+"model": "Sonata",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 73,
+"signals": 526
+},
+{
+"id": "obdb-hyundai-staria",
+"make": "Hyundai",
+"model": "Staria",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 49,
+"signals": 291
+},
+{
+"id": "obdb-hyundai-tucson",
+"make": "Hyundai",
+"model": "Tucson",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 71,
+"signals": 368
+},
+{
+"id": "obdb-hyundai-tucson-hybrid",
+"make": "Hyundai",
+"model": "Tucson Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 47,
+"signals": 245
+},
+{
+"id": "obdb-hyundai-veloster",
+"make": "Hyundai",
+"model": "Veloster",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 36,
+"signals": 142
+},
+{
+"id": "obdb-hyundai-venue",
+"make": "Hyundai",
+"model": "Venue",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 64
+},
+{
+"id": "abrp-hkmc-hkmc2017",
+"make": "Hyundai/Kia",
+"model": "Ioniq / Kona / Niro EV (early)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 3,
+"signals": 10
+},
+{
+"id": "abrp-hkmc-ioniq5",
+"make": "Hyundai/Kia",
+"model": "Ioniq 5 / EV6 (E-GMP)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 2,
+"signals": 14
+},
+{
+"id": "abrp-hkmc-hkmc2019",
+"make": "Hyundai/Kia",
+"model": "Kona / Niro EV (2019 on)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 3,
+"signals": 7
+},
+{
+"id": "obdb-infiniti-g37",
+"make": "Infiniti",
+"model": "G37",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-infiniti-q50",
+"make": "Infiniti",
+"model": "Q50",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 9,
+"signals": 10
+},
+{
+"id": "obdb-infiniti-q60",
+"make": "Infiniti",
+"model": "Q60",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-infiniti-qx50",
+"make": "Infiniti",
+"model": "QX50",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 52
+},
+{
+"id": "obdb-infiniti-qx60",
+"make": "Infiniti",
+"model": "QX60",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 13,
+"signals": 13
+},
+{
+"id": "obdb-infiniti-qx80",
+"make": "Infiniti",
+"model": "QX80",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 11,
+"signals": 18
+},
+{
+"id": "obdb-jaguar-e-pace",
+"make": "Jaguar",
+"model": "E PACE",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 7
+},
+{
+"id": "obdb-jaguar-f-pace",
+"make": "Jaguar",
+"model": "F PACE",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 7
+},
+{
+"id": "obdb-jaguar-f-type",
+"make": "Jaguar",
+"model": "F TYPE",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-jaguar-i-pace",
+"make": "Jaguar",
+"model": "I PACE",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 21,
+"signals": 21
+},
+{
+"id": "abrp-jaguar-ipace2019",
+"make": "Jaguar",
+"model": "I-Pace (2019)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 9,
+"signals": 9
+},
+{
+"id": "abrp-jaguar-ipace2021",
+"make": "Jaguar",
+"model": "I-Pace (2021 on)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 9,
+"signals": 9
+},
+{
+"id": "obdb-jaguar-xf",
+"make": "Jaguar",
+"model": "XF",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 9,
+"signals": 9
+},
+{
+"id": "obdb-jaguar-xk",
+"make": "Jaguar",
+"model": "XK",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 64,
+"signals": 91
+},
+{
+"id": "obdb-jeep-avenger",
+"make": "Jeep",
+"model": "Avenger",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 100,
+"signals": 104
+},
+{
+"id": "obdb-jeep-cherokee",
+"make": "Jeep",
+"model": "Cherokee",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 14
+},
+{
+"id": "obdb-jeep-compass",
+"make": "Jeep",
+"model": "Compass",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 34,
+"signals": 35
+},
+{
+"id": "obdb-jeep-gladiator",
+"make": "Jeep",
+"model": "Gladiator",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 56,
+"signals": 85
+},
+{
+"id": "obdb-jeep-grand-cherokee",
+"make": "Jeep",
+"model": "Grand Cherokee",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 87,
+"signals": 137
+},
+{
+"id": "obdb-jeep-grand-wagoneer",
+"make": "Jeep",
+"model": "Grand Wagoneer",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 26
+},
+{
+"id": "obdb-jeep-renegade",
+"make": "Jeep",
+"model": "Renegade",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 11,
+"signals": 12
+},
+{
+"id": "obdb-jeep-wagoneer-l",
+"make": "Jeep",
+"model": "Wagoneer L",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 11,
+"signals": 20
+},
+{
+"id": "obdb-jeep-wrangler",
+"make": "Jeep",
+"model": "Wrangler",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 78,
+"signals": 119
+},
+{
+"id": "obdb-jeep-wrangler-4xe",
+"make": "Jeep",
+"model": "Wrangler 4xe",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 72,
+"signals": 109
+},
+{
+"id": "obdb-jeep-wrangler-jk",
+"make": "Jeep",
+"model": "Wrangler JK",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 61,
+"signals": 92
+},
+{
+"id": "obdb-kia-cadenza",
+"make": "Kia",
+"model": "Cadenza",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 35,
+"signals": 151
+},
+{
+"id": "obdb-kia-carens",
+"make": "Kia",
+"model": "Carens",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 18,
+"signals": 90
+},
+{
+"id": "obdb-kia-carnival",
+"make": "Kia",
+"model": "Carnival",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 59,
+"signals": 490
+},
+{
+"id": "obdb-kia-ceed",
+"make": "Kia",
+"model": "Ceed",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 59,
+"signals": 249
+},
+{
+"id": "obdb-kia-cerato",
+"make": "Kia",
+"model": "Cerato",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 50,
+"signals": 207
+},
+{
+"id": "obdb-kia-ev3",
+"make": "Kia",
+"model": "EV3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 403
+},
+{
+"id": "obdb-kia-ev6",
+"make": "Kia",
+"model": "EV6",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 39,
+"signals": 396
+},
+{
+"id": "obdb-kia-ev9",
+"make": "Kia",
+"model": "EV9",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 37,
+"signals": 318
+},
+{
+"id": "obdb-kia-forte",
+"make": "Kia",
+"model": "Forte",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 43,
+"signals": 186
+},
+{
+"id": "obdb-kia-k4",
+"make": "Kia",
+"model": "K4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 32,
+"signals": 142
+},
+{
+"id": "obdb-kia-k5",
+"make": "Kia",
+"model": "K5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 37,
+"signals": 173
+},
+{
+"id": "obdb-kia-niro",
+"make": "Kia",
+"model": "Niro",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 87,
+"signals": 752
+},
+{
+"id": "obdb-kia-niro-ev",
+"make": "Kia",
+"model": "Niro EV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 51,
+"signals": 425
+},
+{
+"id": "obdb-kia-optima",
+"make": "Kia",
+"model": "Optima",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 222
+},
+{
+"id": "obdb-kia-picanto",
+"make": "Kia",
+"model": "Picanto",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 28,
+"signals": 135
+},
+{
+"id": "obdb-kia-rio",
+"make": "Kia",
+"model": "Rio",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 28,
+"signals": 137
+},
+{
+"id": "obdb-kia-seltos",
+"make": "Kia",
+"model": "Seltos",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 43,
+"signals": 186
+},
+{
+"id": "obdb-kia-sonet",
+"make": "Kia",
+"model": "Sonet",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 20,
+"signals": 97
+},
+{
+"id": "obdb-kia-sorento",
+"make": "Kia",
+"model": "Sorento",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 78,
+"signals": 510
+},
+{
+"id": "obdb-kia-soul",
+"make": "Kia",
+"model": "Soul",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 20,
+"signals": 90
+},
+{
+"id": "obdb-kia-soul-ev",
+"make": "Kia",
+"model": "Soul EV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 19,
+"signals": 179
+},
+{
+"id": "obdb-kia-sportage",
+"make": "Kia",
+"model": "Sportage",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 57,
+"signals": 347
+},
+{
+"id": "obdb-kia-sportage-hev",
+"make": "Kia",
+"model": "Sportage HEV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "obdb-kia-sportage-phev",
+"make": "Kia",
+"model": "Sportage PHEV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 54,
+"signals": 411
+},
+{
+"id": "obdb-kia-stinger",
+"make": "Kia",
+"model": "Stinger",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 41,
+"signals": 171
+},
+{
+"id": "obdb-kia-stonic",
+"make": "Kia",
+"model": "Stonic",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 50
+},
+{
+"id": "obdb-kia-tasman",
+"make": "Kia",
+"model": "Tasman",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 17,
+"signals": 79
+},
+{
+"id": "obdb-kia-telluride",
+"make": "Kia",
+"model": "Telluride",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 37,
+"signals": 148
+},
+{
+"id": "obdb-kia-xceed",
+"make": "Kia",
+"model": "XCeed",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 19,
+"signals": 97
+},
+{
+"id": "obdb-land-rover-defender",
+"make": "Land Rover",
+"model": "Defender",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 35,
+"signals": 35
+},
+{
+"id": "obdb-land-rover-lr4",
+"make": "Land Rover",
+"model": "LR4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 4,
+"signals": 4
+},
+{
+"id": "obdb-land-rover-range-rover",
+"make": "Land Rover",
+"model": "Range Rover",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 111,
+"signals": 122
+},
+{
+"id": "obdb-land-rover-range-rover-evoque",
+"make": "Land Rover",
+"model": "Range Rover Evoque",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 89,
+"signals": 101
+},
+{
+"id": "obdb-land-rover-range-rover-velar",
+"make": "Land Rover",
+"model": "Range Rover Velar",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 121,
+"signals": 134
+},
+{
+"id": "obdb-lexus-ct-200h",
+"make": "Lexus",
+"model": "CT 200h",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 90,
+"signals": 406
+},
+{
+"id": "obdb-lexus-es",
+"make": "Lexus",
+"model": "ES",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 68,
+"signals": 96
+},
+{
+"id": "obdb-lexus-es-300h",
+"make": "Lexus",
+"model": "ES 300h",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 92,
+"signals": 274
+},
+{
+"id": "obdb-lexus-gs-350",
+"make": "Lexus",
+"model": "GS 350",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 52,
+"signals": 197
+},
+{
+"id": "obdb-lexus-gx",
+"make": "Lexus",
+"model": "GX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 120,
+"signals": 331
+},
+{
+"id": "obdb-lexus-gx-460",
+"make": "Lexus",
+"model": "GX 460",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 69,
+"signals": 305
+},
+{
+"id": "obdb-lexus-gx-470",
+"make": "Lexus",
+"model": "GX 470",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 17,
+"signals": 63
+},
+{
+"id": "obdb-lexus-is",
+"make": "Lexus",
+"model": "IS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 120,
+"signals": 343
+},
+{
+"id": "obdb-lexus-ls",
+"make": "Lexus",
+"model": "LS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 98
+},
+{
+"id": "obdb-lexus-ls-600h-l",
+"make": "Lexus",
+"model": "LS 600h L",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 40,
+"signals": 93
+},
+{
+"id": "obdb-lexus-nx",
+"make": "Lexus",
+"model": "NX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 94,
+"signals": 247
+},
+{
+"id": "obdb-lexus-nx-350h",
+"make": "Lexus",
+"model": "NX 350h",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 90,
+"signals": 243
+},
+{
+"id": "obdb-lexus-rc",
+"make": "Lexus",
+"model": "RC",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 8,
+"signals": 8
+},
+{
+"id": "obdb-lexus-rx",
+"make": "Lexus",
+"model": "RX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 131,
+"signals": 358
+},
+{
+"id": "obdb-lexus-rz-450e",
+"make": "Lexus",
+"model": "RZ 450e",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 25,
+"signals": 34
+},
+{
+"id": "obdb-lexus-ux",
+"make": "Lexus",
+"model": "UX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 130,
+"signals": 339
+},
+{
+"id": "obdb-lincoln-continental",
+"make": "Lincoln",
+"model": "Continental",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 34,
+"signals": 34
+},
+{
+"id": "obdb-lincoln-mkc",
+"make": "Lincoln",
+"model": "MKC",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 35,
+"signals": 35
+},
+{
+"id": "obdb-lincoln-mkx",
+"make": "Lincoln",
+"model": "MKX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 38,
+"signals": 38
+},
+{
+"id": "obdb-lincoln-mkz",
+"make": "Lincoln",
+"model": "MKZ",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 122,
+"signals": 130
+},
+{
+"id": "obdb-lincoln-navigator",
+"make": "Lincoln",
+"model": "Navigator",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 124,
+"signals": 134
+},
+{
+"id": "obdb-lincoln-town-car",
+"make": "Lincoln",
+"model": "Town Car",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-maserati-ghibli",
+"make": "Maserati",
+"model": "Ghibli",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 5
+},
+{
+"id": "obdb-mazda-2",
+"make": "Mazda",
+"model": "2",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 109,
+"signals": 133
+},
+{
+"id": "obdb-mazda-3",
+"make": "Mazda",
+"model": "3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 163,
+"signals": 196
+},
+{
+"id": "obdb-mazda-6",
+"make": "Mazda",
+"model": "6",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 100,
+"signals": 113
+},
+{
+"id": "abrp-mazda-mazda6e",
+"make": "Mazda",
+"model": "6e",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 4,
+"signals": 4
+},
+{
+"id": "obdb-mazda-b-series-pickup",
+"make": "Mazda",
+"model": "B Series Pickup",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 52,
+"signals": 56
+},
+{
+"id": "obdb-mazda-cx-3",
+"make": "Mazda",
+"model": "CX 3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 22,
+"signals": 22
+},
+{
+"id": "obdb-mazda-cx-30",
+"make": "Mazda",
+"model": "CX 30",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 104,
+"signals": 118
+},
+{
+"id": "obdb-mazda-cx-5",
+"make": "Mazda",
+"model": "CX 5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 117,
+"signals": 131
+},
+{
+"id": "obdb-mazda-cx-50",
+"make": "Mazda",
+"model": "CX 50",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 71,
+"signals": 96
+},
+{
+"id": "obdb-mazda-cx-60",
+"make": "Mazda",
+"model": "CX 60",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 115,
+"signals": 131
+},
+{
+"id": "obdb-mazda-cx-7",
+"make": "Mazda",
+"model": "CX 7",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 45,
+"signals": 62
+},
+{
+"id": "obdb-mazda-cx-70",
+"make": "Mazda",
+"model": "CX 70",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 74,
+"signals": 74
+},
+{
+"id": "obdb-mazda-cx-9",
+"make": "Mazda",
+"model": "CX 9",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 58,
+"signals": 75
+},
+{
+"id": "obdb-mazda-cx-90",
+"make": "Mazda",
+"model": "CX 90",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 13,
+"signals": 13
+},
+{
+"id": "obdb-mazda-mazdaspeed-3",
+"make": "Mazda",
+"model": "Mazdaspeed 3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 113,
+"signals": 130
+},
+{
+"id": "obdb-mazda-mazdaspeed-mx-5",
+"make": "Mazda",
+"model": "Mazdaspeed MX 5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 64,
+"signals": 64
+},
+{
+"id": "obdb-mazda-mx-30",
+"make": "Mazda",
+"model": "MX 30",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 50,
+"signals": 50
+},
+{
+"id": "obdb-mazda-mx-5",
+"make": "Mazda",
+"model": "MX 5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 70,
+"signals": 87
+},
+{
+"id": "obdb-mazda-tribute",
+"make": "Mazda",
+"model": "Tribute",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 90,
+"signals": 93
+},
+{
+"id": "obdb-mercedes-benz-a-180",
+"make": "Mercedes-Benz",
+"model": "A 180",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 9
+},
+{
+"id": "obdb-mercedes-benz-a-200",
+"make": "Mercedes-Benz",
+"model": "A 200",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 13,
+"signals": 21
+},
+{
+"id": "obdb-mercedes-benz-amg-a-45",
+"make": "Mercedes-Benz",
+"model": "AMG A 45",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 15
+},
+{
+"id": "obdb-mercedes-benz-c-class",
+"make": "Mercedes-Benz",
+"model": "C Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 11,
+"signals": 21
+},
+{
+"id": "obdb-mercedes-benz-cla-200",
+"make": "Mercedes-Benz",
+"model": "CLA 200",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 12,
+"signals": 20
+},
+{
+"id": "obdb-mercedes-benz-e-class",
+"make": "Mercedes-Benz",
+"model": "E Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 13,
+"signals": 21
+},
+{
+"id": "obdb-mercedes-benz-eqa",
+"make": "Mercedes-Benz",
+"model": "EQA",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 18
+},
+{
+"id": "obdb-mercedes-benz-eqb",
+"make": "Mercedes-Benz",
+"model": "EQB",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 18
+},
+{
+"id": "obdb-mercedes-benz-eqv",
+"make": "Mercedes-Benz",
+"model": "EQV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 6,
+"signals": 6
+},
+{
+"id": "obdb-mercedes-benz-g-class",
+"make": "Mercedes-Benz",
+"model": "G Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 3,
+"signals": 14
+},
+{
+"id": "obdb-mercedes-benz-gla-class",
+"make": "Mercedes-Benz",
+"model": "GLA Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 5
+},
+{
+"id": "obdb-mercedes-benz-glb-250",
+"make": "Mercedes-Benz",
+"model": "GLB 250",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 10
+},
+{
+"id": "obdb-mercedes-benz-glc-class",
+"make": "Mercedes-Benz",
+"model": "GLC Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 10
+},
+{
+"id": "obdb-mercedes-benz-gle-class",
+"make": "Mercedes-Benz",
+"model": "GLE Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 22
+},
+{
+"id": "obdb-mercedes-benz-glk-class",
+"make": "Mercedes-Benz",
+"model": "GLK Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 4
+},
+{
+"id": "obdb-mercedes-benz-m-class",
+"make": "Mercedes-Benz",
+"model": "M Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 9
+},
+{
+"id": "obdb-mercedes-benz-s-class",
+"make": "Mercedes-Benz",
+"model": "S Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 4,
+"signals": 12
+},
+{
+"id": "obdb-mercedes-benz-slc-class",
+"make": "Mercedes-Benz",
+"model": "SLC Class",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 5
+},
+{
+"id": "obdb-mg-ehs",
+"make": "MG",
+"model": "EHS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 17,
+"signals": 32
+},
+{
+"id": "obdb-mg-hs",
+"make": "MG",
+"model": "HS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 38,
+"signals": 56
+},
+{
+"id": "obdb-mg-mg-gt",
+"make": "MG",
+"model": "MG GT",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "obdb-mg-mg3",
+"make": "MG",
+"model": "MG3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 24,
+"signals": 24
+},
+{
+"id": "obdb-mg-mg5",
+"make": "MG",
+"model": "MG5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 35,
+"signals": 107
+},
+{
+"id": "obdb-mg-mg7",
+"make": "MG",
+"model": "MG7",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 26,
+"signals": 26
+},
+{
+"id": "obdb-mg-one",
+"make": "MG",
+"model": "One",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-mg-rx9",
+"make": "MG",
+"model": "RX9",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 60,
+"signals": 60
+},
+{
+"id": "obdb-mg-zs",
+"make": "MG",
+"model": "ZS",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 22,
+"signals": 52
+},
+{
+"id": "obdb-mg-zs-ev",
+"make": "MG",
+"model": "ZS EV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 85,
+"signals": 164
+},
+{
+"id": "abrp-mg-mgzsev",
+"make": "MG",
+"model": "ZS EV",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 8,
+"signals": 8
+},
+{
+"id": "mgev-zs-ev",
+"make": "MG",
+"model": "ZS EV",
+"source": "peternixon/MG-EV-OBD-PID, Apache-2.0",
+"requests": 48,
+"signals": 92
+},
+{
+"id": "mgev-zs-ev-104-pids",
+"make": "MG",
+"model": "ZS EV (104 PIDs)",
+"source": "peternixon/MG-EV-OBD-PID, Apache-2.0",
+"requests": 42,
+"signals": 93
+},
+{
+"id": "abrp-mini-minicooperse",
+"make": "MINI",
+"model": "Cooper SE",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 5,
+"signals": 5
+},
+{
+"id": "obdb-mitsubishi-asx",
+"make": "Mitsubishi",
+"model": "ASX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 45,
+"signals": 134
+},
+{
+"id": "obdb-mitsubishi-colt",
+"make": "Mitsubishi",
+"model": "Colt",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 13,
+"signals": 30
+},
+{
+"id": "obdb-mitsubishi-lancer",
+"make": "Mitsubishi",
+"model": "Lancer",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 41,
+"signals": 105
+},
+{
+"id": "obdb-mitsubishi-montero-sport",
+"make": "Mitsubishi",
+"model": "Montero Sport",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 53,
+"signals": 168
+},
+{
+"id": "obdb-mitsubishi-outlander",
+"make": "Mitsubishi",
+"model": "Outlander",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 44,
+"signals": 99
+},
+{
+"id": "obdb-mitsubishi-outlander-phev",
+"make": "Mitsubishi",
+"model": "Outlander PHEV",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 10
+},
+{
+"id": "obdb-mitsubishi-outlander-sport",
+"make": "Mitsubishi",
+"model": "Outlander Sport",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 41,
+"signals": 123
+},
+{
+"id": "obdb-mitsubishi-triton",
+"make": "Mitsubishi",
+"model": "Triton",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 49,
+"signals": 126
+},
+{
+"id": "obdb-nissan-370z",
+"make": "Nissan",
+"model": "370Z",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 9,
+"signals": 9
+},
+{
+"id": "obdb-nissan-altima",
+"make": "Nissan",
+"model": "Altima",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 19,
+"signals": 20
+},
+{
+"id": "obdb-nissan-ariya",
+"make": "Nissan",
+"model": "ARIYA",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 161,
+"signals": 386
+},
+{
+"id": "obdb-nissan-armada",
+"make": "Nissan",
+"model": "Armada",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 30,
+"signals": 34
+},
+{
+"id": "obdb-nissan-frontier",
+"make": "Nissan",
+"model": "Frontier",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 35,
+"signals": 41
+},
+{
+"id": "obdb-nissan-juke",
+"make": "Nissan",
+"model": "Juke",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 16,
+"signals": 16
+},
+{
+"id": "obdb-nissan-kicks",
+"make": "Nissan",
+"model": "Kicks",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 23,
+"signals": 24
+},
+{
+"id": "obdb-nissan-leaf",
+"make": "Nissan",
+"model": "Leaf",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 43,
+"signals": 51
+},
+{
+"id": "obdb-nissan-maxima",
+"make": "Nissan",
+"model": "Maxima",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 23,
+"signals": 27
+},
+{
+"id": "obdb-nissan-micra",
+"make": "Nissan",
+"model": "Micra",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "obdb-nissan-murano",
+"make": "Nissan",
+"model": "Murano",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 15,
+"signals": 20
+},
+{
+"id": "obdb-nissan-navara",
+"make": "Nissan",
+"model": "Navara",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 8
+},
+{
+"id": "obdb-nissan-pathfinder",
+"make": "Nissan",
+"model": "Pathfinder",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 35,
+"signals": 39
+},
+{
+"id": "obdb-nissan-patrol",
+"make": "Nissan",
+"model": "Patrol",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 5
+},
+{
+"id": "obdb-nissan-qashqai",
+"make": "Nissan",
+"model": "Qashqai",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 57,
+"signals": 57
+},
+{
+"id": "obdb-nissan-rogue",
+"make": "Nissan",
+"model": "Rogue",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 43,
+"signals": 44
+},
+{
+"id": "obdb-nissan-rogue-sport",
+"make": "Nissan",
+"model": "Rogue Sport",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 22,
+"signals": 23
+},
+{
+"id": "obdb-nissan-sentra",
+"make": "Nissan",
+"model": "Sentra",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 15,
+"signals": 17
+},
+{
+"id": "obdb-nissan-titan",
+"make": "Nissan",
+"model": "Titan",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 34,
+"signals": 37
+},
+{
+"id": "obdb-nissan-versa",
+"make": "Nissan",
+"model": "Versa",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 42,
+"signals": 51
+},
+{
+"id": "obdb-nissan-x-trail",
+"make": "Nissan",
+"model": "X Trail",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 28,
+"signals": 29
+},
+{
+"id": "obdb-nissan-xterra",
+"make": "Nissan",
+"model": "Xterra",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 17,
+"signals": 19
+},
+{
+"id": "obdb-nissan-z",
+"make": "Nissan",
+"model": "Z",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 8
+},
+{
+"id": "obdb-peugeot-2008",
+"make": "Peugeot",
+"model": "2008",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 205,
+"signals": 211
+},
+{
+"id": "obdb-peugeot-208",
+"make": "Peugeot",
+"model": "208",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 249,
+"signals": 255
+},
+{
+"id": "obdb-peugeot-3008",
+"make": "Peugeot",
+"model": "3008",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 177,
+"signals": 181
+},
+{
+"id": "obdb-peugeot-308",
+"make": "Peugeot",
+"model": "308",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 278,
+"signals": 290
+},
+{
+"id": "obdb-peugeot-e-208",
+"make": "Peugeot",
+"model": "e 208",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 53,
+"signals": 279
+},
+{
+"id": "obdb-polestar-2",
+"make": "Polestar",
+"model": "2",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 66,
+"signals": 78
+},
+{
+"id": "obdb-polestar-4",
+"make": "Polestar",
+"model": "4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-porsche-718",
+"make": "Porsche",
+"model": "718",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 221,
+"signals": 243
+},
+{
+"id": "obdb-porsche-911",
+"make": "Porsche",
+"model": "911",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 345,
+"signals": 386
+},
+{
+"id": "obdb-porsche-cayenne",
+"make": "Porsche",
+"model": "Cayenne",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 27,
+"signals": 27
+},
+{
+"id": "obdb-porsche-cayman",
+"make": "Porsche",
+"model": "Cayman",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 20,
+"signals": 20
+},
+{
+"id": "obdb-porsche-macan",
+"make": "Porsche",
+"model": "Macan",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 608,
+"signals": 659
+},
+{
+"id": "obdb-porsche-macan-electric",
+"make": "Porsche",
+"model": "Macan Electric",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 29
+},
+{
+"id": "obdb-porsche-panamera",
+"make": "Porsche",
+"model": "Panamera",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 389,
+"signals": 417
+},
+{
+"id": "obdb-porsche-taycan",
+"make": "Porsche",
+"model": "Taycan",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 128,
+"signals": 534
+},
+{
+"id": "obdb-ram-1500",
+"make": "Ram",
+"model": "1500",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 63,
+"signals": 79
+},
+{
+"id": "obdb-ram-1500-classic",
+"make": "Ram",
+"model": "1500 Classic",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 8,
+"signals": 18
+},
+{
+"id": "obdb-ram-2500",
+"make": "Ram",
+"model": "2500",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 102,
+"signals": 155
+},
+{
+"id": "obdb-ram-3500",
+"make": "Ram",
+"model": "3500",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 21,
+"signals": 44
+},
+{
+"id": "obdb-ram-promaster-cargo-van",
+"make": "Ram",
+"model": "ProMaster Cargo Van",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 31,
+"signals": 32
+},
+{
+"id": "obdb-ram-promaster-window-van",
+"make": "Ram",
+"model": "ProMaster Window Van",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 22,
+"signals": 23
+},
+{
+"id": "obdb-renault-captur",
+"make": "Renault",
+"model": "Captur",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 39,
+"signals": 39
+},
+{
+"id": "obdb-renault-clio",
+"make": "Renault",
+"model": "Clio",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 118,
+"signals": 148
+},
+{
+"id": "obdb-renault-kadjar",
+"make": "Renault",
+"model": "Kadjar",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-renault-megane",
+"make": "Renault",
+"model": "Megane",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 103,
+"signals": 122
+},
+{
+"id": "obdb-renault-megane-e-tech",
+"make": "Renault",
+"model": "Megane E Tech",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "obdb-renault-r-5-e-tech",
+"make": "Renault",
+"model": "R 5 E Tech",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 158,
+"signals": 383
+},
+{
+"id": "obdb-renault-scenic",
+"make": "Renault",
+"model": "Scenic",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 193,
+"signals": 196
+},
+{
+"id": "obdb-renault-trafic",
+"make": "Renault",
+"model": "Trafic",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 74,
+"signals": 93
+},
+{
+"id": "obdb-renault-twingo",
+"make": "Renault",
+"model": "Twingo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 158,
+"signals": 171
+},
+{
+"id": "abrp-renault-twingo-ze",
+"make": "Renault",
+"model": "Twingo Electric",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 7,
+"signals": 7
+},
+{
+"id": "obdb-renault-zoe",
+"make": "Renault",
+"model": "ZOE",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 170,
+"signals": 170
+},
+{
+"id": "abrp-renault-zoe",
+"make": "Renault",
+"model": "Zoe (2013–2019)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 6,
+"signals": 6
+},
+{
+"id": "abrp-renault-zoe2",
+"make": "Renault",
+"model": "Zoe (ZE50, 2019 on)",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 6,
+"signals": 6
+},
+{
+"id": "obdb-scion-fr-s",
+"make": "Scion",
+"model": "FR S",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 6,
+"signals": 6
+},
+{
+"id": "obdb-seat-alhambra",
+"make": "Seat",
+"model": "Alhambra",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 14
+},
+{
+"id": "obdb-seat-arona",
+"make": "Seat",
+"model": "Arona",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 58,
+"signals": 80
+},
+{
+"id": "obdb-seat-ateca",
+"make": "Seat",
+"model": "Ateca",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 643,
+"signals": 697
+},
+{
+"id": "obdb-seat-ibiza",
+"make": "Seat",
+"model": "Ibiza",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 403,
+"signals": 429
+},
+{
+"id": "obdb-seat-leon",
+"make": "Seat",
+"model": "Leon",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 804,
+"signals": 851
+},
+{
+"id": "obdb-seat-mii",
+"make": "Seat",
+"model": "Mii",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 116,
+"signals": 122
+},
+{
+"id": "obdb-seat-mii-electric",
+"make": "Seat",
+"model": "Mii Electric",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 18,
+"signals": 21
+},
+{
+"id": "obdb-seat-tarraco",
+"make": "Seat",
+"model": "Tarraco",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 176,
+"signals": 180
+},
+{
+"id": "obdb-skoda-enyaq",
+"make": "Skoda",
+"model": "Enyaq",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 159,
+"signals": 193
+},
+{
+"id": "obdb-skoda-karoq",
+"make": "Skoda",
+"model": "Karoq",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 28,
+"signals": 28
+},
+{
+"id": "obdb-skoda-octavia",
+"make": "Skoda",
+"model": "Octavia",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 75,
+"signals": 101
+},
+{
+"id": "obdb-subaru-ascent",
+"make": "Subaru",
+"model": "Ascent",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 110,
+"signals": 116
+},
+{
+"id": "obdb-subaru-brz",
+"make": "Subaru",
+"model": "BRZ",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 61,
+"signals": 72
+},
+{
+"id": "obdb-subaru-crosstrek",
+"make": "Subaru",
+"model": "Crosstrek",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 103,
+"signals": 109
+},
+{
+"id": "obdb-subaru-forester",
+"make": "Subaru",
+"model": "Forester",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 100,
+"signals": 114
+},
+{
+"id": "obdb-subaru-impreza",
+"make": "Subaru",
+"model": "Impreza",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 102,
+"signals": 108
+},
+{
+"id": "obdb-subaru-legacy",
+"make": "Subaru",
+"model": "Legacy",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 115,
+"signals": 121
+},
+{
+"id": "obdb-subaru-outback",
+"make": "Subaru",
+"model": "Outback",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 122,
+"signals": 128
+},
+{
+"id": "obdb-subaru-solterra",
+"make": "Subaru",
+"model": "Solterra",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 59,
+"signals": 79
+},
+{
+"id": "obdb-subaru-wrx",
+"make": "Subaru",
+"model": "WRX",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 105,
+"signals": 111
+},
+{
+"id": "obdb-suzuki-jimny",
+"make": "Suzuki",
+"model": "Jimny",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 4,
+"signals": 41
+},
+{
+"id": "obdb-suzuki-splash",
+"make": "Suzuki",
+"model": "Splash",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 4,
+"signals": 41
+},
+{
+"id": "obdb-suzuki-swift",
+"make": "Suzuki",
+"model": "Swift",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 4,
+"signals": 41
+},
+{
+"id": "obdb-suzuki-sx4",
+"make": "Suzuki",
+"model": "SX4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 3,
+"signals": 32
+},
+{
+"id": "obdb-toyota-4runner",
+"make": "Toyota",
+"model": "4Runner",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 126,
+"signals": 336
+},
+{
+"id": "obdb-toyota-allion",
+"make": "Toyota",
+"model": "Allion",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 47,
+"signals": 93
+},
+{
+"id": "obdb-toyota-aqua",
+"make": "Toyota",
+"model": "Aqua",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 15
+},
+{
+"id": "obdb-toyota-auris",
+"make": "Toyota",
+"model": "Auris",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 64,
+"signals": 263
+},
+{
+"id": "obdb-toyota-avalon",
+"make": "Toyota",
+"model": "Avalon",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 69,
+"signals": 132
+},
+{
+"id": "obdb-toyota-avalon-hybrid",
+"make": "Toyota",
+"model": "Avalon Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 96,
+"signals": 442
+},
+{
+"id": "obdb-toyota-aygo",
+"make": "Toyota",
+"model": "Aygo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 33,
+"signals": 154
+},
+{
+"id": "obdb-toyota-bz4x",
+"make": "Toyota",
+"model": "bZ4X",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 72,
+"signals": 113
+},
+{
+"id": "obdb-toyota-c-hr",
+"make": "Toyota",
+"model": "C HR",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 98,
+"signals": 281
+},
+{
+"id": "obdb-toyota-camry",
+"make": "Toyota",
+"model": "Camry",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 141,
+"signals": 423
+},
+{
+"id": "obdb-toyota-camry-hybrid",
+"make": "Toyota",
+"model": "Camry Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 130,
+"signals": 426
+},
+{
+"id": "obdb-toyota-corolla",
+"make": "Toyota",
+"model": "Corolla",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 169,
+"signals": 571
+},
+{
+"id": "obdb-toyota-corolla-cross",
+"make": "Toyota",
+"model": "Corolla Cross",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 125,
+"signals": 329
+},
+{
+"id": "obdb-toyota-corolla-hybrid",
+"make": "Toyota",
+"model": "Corolla Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 74,
+"signals": 252
+},
+{
+"id": "obdb-toyota-crown",
+"make": "Toyota",
+"model": "Crown",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 78,
+"signals": 127
+},
+{
+"id": "obdb-toyota-fj-cruiser",
+"make": "Toyota",
+"model": "FJ Cruiser",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 70,
+"signals": 288
+},
+{
+"id": "obdb-toyota-fortuner",
+"make": "Toyota",
+"model": "Fortuner",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 30,
+"signals": 40
+},
+{
+"id": "obdb-toyota-gr-corolla",
+"make": "Toyota",
+"model": "GR Corolla",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 54,
+"signals": 76
+},
+{
+"id": "obdb-toyota-gr-yaris",
+"make": "Toyota",
+"model": "GR Yaris",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 54,
+"signals": 77
+},
+{
+"id": "obdb-toyota-gr86",
+"make": "Toyota",
+"model": "GR86",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 40,
+"signals": 40
+},
+{
+"id": "obdb-toyota-grand-highlander",
+"make": "Toyota",
+"model": "Grand Highlander",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 111,
+"signals": 166
+},
+{
+"id": "obdb-toyota-grand-highlander-hybrid",
+"make": "Toyota",
+"model": "Grand Highlander Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 66,
+"signals": 99
+},
+{
+"id": "obdb-toyota-gt86",
+"make": "Toyota",
+"model": "GT86",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 7,
+"signals": 15
+},
+{
+"id": "obdb-toyota-hiace",
+"make": "Toyota",
+"model": "Hiace",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 29,
+"signals": 139
+},
+{
+"id": "obdb-toyota-highlander",
+"make": "Toyota",
+"model": "Highlander",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 174,
+"signals": 427
+},
+{
+"id": "obdb-toyota-hilux",
+"make": "Toyota",
+"model": "Hilux",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 57,
+"signals": 113
+},
+{
+"id": "obdb-toyota-land-cruiser",
+"make": "Toyota",
+"model": "Land Cruiser",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 169,
+"signals": 459
+},
+{
+"id": "obdb-toyota-land-cruiser-hybrid",
+"make": "Toyota",
+"model": "Land Cruiser Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 72,
+"signals": 109
+},
+{
+"id": "obdb-toyota-matrix",
+"make": "Toyota",
+"model": "Matrix",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 35,
+"signals": 152
+},
+{
+"id": "obdb-toyota-mirai",
+"make": "Toyota",
+"model": "Mirai",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 52,
+"signals": 156
+},
+{
+"id": "obdb-toyota-prius",
+"make": "Toyota",
+"model": "Prius",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 198,
+"signals": 723
+},
+{
+"id": "obdb-toyota-prius-prime",
+"make": "Toyota",
+"model": "Prius Prime",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 131,
+"signals": 338
+},
+{
+"id": "obdb-toyota-prius-v",
+"make": "Toyota",
+"model": "Prius v",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 91,
+"signals": 407
+},
+{
+"id": "obdb-toyota-rav4",
+"make": "Toyota",
+"model": "RAV4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 133,
+"signals": 424
+},
+{
+"id": "obdb-toyota-rav4-hybrid",
+"make": "Toyota",
+"model": "RAV4 Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 182,
+"signals": 655
+},
+{
+"id": "obdb-toyota-rav4-prime",
+"make": "Toyota",
+"model": "RAV4 Prime",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 78,
+"signals": 226
+},
+{
+"id": "obdb-toyota-sequoia",
+"make": "Toyota",
+"model": "Sequoia",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 140,
+"signals": 383
+},
+{
+"id": "obdb-toyota-sienna",
+"make": "Toyota",
+"model": "Sienna",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 121,
+"signals": 298
+},
+{
+"id": "obdb-toyota-sienna-hybrid",
+"make": "Toyota",
+"model": "Sienna Hybrid",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 85,
+"signals": 128
+},
+{
+"id": "obdb-toyota-tacoma",
+"make": "Toyota",
+"model": "Tacoma",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 139,
+"signals": 412
+},
+{
+"id": "obdb-toyota-tundra",
+"make": "Toyota",
+"model": "Tundra",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 157,
+"signals": 396
+},
+{
+"id": "obdb-toyota-veloz",
+"make": "Toyota",
+"model": "Veloz",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 5,
+"signals": 13
+},
+{
+"id": "obdb-toyota-venza",
+"make": "Toyota",
+"model": "Venza",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 86,
+"signals": 236
+},
+{
+"id": "obdb-toyota-vios",
+"make": "Toyota",
+"model": "Vios",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "obdb-toyota-yaris",
+"make": "Toyota",
+"model": "Yaris",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 140,
+"signals": 513
+},
+{
+"id": "obdb-toyota-yaris-cross",
+"make": "Toyota",
+"model": "Yaris Cross",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 110,
+"signals": 369
+},
+{
+"id": "obdb-toyota-yaris-ia",
+"make": "Toyota",
+"model": "Yaris iA",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 59,
+"signals": 59
+},
+{
+"id": "obdb-vauxhallopel-corsa-e",
+"make": "Vauxhall/Opel",
+"model": "Corsa e",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 117
+},
+{
+"id": "obdb-vauxhallopel-mokka",
+"make": "Vauxhall/Opel",
+"model": "Mokka",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 53,
+"signals": 279
+},
+{
+"id": "obdb-volkswagen-amarok",
+"make": "Volkswagen",
+"model": "Amarok",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 10
+},
+{
+"id": "obdb-volkswagen-arteon",
+"make": "Volkswagen",
+"model": "Arteon",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 445,
+"signals": 472
+},
+{
+"id": "obdb-volkswagen-atlas",
+"make": "Volkswagen",
+"model": "Atlas",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 213,
+"signals": 264
+},
+{
+"id": "obdb-volkswagen-beetle",
+"make": "Volkswagen",
+"model": "Beetle",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 104,
+"signals": 104
+},
+{
+"id": "obdb-volkswagen-beetle-convertible",
+"make": "Volkswagen",
+"model": "Beetle Convertible",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 90,
+"signals": 90
+},
+{
+"id": "obdb-volkswagen-caddy",
+"make": "Volkswagen",
+"model": "Caddy",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 14,
+"signals": 32
+},
+{
+"id": "obdb-volkswagen-cc",
+"make": "Volkswagen",
+"model": "CC",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 126,
+"signals": 126
+},
+{
+"id": "obdb-volkswagen-crafter",
+"make": "Volkswagen",
+"model": "Crafter",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 21,
+"signals": 22
+},
+{
+"id": "obdb-volkswagen-e-golf",
+"make": "Volkswagen",
+"model": "e Golf",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 239,
+"signals": 270
+},
+{
+"id": "abrp-volkswagen-egolf",
+"make": "Volkswagen",
+"model": "e-Golf",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "abrp-volkswagen-eup",
+"make": "Volkswagen",
+"model": "e-up!",
+"source": "iternio/ev-obd-pids (A Better Routeplanner), Apache-2.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "obdb-volkswagen-golf",
+"make": "Volkswagen",
+"model": "Golf",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 62,
+"signals": 87
+},
+{
+"id": "obdb-volkswagen-id-buzz",
+"make": "Volkswagen",
+"model": "ID Buzz",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 201,
+"signals": 233
+},
+{
+"id": "obdb-volkswagen-id.4",
+"make": "Volkswagen",
+"model": "ID.4",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 237,
+"signals": 276
+},
+{
+"id": "obdb-volkswagen-id3",
+"make": "Volkswagen",
+"model": "ID3",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 225,
+"signals": 262
+},
+{
+"id": "obdb-volkswagen-id5",
+"make": "Volkswagen",
+"model": "ID5",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 209,
+"signals": 246
+},
+{
+"id": "obdb-volkswagen-id7-tourer",
+"make": "Volkswagen",
+"model": "ID7 Tourer",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 10,
+"signals": 31
+},
+{
+"id": "obdb-volkswagen-jetta",
+"make": "Volkswagen",
+"model": "Jetta",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 637,
+"signals": 692
+},
+{
+"id": "obdb-volkswagen-jetta-gli",
+"make": "Volkswagen",
+"model": "Jetta GLI",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 486,
+"signals": 521
+},
+{
+"id": "obdb-volkswagen-multivan",
+"make": "Volkswagen",
+"model": "Multivan",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 9,
+"signals": 10
+},
+{
+"id": "obdb-volkswagen-nivus",
+"make": "Volkswagen",
+"model": "Nivus",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 229,
+"signals": 238
+},
+{
+"id": "obdb-volkswagen-passat",
+"make": "Volkswagen",
+"model": "Passat",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 650,
+"signals": 688
+},
+{
+"id": "obdb-volkswagen-polo",
+"make": "Volkswagen",
+"model": "Polo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 257,
+"signals": 263
+},
+{
+"id": "obdb-volkswagen-scirocco",
+"make": "Volkswagen",
+"model": "Scirocco",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 26,
+"signals": 26
+},
+{
+"id": "obdb-volkswagen-sharan",
+"make": "Volkswagen",
+"model": "Sharan",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 119,
+"signals": 119
+},
+{
+"id": "obdb-volkswagen-t-cross",
+"make": "Volkswagen",
+"model": "T Cross",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 110,
+"signals": 131
+},
+{
+"id": "obdb-volkswagen-t-roc",
+"make": "Volkswagen",
+"model": "T Roc",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 583,
+"signals": 599
+},
+{
+"id": "obdb-volkswagen-t6-transporter",
+"make": "Volkswagen",
+"model": "T6 Transporter",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 192,
+"signals": 221
+},
+{
+"id": "obdb-volkswagen-taigo",
+"make": "Volkswagen",
+"model": "Taigo",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 22,
+"signals": 22
+},
+{
+"id": "obdb-volkswagen-taos",
+"make": "Volkswagen",
+"model": "Taos",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 212,
+"signals": 228
+},
+{
+"id": "obdb-volkswagen-tayron",
+"make": "Volkswagen",
+"model": "Tayron",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 165,
+"signals": 198
+},
+{
+"id": "obdb-volkswagen-tiguan",
+"make": "Volkswagen",
+"model": "Tiguan",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 667,
+"signals": 708
+},
+{
+"id": "obdb-volkswagen-touareg",
+"make": "Volkswagen",
+"model": "Touareg",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 165,
+"signals": 178
+},
+{
+"id": "obdb-volkswagen-touran",
+"make": "Volkswagen",
+"model": "Touran",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 88,
+"signals": 118
+},
+{
+"id": "obdb-volkswagen-transporter",
+"make": "Volkswagen",
+"model": "Transporter",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 293,
+"signals": 305
+},
+{
+"id": "obdb-volkswagen-up",
+"make": "Volkswagen",
+"model": "Up",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 76,
+"signals": 91
+},
+{
+"id": "obdb-volkswagen-virtus",
+"make": "Volkswagen",
+"model": "Virtus",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 57,
+"signals": 82
+},
+{
+"id": "obdb-volvo-s60",
+"make": "Volvo",
+"model": "S60",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 33,
+"signals": 36
+},
+{
+"id": "obdb-volvo-s90",
+"make": "Volvo",
+"model": "S90",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 34,
+"signals": 37
+},
+{
+"id": "obdb-volvo-v40",
+"make": "Volvo",
+"model": "V40",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 95,
+"signals": 101
+},
+{
+"id": "obdb-volvo-v60",
+"make": "Volvo",
+"model": "V60",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 232,
+"signals": 257
+},
+{
+"id": "obdb-volvo-xc40",
+"make": "Volvo",
+"model": "XC40",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 60,
+"signals": 66
+},
+{
+"id": "obdb-volvo-xc60",
+"make": "Volvo",
+"model": "XC60",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 59,
+"signals": 59
+},
+{
+"id": "obdb-volvo-xc90",
+"make": "Volvo",
+"model": "XC90",
+"source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
+"requests": 55,
+"signals": 58
+}
+]
+}

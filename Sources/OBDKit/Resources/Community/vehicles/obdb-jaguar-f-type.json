@@ -1,0 +1,1 @@
+{"id":"obdb-jaguar-f-type","make":"Jaguar","model":"F TYPE","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/Jaguar-F-TYPE","requests":[{"h":"732","c":"22 D9 28","s":[{"i":"FTYPE_PARKED","n":"Parked?","f":"bits(A,0,1)","lo":0,"hi":1,"p":"Movement"}]}]}

@@ -1,0 +1,1 @@
+{"id":"obdb-dacia-spring","make":"Dacia","model":"Spring","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/Dacia-Spring","requests":[{"h":"743","c":"22 02 07","s":[{"i":"SPRING_ODO","n":"Odometer","f":"(A+B*256+C*65536)","u":"km","lo":0,"hi":16777215,"p":"Trips"}]}]}

@@ -30,6 +30,8 @@ public struct BrainCandidate: Sendable, Identifiable, Hashable {
     public var command: String
     public var hints: [Hint]
     public var source: String
+    /// What the request covers ("Battery, Engine"), when the source says.
+    public var group: String? = nil
 
     public var learnedRequest: VehicleBrain.LearnedRequest {
         VehicleBrain.LearnedRequest(id: "brain_" + id, name: name, header: header, receiveFilter: receiveFilter,

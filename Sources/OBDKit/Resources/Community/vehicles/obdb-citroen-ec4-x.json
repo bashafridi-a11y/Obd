@@ -1,0 +1,1 @@
+{"id":"obdb-citroen-ec4-x","make":"Citroen","model":"eC4 X","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/Citroen-eC4-X","requests":[{"h":"6B4","c":"22 D4 10","s":[{"i":"EC4X_HVBAT_SOC","n":"HV battery charge","f":"u16(0)/512","u":"%","lo":0,"hi":100,"p":"Battery"}],"r":"694"}]}

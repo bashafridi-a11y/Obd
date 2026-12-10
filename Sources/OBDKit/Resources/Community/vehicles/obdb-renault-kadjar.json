@@ -1,0 +1,1 @@
+{"id":"obdb-renault-kadjar","make":"Renault","model":"Kadjar","source":"OBDb (github.com/OBDb), CC BY-SA 4.0","url":"https://github.com/OBDb/Renault-Kadjar","requests":[{"h":"743","c":"22 02 07","s":[{"i":"KADJAR_ODO","n":"Odometer","f":"u24(0)","u":"km","lo":0,"hi":16777215,"p":"Trips"}]}]}

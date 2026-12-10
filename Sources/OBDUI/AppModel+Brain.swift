@@ -113,6 +113,15 @@ extension AppModel {
         if addToDashboard, !(layout.pages.first ?? []).contains(signal.id) { layout.toggle(signal.id) }
     }
 
+    /// Keeps several signals of one request in a single save (e.g. every cell voltage of a pack).
+    /// They go to the gauge list, not onto the dashboard.
+    public func acceptLearned(_ signals: [VehicleProfile.Signal], request: VehicleBrain.LearnedRequest) {
+        guard !signals.isEmpty else { return }
+        var b = workingBrain
+        for s in signals { b.add(s, to: request) }
+        commitBrain(b)
+    }
+
     public func forgetLearned(signalID: String) {
         guard var b = brain else { return }
         b.removeSignal(id: signalID)

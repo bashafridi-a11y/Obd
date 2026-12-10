@@ -7,6 +7,10 @@ import OBDKit
 struct VINDecoderView: View {
     @ObservedObject var model: AppModel
     @State private var input = ""
+    @State private var online: VPIC.Result?
+    @State private var onlineVIN = ""
+    @State private var onlineError: String?
+    @State private var onlineBusy = false
 
     private var result: VINDecoder.Result { VINDecoder.decode(input) }
 
@@ -51,11 +55,47 @@ struct VINDecoderView: View {
                 vehicleSection(r)
                 if r.wmi != nil { structureSection(r) }
                 profileSection(r)
+                if r.vin.count == 17 { onlineSection(r.vin) }
             }
         }
         .navigationTitle("VIN decoder")
         .onAppear {
             if input.isEmpty, let vin = model.vehicleInfo?.vin ?? model.brain?.vin { input = vin }
+        }
+    }
+
+    @ViewBuilder
+    private func onlineSection(_ vin: String) -> some View {
+        Section {
+            if let online, onlineVIN == vin {
+                if let e = online.errorText { Text(e).foregroundColor(.orange) }
+                if online.fields.isEmpty { Text("NHTSA has no details for this VIN.").foregroundColor(.secondary) }
+                ForEach(online.fields, id: \.0) { f in LabeledContent(f.0, value: f.1) }
+            } else {
+                Button {
+                    Task { await lookUp(vin) }
+                } label: {
+                    Label(onlineBusy ? "Looking up…" : "Look up online (NHTSA)", systemImage: "globe")
+                }
+                .disabled(onlineBusy)
+                if let onlineError { Text(onlineError).foregroundColor(.red) }
+            }
+        } header: {
+            Text("Online lookup")
+        } footer: {
+            Text("Sends the VIN to the US government's vPIC service. Best for cars sold in North America.")
+        }
+    }
+
+    private func lookUp(_ vin: String) async {
+        onlineBusy = true
+        onlineError = nil
+        defer { onlineBusy = false }
+        do {
+            online = try await VPIC.lookup(vin: vin)
+            onlineVIN = vin
+        } catch {
+            onlineError = "Lookup failed: \(error.localizedDescription)"
         }
     }
 
