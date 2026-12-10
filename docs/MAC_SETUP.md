@@ -29,8 +29,10 @@ python3 tools/test_tools.py && python3 tools/test_emulator.py
 
 1. The bundle id is set to `com.bashafridi.obd.app` in `project.yml`. Use the same id in App Store
    Connect and the CarPlay request.
-2. Nothing to remove for CarPlay: the app is signed with the empty `App/OBD.entitlements` until
-   Apple grants the CarPlay entitlement (see section 7).
+2. CarPlay: `project.yml` signs with `App/OBD-CarPlay.entitlements` (CarPlay Driving Task).
+   Your App ID must have it enabled: developer.apple.com → Certificates, Identifiers & Profiles →
+   Identifiers → `com.bashafridi.obd.app` → *Additional Capabilities* → **CarPlay Driving Task**.
+   (Without the entitlement, switch `CODE_SIGN_ENTITLEMENTS` to the empty `App/OBD.entitlements`.)
 3. Generate and open the project:
    ```bash
    xcodegen generate
@@ -81,16 +83,32 @@ Re-run `xcodegen generate` whenever `project.yml` changes (or after `git pull`).
 5. To confirm the Toyota byte positions, drive a few minutes with the dashboard open, then
    Settings → **Prepare traffic log** → **Share**, and send the log back for analysis.
 
+## 6b. Test-drive checklist
+
+Do these in order; after each failure stop and send the traffic log (Settings → **Prepare
+traffic log** → **Share**).
+
+1. **Connect**: Settings → profile *Toyota Land Cruiser 100 1HD-FTE* → Wi-Fi `192.168.0.10:35000`
+   → Connect, engine running. Diagnostics → adapter report should name the chip (v1.5).
+2. **Live data**: Dashboard: rpm, coolant, speed and boost move sensibly. Boost at idle ≈ 0;
+   manifold pressure ≈ the air pressure where you are (≈ 100 kPa at sea level).
+3. **Trouble codes**: Diagnostics → Read codes. "No codes" is a valid answer; an error is not.
+4. **CarPlay**: plug the cable in; open OBD on the car screen: Live, Graphs, Trip, Codes tabs.
+5. **Trip**: Trips tab → Start recording (allow location **While Using**). Drive 10 minutes with a
+   stop of 30 s or more. Stop and save: distance should match the odometer within a few %,
+   the stop should be listed, manifold pressure should show min/avg/max.
+6. **Google Maps**: type a destination → Navigate. Google Maps opens (on the car screen too);
+   come back to OBD and check it is still recording.
+   Google Maps needs mobile data while the phone is on the adapter's Wi-Fi: keep
+   **Settings → Mobile Data → Wi-Fi Assist** on.
+
 ## 7. With a paid developer account
 
 * Apps you install don't expire after 7 days, and step 5.4 (trusting the profile) isn't needed.
-* **CarPlay entitlement:** request it at developer.apple.com/contact/carplay (category: *Driving
-  Task*; describe it as a vehicle diagnostics read-out). Apple reviews it manually.
-  Once approved, go to Certificates, Identifiers & Profiles → Identifiers → your app id →
-  *Additional Capabilities* and enable **CarPlay Driving Task**. Then in `project.yml` change
-  `CODE_SIGN_ENTITLEMENTS: App/OBD.entitlements` to `App/OBD-CarPlay.entitlements`, run
-  `xcodegen generate`, and Xcode's automatic signing picks it up.
-  The phone then shows the app on a real CarPlay head unit.
+* **CarPlay:** with *CarPlay Driving Task* enabled on the App ID (section 3), Xcode's automatic
+  signing builds a profile that includes it. If Xcode still says the profile lacks the
+  entitlement: Xcode → Settings → Accounts → your team → **Download Manual Profiles**, then build
+  again. The app then appears on the car's CarPlay screen (it may be on the second page of icons).
 * **TestFlight** (install without a cable, share with others): in App Store Connect create an app
   with the same bundle id; in Xcode choose *Any iOS Device*, then Product → **Archive** →
   Distribute App → TestFlight & App Store. The build appears in the TestFlight app on your iPhone
@@ -108,7 +126,9 @@ claude mcp add XcodeBuildMCP -- npx -y xcodebuildmcp@latest
 | Problem | Fix |
 |---|---|
 | "No such module OBDUI" | Run `xcodegen generate` again, then File → Packages → Reset Package Caches. |
-| Signing error mentioning CarPlay | `CODE_SIGN_ENTITLEMENTS` in `project.yml` must be `App/OBD.entitlements` until Apple approves CarPlay. |
+| Signing error mentioning CarPlay | Enable *CarPlay Driving Task* on the App ID (section 3), then Xcode → Settings → Accounts → Download Manual Profiles. |
+| App not on the CarPlay screen | iPhone Settings → General → CarPlay → your car → **Customise**: make sure OBD is listed. Unplug/replug or reconnect CarPlay after installing. |
+| Wireless CarPlay drops when the Wi-Fi adapter connects | Wireless CarPlay itself uses the iPhone's Wi-Fi, so the phone cannot also join the adapter's Wi-Fi network. Use CarPlay **by USB cable**, or a Bluetooth LE adapter. |
 | `git pull` refuses: local changes to `App/Info.plist` | An older `project.yml` let xcodegen rewrite it. Run `git checkout -- App` then `git pull`. |
 | "Failed to register bundle identifier" | The bundle id is taken; choose another in `project.yml`. |
 | Connect times out on Wi-Fi | Check the iPhone is on the adapter's Wi-Fi, and Local Network is allowed (Settings → Privacy → Local Network). |
