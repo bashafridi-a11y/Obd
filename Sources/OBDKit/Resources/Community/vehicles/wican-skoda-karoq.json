@@ -1,0 +1,1 @@
+{"id":"wican-skoda-karoq","make":"Skoda","model":"Karoq","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"7E0","c":"22 10 E0","s":[{"i":"wican_odometer","n":"Odometer","f":"(D*65536+E*256+F)","u":"km","lo":0.0}],"fc":true}]}

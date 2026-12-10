@@ -1,0 +1,1 @@
+{"id":"wican-audi-pq25-pq26-pq35-pq46-mqb","make":"Audi","model":"PQ25/PQ26/PQ35/PQ46/MQB","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"714","c":"22 22 03","s":[{"i":"wican_odometer","n":"Odometer","f":"(A*65536+B*256+C)","u":"km","lo":0.0}],"fc":true,"r":"77E"}]}

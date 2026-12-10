@@ -1,0 +1,1 @@
+{"id":"wican-maxus-t90-eunic5-eunic6-eunic9-ev30-eg10-edeliver3-edeliver9","make":"Maxus","model":"T90/EUNIC5/EUNIC6/EUNIC9/EV30/EG10/eDeliver3/eDeliver9","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"7E3","c":"22 E0 02","s":[{"i":"wican_soc","n":"Soc","f":"A","u":"%","lo":0.0,"hi":100.0}],"fc":true}]}

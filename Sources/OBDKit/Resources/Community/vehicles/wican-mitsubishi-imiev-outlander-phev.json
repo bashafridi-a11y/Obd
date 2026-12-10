@@ -1,0 +1,1 @@
+{"id":"wican-mitsubishi-imiev-outlander-phev","make":"Mitsubishi","model":"iMiEV/Outlander-PHEV","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"761","c":"21 01","s":[{"i":"wican_soc","n":"Soc","f":"(B/2)-5","u":"%","lo":0.0,"hi":100.0}],"fc":true,"r":"762"}]}

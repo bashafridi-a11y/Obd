@@ -146,6 +146,22 @@
 "signals": 533
 },
 {
+"id": "wican-audi-ev-meb-id-3-id-4-id-5-id-6-id-7-id-buzz-enyaq-elroq-q4-",
+"make": "Audi",
+"model": "EV MEB: ID.3, ID.4, ID.5, ID.6, ID.7, ID.Buzz, Enyaq, Elroq, Q4 E-tron, Q6 e-tron, Cupra Born, Cupra Tavascan, Porsche Macan EV, Ford Explorer EV, Capri EV",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 12,
+"signals": 13
+},
+{
+"id": "wican-audi-pq25-pq26-pq35-pq46-mqb",
+"make": "Audi",
+"model": "PQ25/PQ26/PQ35/PQ46/MQB",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-audi-q2",
 "make": "Audi",
 "model": "Q2",
@@ -330,6 +346,38 @@
 "signals": 21
 },
 {
+"id": "wican-bmw-528i",
+"make": "BMW",
+"model": "528i",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "wican-bmw-i3",
+"make": "BMW",
+"model": "i3",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "wican-bmw-m340d",
+"make": "BMW",
+"model": "M340d",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "wican-bt1-hummer-ev-silverado-ev-sierra-av-bev3-cadillac-lyriq-cel",
+"make": "BT1",
+"model": "Hummer EV, Silverado EV, Sierra AV; BEV3: Cadillac Lyriq, Celestiq, Chevrolet Blazer EV, Equinox EV; Honda Prologue EV; Acura ZDX",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-buick-enclave",
 "make": "Buick",
 "model": "Enclave",
@@ -362,12 +410,44 @@
 "signals": 51
 },
 {
+"id": "wican-byd-atto-2-atto-3-yuan-plus-ev-dolphin-seal-seal-u-sealion-m",
+"make": "BYD",
+"model": "Atto 2/Atto 3/Yuan Plus EV/Dolphin/Seal/Seal U/Sealion/M6/eMax 7/海豚/Denza D9/Denza N7/Sealion 7 EV (EU version, only before 2024.10 update)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 5,
+"signals": 6
+},
+{
 "id": "obdb-byd-atto-3",
 "make": "BYD",
 "model": "Atto 3",
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 64,
 "signals": 69
+},
+{
+"id": "wican-byd-atto-3",
+"make": "BYD",
+"model": "Atto 3",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "wican-byd-dolphin-shark",
+"make": "BYD",
+"model": "Dolphin/Shark",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "wican-byd-seal",
+"make": "BYD",
+"model": "Seal",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 2
 },
 {
 "id": "obdb-cadillac-ats",
@@ -456,6 +536,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 78,
 "signals": 78
+},
+{
+"id": "wican-chevrolet-bolt",
+"make": "Chevrolet",
+"model": "Bolt",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 2
 },
 {
 "id": "obdb-chevrolet-bolt-euv",
@@ -690,6 +778,14 @@
 "signals": 202
 },
 {
+"id": "wican-chevrolet-volt-ampera",
+"make": "Chevrolet",
+"model": "Volt/Ampera",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 15,
+"signals": 15
+},
+{
 "id": "abrp-gmc-bolt17",
 "make": "Chevrolet/GMC",
 "model": "Bolt EV (2017–2018)",
@@ -738,6 +834,14 @@
 "signals": 17
 },
 {
+"id": "wican-citroen-c-zero",
+"make": "Citroen",
+"model": "C-Zero",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-citroen-ec4-x",
 "make": "Citroen",
 "model": "eC4 X",
@@ -768,6 +872,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 330,
 "signals": 377
+},
+{
+"id": "wican-cupra-seat-leon",
+"make": "Cupra",
+"model": "Seat Leon",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
 },
 {
 "id": "obdb-cupra-tavascan",
@@ -808,6 +920,22 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 1,
 "signals": 1
+},
+{
+"id": "wican-dacia-spring-2025-lfp",
+"make": "Dacia",
+"model": "Spring (2025-) LFP",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 23,
+"signals": 23
+},
+{
+"id": "wican-dacia-spring-city-k-ze",
+"make": "Dacia",
+"model": "Spring/CITY K-ZE",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 2
 },
 {
 "id": "obdb-daihatsu-hijet",
@@ -920,6 +1048,22 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 11,
 "signals": 11
+},
+{
+"id": "wican-fiat-600e",
+"make": "Fiat",
+"model": "600e",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "wican-fiat-e-ulysse",
+"make": "Fiat",
+"model": "e-Ulysse",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 8,
+"signals": 8
 },
 {
 "id": "obdb-fiat-fastback",
@@ -1138,6 +1282,14 @@
 "signals": 171
 },
 {
+"id": "wican-ford-focus-rs-mk3",
+"make": "Ford",
+"model": "Focus RS (MK3)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 12,
+"signals": 12
+},
+{
 "id": "obdb-ford-focus-st",
 "make": "Ford",
 "model": "Focus ST",
@@ -1306,12 +1458,44 @@
 "signals": 74
 },
 {
+"id": "wican-ford-transit-north-america-2022",
+"make": "Ford",
+"model": "Transit North America 2022",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 24,
+"signals": 24
+},
+{
 "id": "obdb-gac-aion-v",
 "make": "GAC",
 "model": "Aion V",
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 40,
 "signals": 196
+},
+{
+"id": "wican-gac-aion-v-2024",
+"make": "GAC",
+"model": "Aion V (2024-)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 15,
+"signals": 15
+},
+{
+"id": "wican-geely-ex5-2026",
+"make": "Geely",
+"model": "EX5 2026",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "wican-geely-geometry-c",
+"make": "Geely",
+"model": "Geometry C",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
 },
 {
 "id": "obdb-genesis-g70",
@@ -1336,6 +1520,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 44,
 "signals": 407
+},
+{
+"id": "wican-genesis-gv60-gv70-ev-g80-electrified",
+"make": "Genesis",
+"model": "GV60/GV70 EV/G80 Electrified",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 26
 },
 {
 "id": "obdb-genesis-gv80",
@@ -1386,6 +1578,14 @@
 "signals": 2
 },
 {
+"id": "wican-gmc-sierra-ev",
+"make": "GMC",
+"model": "Sierra EV",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 6,
+"signals": 6
+},
+{
 "id": "obdb-gmc-terrain",
 "make": "GMC",
 "model": "Terrain",
@@ -1408,6 +1608,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 54,
 "signals": 57
+},
+{
+"id": "wican-gwm-ora-good-cat-funky-cat-es11-haomao-ora-03",
+"make": "GWM",
+"model": "Ora Good Cat/Funky Cat/ES11/Haomao/Ora 03",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 5,
+"signals": 13
 },
 {
 "id": "obdb-haval-h6-hev",
@@ -1496,6 +1704,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 37,
 "signals": 257
+},
+{
+"id": "wican-honda-clarity-2018",
+"make": "Honda",
+"model": "Clarity-2018",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 2
 },
 {
 "id": "obdb-honda-cr-v",
@@ -1600,6 +1816,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 12,
 "signals": 12
+},
+{
+"id": "wican-honda-prologue",
+"make": "Honda",
+"model": "Prologue",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
 },
 {
 "id": "obdb-honda-ridgeline",
@@ -1754,12 +1978,28 @@
 "signals": 159
 },
 {
+"id": "wican-hyundai-ioniq-electric-38kwh-2020-2021",
+"make": "Hyundai",
+"model": "Ioniq Electric 38kWh (2020-2021)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 6,
+"signals": 30
+},
+{
 "id": "obdb-hyundai-ioniq-hybrid",
 "make": "Hyundai",
 "model": "IONIQ Hybrid",
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 34,
 "signals": 382
+},
+{
+"id": "wican-hyundai-ioniq-hybrid-ev-2016-2019",
+"make": "Hyundai",
+"model": "Ioniq Hybrid EV (2016-2019)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
 },
 {
 "id": "obdb-hyundai-ioniq-plugin-hybrid",
@@ -1770,12 +2010,60 @@
 "signals": 237
 },
 {
+"id": "wican-hyundai-ioniq2017",
+"make": "Hyundai",
+"model": "Ioniq2017",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 7
+},
+{
+"id": "wican-hyundai-ioniq5-ioniq6-2021-2024",
+"make": "Hyundai",
+"model": "Ioniq5/Ioniq6 (2021-2024)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 7,
+"signals": 66
+},
+{
+"id": "wican-hyundai-ioniq5-ioniq6-72kwh",
+"make": "Hyundai",
+"model": "Ioniq5/Ioniq6 72kWh",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 13,
+"signals": 246
+},
+{
+"id": "wican-hyundai-ioniq5-ioniq6-77kwh-2021-2024",
+"make": "Hyundai",
+"model": "Ioniq5/Ioniq6 77kWh (2021-2024)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 13,
+"signals": 246
+},
+{
+"id": "wican-hyundai-ioniq9",
+"make": "Hyundai",
+"model": "Ioniq9",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 26
+},
+{
 "id": "obdb-hyundai-kona",
 "make": "Hyundai",
 "model": "Kona",
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 34,
 "signals": 235
+},
+{
+"id": "wican-hyundai-kona",
+"make": "Hyundai",
+"model": "Kona",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 7,
+"signals": 61
 },
 {
 "id": "obdb-hyundai-kona-electric",
@@ -2090,6 +2378,14 @@
 "signals": 92
 },
 {
+"id": "wican-kgm-torres-evx",
+"make": "KGM",
+"model": "Torres EVX",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-kia-cadenza",
 "make": "Kia",
 "model": "Cadenza",
@@ -2146,6 +2442,22 @@
 "signals": 396
 },
 {
+"id": "wican-kia-ev6",
+"make": "Kia",
+"model": "EV6",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 7,
+"signals": 66
+},
+{
+"id": "wican-kia-ev6-77kwh",
+"make": "Kia",
+"model": "EV6 77kWh",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 13,
+"signals": 246
+},
+{
 "id": "obdb-kia-ev9",
 "make": "Kia",
 "model": "EV9",
@@ -2192,6 +2504,30 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 51,
 "signals": 425
+},
+{
+"id": "wican-kia-niro-ev",
+"make": "Kia",
+"model": "Niro EV",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 26
+},
+{
+"id": "wican-kia-niro-phev",
+"make": "Kia",
+"model": "Niro PHEV",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 4
+},
+{
+"id": "wican-kia-niro-soul",
+"make": "Kia",
+"model": "Niro/Soul",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 27
 },
 {
 "id": "obdb-kia-optima",
@@ -2546,6 +2882,14 @@
 "signals": 5
 },
 {
+"id": "wican-maxus-t90-eunic5-eunic6-eunic9-ev30-eg10-edeliver3-edeliver9",
+"make": "Maxus",
+"model": "T90/EUNIC5/EUNIC6/EUNIC9/EV30/EG10/eDeliver3/eDeliver9",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-mazda-2",
 "make": "Mazda",
 "model": "2",
@@ -2656,6 +3000,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 13,
 "signals": 13
+},
+{
+"id": "wican-mazda-ez-6-6e",
+"make": "Mazda",
+"model": "EZ-6/6e",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 2
 },
 {
 "id": "obdb-mazda-mazdaspeed-3",
@@ -2882,6 +3234,14 @@
 "signals": 107
 },
 {
+"id": "wican-mg-mg5-marvel-zs",
+"make": "MG",
+"model": "MG5/Marvel/ZS",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 4,
+"signals": 4
+},
+{
 "id": "obdb-mg-mg7",
 "make": "MG",
 "model": "MG7",
@@ -2954,6 +3314,14 @@
 "signals": 5
 },
 {
+"id": "wican-mini-cooper-se-electric",
+"make": "Mini Cooper",
+"model": "SE Electric",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-mitsubishi-asx",
 "make": "Mitsubishi",
 "model": "ASX",
@@ -2968,6 +3336,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 13,
 "signals": 30
+},
+{
+"id": "wican-mitsubishi-imiev-outlander-phev",
+"make": "Mitsubishi",
+"model": "iMiEV/Outlander-PHEV",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
 },
 {
 "id": "obdb-mitsubishi-lancer",
@@ -3010,6 +3386,22 @@
 "signals": 123
 },
 {
+"id": "wican-mitsubishi-outlander-phev-2023",
+"make": "Mitsubishi",
+"model": "Outlander-PHEV 2023",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "wican-mitsubishi-outlander-phev-2025",
+"make": "Mitsubishi",
+"model": "Outlander-PHEV 2025",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 3
+},
+{
 "id": "obdb-mitsubishi-triton",
 "make": "Mitsubishi",
 "model": "Triton",
@@ -3040,6 +3432,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 161,
 "signals": 386
+},
+{
+"id": "wican-nissan-ariya",
+"make": "Nissan",
+"model": "Ariya",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 2
 },
 {
 "id": "obdb-nissan-armada",
@@ -3080,6 +3480,30 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 43,
 "signals": 51
+},
+{
+"id": "wican-nissan-leaf-ze0-aze0-2011-2017",
+"make": "Nissan",
+"model": "Leaf ZE0/AZE0 (2011-2017)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 11
+},
+{
+"id": "wican-nissan-leaf-ze1-2018",
+"make": "Nissan",
+"model": "Leaf ZE1 (2018-)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 6,
+"signals": 109
+},
+{
+"id": "wican-nissan-leaf-ze1",
+"make": "Nissan",
+"model": "leaf-ze1",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 2
 },
 {
 "id": "obdb-nissan-maxima",
@@ -3202,6 +3626,46 @@
 "signals": 8
 },
 {
+"id": "wican-opel-ampere-e",
+"make": "Opel",
+"model": "Ampere-E",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "wican-opel-ampere-e-2019",
+"make": "Opel",
+"model": "Ampere-E 2019",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 6,
+"signals": 7
+},
+{
+"id": "wican-opel-astra",
+"make": "Opel",
+"model": "Astra",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 3
+},
+{
+"id": "wican-opel-eobd-2004-present",
+"make": "Opel",
+"model": "EOBD (2004 - present)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 4,
+"signals": 4
+},
+{
+"id": "wican-opel-mokka-e-50-kwh",
+"make": "Opel",
+"model": "Mokka-e 50 kWh",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 14,
+"signals": 14
+},
+{
 "id": "obdb-peugeot-2008",
 "make": "Peugeot",
 "model": "2008",
@@ -3240,6 +3704,22 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 53,
 "signals": 279
+},
+{
+"id": "wican-peugeot-e-208",
+"make": "Peugeot",
+"model": "e-208",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 6,
+"signals": 6
+},
+{
+"id": "wican-peugeot-ion",
+"make": "Peugeot",
+"model": "iON",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
 },
 {
 "id": "obdb-polestar-2",
@@ -3322,6 +3802,14 @@
 "signals": 534
 },
 {
+"id": "wican-porsche-taycan",
+"make": "Porsche",
+"model": "Taycan",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 4,
+"signals": 4
+},
+{
 "id": "obdb-ram-1500",
 "make": "Ram",
 "model": "1500",
@@ -3352,6 +3840,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 21,
 "signals": 44
+},
+{
+"id": "wican-ram-promaster-3500-2019",
+"make": "RAM",
+"model": "Promaster 3500 (2019)",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 3
 },
 {
 "id": "obdb-ram-promaster-cargo-van",
@@ -3450,6 +3946,14 @@
 "signals": 7
 },
 {
+"id": "wican-renault-twizy",
+"make": "Renault",
+"model": "Twizy",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-renault-zoe",
 "make": "Renault",
 "model": "ZOE",
@@ -3546,6 +4050,14 @@
 "signals": 180
 },
 {
+"id": "wican-skoda-elroq",
+"make": "Skoda",
+"model": "Elroq",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 12,
+"signals": 12
+},
+{
 "id": "obdb-skoda-enyaq",
 "make": "Skoda",
 "model": "Enyaq",
@@ -3562,12 +4074,36 @@
 "signals": 28
 },
 {
+"id": "wican-skoda-karoq",
+"make": "Skoda",
+"model": "Karoq",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-skoda-octavia",
 "make": "Skoda",
 "model": "Octavia",
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 75,
 "signals": 101
+},
+{
+"id": "wican-smart-1",
+"make": "Smart",
+"model": "#1",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "wican-smart-eq",
+"make": "Smart",
+"model": "EQ",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 4,
+"signals": 4
 },
 {
 "id": "obdb-subaru-ascent",
@@ -3624,6 +4160,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 122,
 "signals": 128
+},
+{
+"id": "wican-subaru-outback-2-5na-gen6",
+"make": "Subaru",
+"model": "Outback 2.5na Gen6",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 4,
+"signals": 7
 },
 {
 "id": "obdb-subaru-solterra",
@@ -3738,6 +4282,14 @@
 "signals": 113
 },
 {
+"id": "wican-toyota-bz4x-2022-2025",
+"make": "Toyota",
+"model": "bZ4X 2022-2025",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 99
+},
+{
 "id": "obdb-toyota-c-hr",
 "make": "Toyota",
 "model": "C HR",
@@ -3768,6 +4320,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 169,
 "signals": 571
+},
+{
+"id": "wican-toyota-corolla-2014-2019",
+"make": "Toyota",
+"model": "Corolla 2014-2019",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 3,
+"signals": 3
 },
 {
 "id": "obdb-toyota-corolla-cross",
@@ -3882,6 +4442,14 @@
 "signals": 113
 },
 {
+"id": "wican-toyota-hilux",
+"make": "Toyota",
+"model": "Hilux",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-toyota-land-cruiser",
 "make": "Toyota",
 "model": "Land Cruiser",
@@ -3976,6 +4544,14 @@
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 121,
 "signals": 298
+},
+{
+"id": "wican-toyota-sienna-2021",
+"make": "Toyota",
+"model": "Sienna 2021-",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 4,
+"signals": 7
 },
 {
 "id": "obdb-toyota-sienna-hybrid",
@@ -4402,6 +4978,14 @@
 "signals": 66
 },
 {
+"id": "wican-volvo-xc40",
+"make": "Volvo",
+"model": "XC40",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-volvo-xc60",
 "make": "Volvo",
 "model": "XC60",
@@ -4410,12 +4994,60 @@
 "signals": 59
 },
 {
+"id": "wican-volvo-xc60-phev",
+"make": "Volvo",
+"model": "XC60 PHEV",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
 "id": "obdb-volvo-xc90",
 "make": "Volvo",
 "model": "XC90",
 "source": "OBDb (github.com/OBDb), CC BY-SA 4.0",
 "requests": 55,
 "signals": 58
+},
+{
+"id": "wican-vw-e-golf",
+"make": "VW",
+"model": "e-Golf",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 2,
+"signals": 2
+},
+{
+"id": "wican-vw-e-up",
+"make": "VW",
+"model": "e-Up",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
+},
+{
+"id": "wican-vw-id",
+"make": "VW",
+"model": "ID",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 7,
+"signals": 7
+},
+{
+"id": "wican-xpeng-p5-p7-g6-g9-x9",
+"make": "Xpeng",
+"model": "P5/P7/G6/G9/X9",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 11,
+"signals": 236
+},
+{
+"id": "wican-zeekr-001",
+"make": "Zeekr",
+"model": "001",
+"source": "meatpiHQ/wican-fw vehicle profiles, GPL-3.0",
+"requests": 1,
+"signals": 1
 }
 ]
 }

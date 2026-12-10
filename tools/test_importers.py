@@ -69,6 +69,23 @@ class TorqueFormulaTests(unittest.TestCase):
         self.assertIsNone(ic.torque_formula("A==1"))
 
 
+class WiCANTests(unittest.TestCase):
+    def test_raw_frame_numbering(self):
+        # Single frame: B0 = PCI, B1 = SID. Multi-frame: FF has 2 PCI bytes, each CF one.
+        self.assertEqual(ic.wican_payload_index(3, False), 2)
+        self.assertIsNone(ic.wican_payload_index(8, True))   # first consecutive-frame PCI byte
+        self.assertEqual(ic.wican_payload_index(9, True), 6)
+        self.assertEqual(ic.wican_payload_index(37, True), 31)  # Leaf SOC byte
+
+    def test_formulas_match_known_positions(self):
+        # Leaf 21 01: WiCAN [B37:B39]/10000 is OBDb's u24(29)/10000 (29 = 31 - 2 echo bytes).
+        self.assertEqual(ic.wican_formula("[B37:B39]/10000", 2), "([29]*65536+[30]*256+[31])/10000")
+        self.assertEqual(ic.wican_formula("B3-40", 2), "A-40")
+        self.assertEqual(ic.wican_formula("B4:2", 3), "bit(A,2)")
+        self.assertEqual(ic.wican_formula("S6", 2), "s8(C)")
+        self.assertIsNone(ic.wican_formula("B1", 2))  # points at the echo
+
+
 class ResponseParsingTests(unittest.TestCase):
     def test_picks_the_reply_that_answers_the_request(self):
         text = "7C81009611200000001\n7C82100020000000000\n7C80361294E"

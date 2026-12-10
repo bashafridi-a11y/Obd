@@ -424,6 +424,145 @@ def torque_csv_vehicle(path: str, root: str, stats: Dict[str, int]) -> Optional[
             "requests": [{"h": h, "c": c, "s": s, "fc": True} for (h, c), s in by_req.items()]}
 
 
+# ---------------------------------------------------------------- WiCAN (GPL-3.0, personal builds)
+
+WICAN_SOURCE = "meatpiHQ/wican-fw vehicle profiles, GPL-3.0"
+
+
+def wican_payload_index(raw: int, multi: bool) -> Optional[int]:
+    """WiCAN counts raw CAN frame bytes, PCI bytes included: B0 is the first frame's PCI byte.
+    Returns the index in the reassembled message (SID first), or None for a PCI byte."""
+    if not multi:
+        return raw - 1 if raw >= 1 else None
+    if raw < 2:
+        return None
+    if raw < 8:
+        return raw - 2
+    frame, offset = divmod(raw - 8, 8)
+    return None if offset == 0 else 6 + frame * 7 + offset - 1
+
+
+def wican_formula(expr: str, echo: int) -> Optional[str]:
+    refs = [int(n) for n in re.findall(r"[BS](\d+)", expr)]
+    if not refs:
+        return None
+    multi = max(refs) >= 8  # a single frame holds raw bytes 0..7
+
+    def idx(raw: int) -> int:
+        p = wican_payload_index(raw, multi)
+        if p is None or p < echo:
+            raise ValueError(raw)
+        return p - echo
+
+    def span(m: re.Match) -> str:
+        kind, a, b = m.group(1), int(m.group(2)), int(m.group(4))
+        if b < a or b - a > 3:
+            raise ValueError("span")
+        ids = [idx(r) for r in range(a, b + 1) if wican_payload_index(r, multi) is not None]
+        n = len(ids)
+        raw = "+".join(byte_ref(i) + (f"*{256 ** (n - 1 - k)}" if k < n - 1 else "") for k, i in enumerate(ids))
+        raw = f"({raw})" if n > 1 else raw
+        if kind == "S":
+            half = 2 ** (8 * n - 1)
+            return f"(({raw}+{half})%{2 * half}-{half})"
+        return raw
+
+    try:
+        e = re.sub(r"\[([BS])(\d+):([BS])(\d+)\]", lambda m: span(m), expr.replace(" ", ""))
+        e = re.sub(r"([BS])(\d+):(\d+)", lambda m: f"bit({byte_ref(idx(int(m.group(2))))},{m.group(3)})", e)
+        e = re.sub(r"([BS])(\d+)", lambda m: (f"s8({byte_ref(idx(int(m.group(2))))})" if m.group(1) == "S"
+                                              else byte_ref(idx(int(m.group(2))))), e)
+        Formula(e)
+    except (ValueError, FormulaError):
+        return None
+    return e
+
+
+def wican_vehicles(path: str, stats: Dict[str, int]) -> List[Dict[str, Any]]:
+    with open(path) as fh:
+        cars = json.load(fh)["cars"]
+    out = []
+    for car in cars:
+        title = car["car_model"]
+        if title.startswith("AAA"):
+            continue
+        state = {"proto": "6", "sh": None, "cra": None, "fc": None, "cp": "18"}
+
+        def apply(cmds: str) -> None:
+            for c in (x.strip().upper().replace(" ", "") for x in cmds.split(";")):
+                if c.startswith("ATSP"):
+                    state["proto"] = c[4:] or state["proto"]
+                elif c.startswith("ATSH"):
+                    state["sh"] = c[4:]
+                elif c.startswith("ATCRA"):
+                    state["cra"] = c[5:] or None
+                elif c == "ATAR":
+                    state["cra"] = None
+                elif c.startswith("ATFCSH"):
+                    state["fc"] = c[6:]
+                elif c.startswith("ATCP"):
+                    state["cp"] = c[4:]
+                elif c.startswith("STCAFCP") and "," in c:
+                    a, b = c[7:].split(",", 1)
+                    state["fc"], state["cra"] = a, b
+
+        apply(car.get("init", ""))
+        by_req: Dict[Tuple[str, str], Dict[str, Any]] = {}
+        for pid in car["pids"]:
+            apply(pid.get("pid_init", ""))
+            cmd = pid["pid"].upper()
+            if len(cmd) % 2 == 1:
+                cmd = cmd[:-1]  # trailing ELM "expected frames" digit
+            if not re.fullmatch(r"(21[0-9A-F]{2}|22[0-9A-F]{4})", cmd):
+                stats["wican_skipped"] += len(pid["parameters"])
+                continue
+            sh = state["sh"] or ""
+            can29 = state["proto"] in ("7", "9", "B") or len(sh) == 8 or (len(sh) == 6 and sh[:3] != "000")
+            if len(sh) == 3:
+                hdr = sh
+            elif len(sh) == 6 and not can29:
+                hdr = sh[3:]
+            elif len(sh) == 6:
+                hdr = state["cp"] + sh
+            elif len(sh) == 8:
+                hdr = sh
+            else:
+                stats["wican_skipped"] += len(pid["parameters"])
+                continue
+            echo = len(cmd) // 2
+            text = " ".join(cmd[i:i + 2] for i in range(0, len(cmd), 2))
+            req = by_req.setdefault((hdr, text), {"h": hdr, "c": text, "s": [], "fc": True})
+            if state["cra"] and len(state["cra"]) in (3, 8):
+                req["r"] = state["cra"]
+            for q in pid["parameters"]:
+                f = wican_formula(q["expression"], echo)
+                if f is None:
+                    stats["wican_skipped"] += 1
+                    continue
+                sig = {"i": "wican_" + re.sub(r"[^a-z0-9]+", "_", q["name"].lower()).strip("_"),
+                       "n": q["name"].replace("_", " ").title(), "f": f}
+                if q.get("unit") and q["unit"] not in ("none", "-"):
+                    sig["u"] = q["unit"]
+                for src, dst in (("min", "lo"), ("max", "hi")):
+                    try:
+                        if q.get(src) not in (None, ""):
+                            sig[dst] = float(q[src])
+                    except (TypeError, ValueError):
+                        pass
+                req["s"].append(sig)
+                stats["wican_signals"] += 1
+        requests = [r for r in by_req.values() if r["s"]]
+        if not requests:
+            continue
+        make, _, model = title.partition(":")
+        if not model:
+            make, _, model = title.partition(" ")
+        out.append({"id": "wican-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60],
+                    "make": make.strip(), "model": model.strip(), "source": WICAN_SOURCE,
+                    "url": "https://github.com/meatpiHQ/wican-fw", "requests": requests})
+    return out
+
+
 # ---------------------------------------------------------------- OBDb test cases
 
 def payload_from_response(text: str, command: str, reply_header: Optional[str] = None) -> Optional[List[int]]:
@@ -524,12 +663,14 @@ def main() -> int:
     ap.add_argument("--abrp")
     ap.add_argument("--torque-csv")
     ap.add_argument("--fixtures-out")
+    ap.add_argument("--wican", help="wican-fw vehicle_profiles.json (GPL-3.0: personal builds only)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
     stats: Dict[str, int] = {k: 0 for k in ("requests", "signals", "skipped_session_or_eax", "skipped_proto",
                                             "skipped_cmd", "skipped_map", "skipped_width", "abrp_signals",
-                                            "abrp_skipped", "torque_signals", "torque_skipped")}
+                                            "abrp_skipped", "torque_signals", "torque_skipped",
+                                            "wican_signals", "wican_skipped")}
     vehicles: Dict[str, Dict[str, Any]] = {}
     if a.obdb:
         for p in sorted(glob.glob(os.path.join(a.obdb, "*.json"))):
@@ -548,6 +689,10 @@ def main() -> int:
             v = torque_csv_vehicle(p, a.torque_csv, stats)
             if v:
                 vehicles[v["id"]] = v
+
+    if a.wican:
+        for v in wican_vehicles(a.wican, stats):
+            vehicles[v["id"]] = v
 
     vdir = os.path.join(a.out, "vehicles")
     os.makedirs(vdir, exist_ok=True)

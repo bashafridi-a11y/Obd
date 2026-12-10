@@ -1,0 +1,1 @@
+{"id":"wican-bmw-528i","make":"BMW","model":"528i","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"6F1","c":"22 DA 23","s":[{"i":"wican_odometer","n":"Odometer","f":"(((E*65536+F*256+G)>>4)*0.75)-79323.25","u":"km","lo":0.0}],"fc":true,"r":"618"}]}

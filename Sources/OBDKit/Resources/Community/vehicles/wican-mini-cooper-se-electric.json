@@ -1,0 +1,1 @@
+{"id":"wican-mini-cooper-se-electric","make":"Mini Cooper","model":"SE Electric","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"6F1","c":"22 DD BC","s":[{"i":"wican_soc","n":"Soc","f":"(F*256+G)/10","u":"%","lo":0.0,"hi":100.0}],"fc":true,"r":"607"}]}

@@ -1,0 +1,1 @@
+{"id":"wican-hyundai-ioniq-hybrid-ev-2016-2019","make":"Hyundai","model":"Ioniq Hybrid EV (2016-2019)","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"7E4","c":"21 01","s":[{"i":"wican_soc","n":"Soc","f":"E/2","u":"%","lo":0.0,"hi":100.0}],"fc":true}]}

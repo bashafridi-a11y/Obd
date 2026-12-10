@@ -1,0 +1,1 @@
+{"id":"wican-toyota-hilux","make":"Toyota","model":"Hilux","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"7C0","c":"21 29","s":[{"i":"wican_fuel_l","n":"Fuel L","f":"A/2","u":"L","lo":0.0}],"fc":true}]}

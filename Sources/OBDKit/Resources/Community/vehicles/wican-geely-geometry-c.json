@@ -1,0 +1,1 @@
+{"id":"wican-geely-geometry-c","make":"Geely","model":"Geometry C","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"7E2","c":"22 4B 35","s":[{"i":"wican_soc","n":"Soc","f":"(A*256+B)/10","u":"%","lo":0.0,"hi":100.0}],"fc":true}]}

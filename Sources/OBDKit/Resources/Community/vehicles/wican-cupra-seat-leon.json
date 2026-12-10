@@ -1,0 +1,1 @@
+{"id":"wican-cupra-seat-leon","make":"Cupra","model":"Seat Leon","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"17FC0076","c":"22 10 E0","s":[{"i":"wican_odometer","n":"Odometer","f":"(E*256+F)","u":"km","lo":0.0}],"fc":true,"r":"17FE0076"}]}

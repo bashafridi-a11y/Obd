@@ -62,13 +62,14 @@ struct CommunityLibraryView: View {
 
 enum CommunityAttribution {
     static let text = "Community data: OBDb contributors (CC BY-SA 4.0), A Better Routeplanner's ev-obd-pids "
-        + "and MG-EV-OBD-PID (Apache-2.0). Formulas are from other owners' cars: learn mode reads them from "
+        + "MG-EV-OBD-PID (Apache-2.0) and WiCAN (GPL-3.0, personal use). Formulas are from other owners' cars: learn mode reads them from "
         + "yours and keeps only what checks out."
 
     static func shortSource(_ s: String) -> String {
         if s.hasPrefix("OBDb") { return "OBDb" }
         if s.contains("ev-obd-pids") { return "ABRP ev-obd-pids" }
         if s.contains("MG-EV") { return "MG-EV-OBD-PID" }
+        if s.contains("wican") { return "WiCAN (GPL)" }
         return s
     }
 }
@@ -268,6 +269,9 @@ struct CreditsView: View {
               licence: "Apache-2.0", url: "https://github.com/iternio/ev-obd-pids"),
         .init(id: "MG-EV-OBD-PID", use: "MG ZS EV / MG5 PIDs (community library)", licence: "Apache-2.0",
               url: "https://github.com/peternixon/MG-EV-OBD-PID"),
+        .init(id: "WiCAN vehicle profiles", use: "EV and car PIDs for ~80 vehicles (community library)",
+              licence: "GPL-3.0. Included for personal use; remove before distributing the app (see CREDITS.md)",
+              url: "https://github.com/meatpiHQ/wican-fw"),
         .init(id: "OBDex", use: "Generic trouble-code titles, causes, symptoms and repair notes",
               licence: "CC0-1.0", url: "https://github.com/foerbsnavi/OBDex"),
         .init(id: "dtc-database", use: "Manufacturer-specific trouble codes for 32 makes", licence: "MIT",

@@ -1,0 +1,1 @@
+{"id":"wican-mitsubishi-outlander-phev-2023","make":"Mitsubishi","model":"Outlander-PHEV 2023","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"18DB33F1","c":"22 01 D1","s":[{"i":"wican_soc","n":"Soc","f":"(B*0.64)-19.2","u":"%","lo":0.0,"hi":100.0}],"fc":true,"r":"18DAF1DB"}]}

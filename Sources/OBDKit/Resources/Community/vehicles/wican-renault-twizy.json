@@ -1,0 +1,1 @@
+{"id":"wican-renault-twizy","make":"Renault","model":"Twizy","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"79B","c":"21 03","s":[{"i":"wican_soc","n":"Soc","f":"(W*256+X)/100","u":"%","lo":0.0,"hi":100.0}],"fc":true,"r":"7BB"}]}

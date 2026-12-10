@@ -1,0 +1,1 @@
+{"id":"wican-vw-e-up","make":"VW","model":"e-Up","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"7E5","c":"22 02 BD","s":[{"i":"wican_odometer","n":"Odometer","f":"((B*65536)+(C*256)+D)","u":"km","lo":0.0}],"fc":true}]}

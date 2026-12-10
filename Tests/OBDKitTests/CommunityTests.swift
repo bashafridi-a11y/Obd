@@ -109,7 +109,7 @@ final class CreditsTests: XCTestCase {
     func testLicenceTextsShipWithTheData() {
         let names = CommunityLibrary.licenceTexts().map(\.name)
         for n in ["OBDb-CC-BY-SA-4.0", "ev-obd-pids-Apache-2.0", "MG-EV-OBD-PID-Apache-2.0", "dtc-database-MIT",
-                  "obd-trouble-codes-MIT", "OBDex-CC0-1.0"] {
+                  "obd-trouble-codes-MIT", "OBDex-CC0-1.0", "wican-fw-GPL-3.0"] {
             XCTAssertTrue(names.contains(n), n)
         }
     }

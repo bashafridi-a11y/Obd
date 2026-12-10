@@ -1,0 +1,1 @@
+{"id":"wican-bmw-m340d","make":"BMW","model":"M340d","source":"meatpiHQ/wican-fw vehicle profiles, GPL-3.0","url":"https://github.com/meatpiHQ/wican-fw","requests":[{"h":"6F1","c":"22 D1 0D","s":[{"i":"wican_odometer","n":"Odometer","f":"(H*65536+I*256+J)","u":"km","lo":0.0}],"fc":true,"r":"660"}]}
