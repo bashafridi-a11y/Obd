@@ -9,7 +9,8 @@ import OBDKit
 /// row with a rendered mini-dial image and the live value. The gauges are the user's
 /// CarPlay selection (Settings → CarPlay gauges, or "Choose gauges" on CarPlay itself),
 /// falling back to the first dashboard page. A Codes tab reads DTCs. Clearing codes and
-/// the terminal/sniffer stay on the phone on purpose.
+/// the terminal/sniffer stay on the phone on purpose. A Trip tab records the drive and
+/// hands navigation to Google Maps.
 ///
 /// Info.plist: declare this class for `CPTemplateApplicationSceneSessionRoleApplication`
 /// as `OBDUI.CarPlaySceneDelegate`; entitlement `com.apple.developer.carplay-driving-task`.
@@ -26,6 +27,7 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
     private var picker: CPListTemplate?
     private let codes = CPListTemplate(title: "Codes", sections: [])
     private var graphs: CarPlayGraphs?
+    private var tripTab: CarPlayTrip?
     private var tabs: CPTabBarTemplate?
     private var lastAlertAt: [String: Date] = [:]
 
@@ -40,12 +42,15 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
 
         let graphs = CarPlayGraphs(model: model, interfaceController: interfaceController)
         self.graphs = graphs
-        let tabs = CPTabBarTemplate(templates: [live, graphs.template, codes])
+        let trip = CarPlayTrip(model: model, interfaceController: interfaceController, scene: templateApplicationScene)
+        self.tripTab = trip
+        let tabs = CPTabBarTemplate(templates: [live, graphs.template, trip.template, codes])
         self.tabs = tabs
         interfaceController.setRootTemplate(tabs, animated: false, completion: nil)
 
         refreshLive()
         graphs.refresh()
+        trip.refresh()
         refreshCodes()
 
         // CarPlay templates are not reactive; refresh the read-out once a second.
@@ -53,6 +58,7 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
             .sink { [weak self] _ in
                 self?.refreshLive()
                 self?.refreshGraphsIfVisible()
+                self?.refreshTripIfVisible()
             }
             .store(in: &cancellables)
         // @Published emits before the value is stored; hop to the next run loop turn.
@@ -79,6 +85,7 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
                                          didDisconnectInterfaceController interfaceController: CPInterfaceController) {
         cancellables.removeAll()
         graphs = nil
+        tripTab = nil
         tabs = nil
         shownIDs = []
         picker = nil
@@ -92,6 +99,12 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
         guard let graphs else { return }
         if #available(iOS 17.0, *), let tabs, tabs.selectedTemplate !== graphs.template { return }
         graphs.refresh()
+    }
+
+    private func refreshTripIfVisible() {
+        guard let tripTab else { return }
+        if #available(iOS 17.0, *), let tabs, tabs.selectedTemplate !== tripTab.template { return }
+        tripTab.refresh()
     }
 
     // MARK: Live

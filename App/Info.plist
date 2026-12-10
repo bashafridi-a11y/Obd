@@ -28,9 +28,16 @@
 	<string>Connects to your Bluetooth OBD-II adapter.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Connects to your Wi-Fi OBD-II adapter (usually 192.168.0.10).</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Records your trip route, distance, elevation and stops.</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>comgooglemaps</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>bluetooth-central</string>
+		<string>location</string>
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>

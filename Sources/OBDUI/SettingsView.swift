@@ -138,6 +138,8 @@ public struct RootView: View {
             DiagnosticsView(model: model)
                 .tabItem { Label("Diagnostics", systemImage: "stethoscope") }
                 .badge(model.dtcs.count)
+            TripsView(model: model)
+                .tabItem { Label("Trips", systemImage: "map") }
             TerminalView(model: model)
                 .tabItem { Label("Terminal", systemImage: "terminal") }
             SnifferView(model: model)

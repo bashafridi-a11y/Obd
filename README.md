@@ -60,6 +60,19 @@ swift test                                                         # on macOS
 
 Sources, licences and how to regenerate the data: [CREDITS.md](CREDITS.md).
 
+## Trips and navigation
+
+The **Trips** tab (phone) and **Trip** tab (CarPlay) record a drive: GPS track, distance,
+moving/stopped time, stops (≥ 20 s), elevation gain/loss (5 m hysteresis against GPS noise),
+fuel used (fuel-rate PID, injection quantity × rpm, or MAF), and manifold pressure / boost
+on every track point. Trips save to Application Support/Trips and export as GPX (with the
+engine data as extensions) or CSV. Recording continues in the background.
+
+Navigation opens **Google Maps** (`comgooglemaps://`, or google.com/maps when the app is
+not installed); on CarPlay it opens the Google Maps CarPlay app. A driving-task CarPlay app
+cannot draw its own map: that needs Apple's CarPlay *navigation* entitlement. The recorded
+track is drawn on the phone with MapKit, which needs no API key.
+
 ## Status
 
 * Phase 1 and the Phase 2 core are implemented: the transport layer, ProtocolEngine, K-Line

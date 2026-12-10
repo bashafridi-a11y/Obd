@@ -68,6 +68,8 @@ public final class AppModel: ObservableObject {
     @Published public private(set) var lastWarning: WarningEvent?
     @Published public private(set) var warningHistory: [WarningEvent] = []
     @Published public private(set) var trip = TripComputer()
+    /// GPS trip recording and Google Maps navigation.
+    public let trips = TripController()
 
     // Diagnostics
     @Published public private(set) var dtcs: [DiagnosticTroubleCode] = []
@@ -125,6 +127,13 @@ public final class AppModel: ObservableObject {
             specs = Dictionary(uniqueKeysWithValues: GaugeCatalog.specs(for: p).map { ($0.id, $0) })
         }
         trip.fuelPricePerLitre = loaded.fuelPricePerLitre
+        trips.onRecordingChanged = { [weak self] in self?.restartPolling() }
+    }
+
+    /// Starts a GPS trip; engine data is added while connected (and can connect later).
+    public func startTripRecording() {
+        let v = profile?.name
+        trips.start(vehicle: v)
     }
 
     // MARK: Derived
@@ -254,7 +263,8 @@ public final class AppModel: ObservableObject {
 
     public func startPolling() {
         guard let session, let profile else { return }
-        let ids = PollPlanner.requestIDs(for: layout.allSignalIDs, in: profile)
+        let wanted = layout.allSignalIDs + (trips.isRecording ? TripController.signalIDs : [])
+        let ids = PollPlanner.requestIDs(for: wanted, in: profile)
         Task { await session.startPolling(ids.isEmpty ? nil : ids) }
     }
 
@@ -291,6 +301,9 @@ public final class AppModel: ObservableObject {
                 if case .warningRaised(let id, let v) = e { raiseWarning(id, value: v) }
             }
             if s.signalID == "vehicle_speed" { updateTrip(speed: s, readings: d.readings) }
+            if trips.isRecording {
+                trips.ingest(s, litresPerHour: s.signalID == "vehicle_speed" ? .some(fuelLitresPerHour(d.readings)) : nil)
+            }
         }
         dashboard = d
     }
@@ -307,16 +320,22 @@ public final class AppModel: ObservableObject {
         #endif
     }
 
-    private func updateTrip(speed: SignalSample, readings r: [String: GaugeReading]) {
+    /// Fuel flow from whatever the car offers: a fuel-rate PID, injection quantity, or MAF.
+    func fuelLitresPerHour(_ r: [String: GaugeReading]) -> Double? {
         var lph: Double?
         if let fr = r["fuel_rate"]?.value {
             lph = FuelEconomy.litresPerHour(.fuelRatePID(litresPerHour: fr))
         } else if let q = r["injection_volume"]?.value, let rpm = r["engine_rpm"]?.value {
             lph = FuelEconomy.litresPerHour(.injectionVolume(mm3PerStroke: q, rpm: rpm, cylinders: settings.cylinders))
-        } else if let maf = r["maf"]?.value {
+        } else if let maf = (r["maf"] ?? r["maf_gs"])?.value {
             let fuel: FuelType = profile?.vehicle?.fuel == "diesel" ? .diesel : .gasoline
             lph = FuelEconomy.litresPerHour(.massAirFlow(gramsPerSecond: maf, fuel: fuel, lambda: r["lambda"]?.value))
         }
+        return lph
+    }
+
+    private func updateTrip(speed: SignalSample, readings r: [String: GaugeReading]) {
+        let lph = fuelLitresPerHour(r)
         trip.update(speedKmh: speed.value, litresPerHour: lph, at: speed.timestamp)
     }
 
