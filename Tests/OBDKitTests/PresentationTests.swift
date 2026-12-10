@@ -222,3 +222,36 @@ final class PresentationTests: XCTestCase {
         XCTAssertEqual(decoded.pruned(keeping: ["engine_rpm"]).pages, [["engine_rpm"]])
     }
 }
+
+final class TrendChartTests: XCTestCase {
+    func testSteadyValueIsAFlatLineInTheMiddle() {
+        let r = TrendChart.yRange(history: [90, 90, 90], gauge: 0...120)
+        XCTAssertGreaterThan(r.upperBound - r.lowerBound, 2)   // at least 2% of the gauge range
+        let pts = TrendChart.points(history: [90, 90, 90], capacity: 3, range: r)
+        XCTAssertEqual(pts.map(\.y), [0.5, 0.5, 0.5])
+    }
+
+    func testRangeFollowsTheDataAndStaysInsideTheGauge() {
+        let r = TrendChart.yRange(history: [1, 2, 3], gauge: 0...100)
+        XCTAssertEqual(r.lowerBound, 0.8, accuracy: 1e-9)
+        XCTAssertEqual(r.upperBound, 3.2, accuracy: 1e-9)
+        let low = TrendChart.yRange(history: [0, 0.5], gauge: 0...100)
+        XCTAssertEqual(low.lowerBound, 0)                       // not below the gauge's minimum
+        XCTAssertNil(TrendChart.level(50, in: r))
+        XCTAssertEqual(TrendChart.level(2, in: r)!, 0.5, accuracy: 1e-9)
+    }
+
+    func testFewSamplesStartPartWayAcross() {
+        let pts = TrendChart.points(history: [0, 10], capacity: 5, range: 0...10)
+        XCTAssertEqual(pts.map(\.x), [0.75, 1.0])
+        XCTAssertEqual(pts.map(\.y), [0, 1])
+        XCTAssertEqual(TrendChart.points(history: Array(repeating: 1, count: 200), capacity: 60, range: 0...2).count, 60)
+    }
+
+    func testTrend() {
+        XCTAssertEqual(TrendChart.trend(history: [80, 82, 84, 86], gauge: 0...120), "Rising")
+        XCTAssertEqual(TrendChart.trend(history: [86, 84, 82], gauge: 0...120), "Falling")
+        XCTAssertEqual(TrendChart.trend(history: [80, 80.2, 80.1], gauge: 0...120), "Steady")
+        XCTAssertEqual(TrendChart.trend(history: [80], gauge: 0...120), "—")
+    }
+}

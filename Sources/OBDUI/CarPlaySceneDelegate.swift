@@ -25,6 +25,8 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
     private let statusItem = CPListItem(text: "Connect", detailText: nil)
     private var picker: CPListTemplate?
     private let codes = CPListTemplate(title: "Codes", sections: [])
+    private var graphs: CarPlayGraphs?
+    private var tabs: CPTabBarTemplate?
     private var lastAlertAt: [String: Date] = [:]
 
     public func templateApplicationScene(_ templateApplicationScene: CPTemplateApplicationScene,
@@ -36,15 +38,22 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
         codes.tabImage = UIImage(systemName: "exclamationmark.triangle")
         codes.emptyViewTitleVariants = ["No trouble codes read"]
 
-        let tabs = CPTabBarTemplate(templates: [live, codes])
+        let graphs = CarPlayGraphs(model: model, interfaceController: interfaceController)
+        self.graphs = graphs
+        let tabs = CPTabBarTemplate(templates: [live, graphs.template, codes])
+        self.tabs = tabs
         interfaceController.setRootTemplate(tabs, animated: false, completion: nil)
 
         refreshLive()
+        graphs.refresh()
         refreshCodes()
 
         // CarPlay templates are not reactive; refresh the read-out once a second.
         Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-            .sink { [weak self] _ in self?.refreshLive() }
+            .sink { [weak self] _ in
+                self?.refreshLive()
+                self?.refreshGraphsIfVisible()
+            }
             .store(in: &cancellables)
         // @Published emits before the value is stored; hop to the next run loop turn.
         model.$dtcs.map { _ in () }
@@ -69,9 +78,20 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
     public func templateApplicationScene(_ templateApplicationScene: CPTemplateApplicationScene,
                                          didDisconnectInterfaceController interfaceController: CPInterfaceController) {
         cancellables.removeAll()
+        graphs = nil
+        tabs = nil
         shownIDs = []
         picker = nil
         self.interfaceController = nil
+    }
+
+    // MARK: Graphs
+
+    /// Drawing charts costs more than updating text, so only while the Graphs tab is on screen.
+    private func refreshGraphsIfVisible() {
+        guard let graphs else { return }
+        if #available(iOS 17.0, *), let tabs, tabs.selectedTemplate !== graphs.template { return }
+        graphs.refresh()
     }
 
     // MARK: Live
