@@ -835,8 +835,9 @@ public actor ELM327SessionManager {
                 throw SessionError.unsupportedOperation(
                     "The engine computer did not answer any trouble-code request ("
                     + ops.map(\.command).joined(separator: ", ")
-                    + "). It is connected, but it does not report codes over OBD; on older Toyotas use the "
-                    + "check-engine-light blink codes (bridge TE1 and E1 in the diagnostic box) instead.")
+                    + "). It is connected, but this engine computer does not answer these standard requests. "
+                    + "Dealer-level scan tools may use the manufacturer's own commands; until those are known, "
+                    + "read the check-engine-light blink codes (bridge TC and CG, or TE1 and E1) instead.")
             }
             if codes.isEmpty, let lastError { throw lastError }
             return codes

@@ -653,7 +653,7 @@
       "name": "Read trouble codes (blink codes)",
       "category": "Trouble codes",
       "availability": "guide",
-      "summary": "This engine computer does not report codes over OBD, so read them from the check-engine light.",
+      "summary": "This engine computer does not answer the standard trouble-code requests. Until the commands dealer-level scan tools use are known, read codes from the check-engine light.",
       "warnings": [
         "Only bridge the TE1 and E1 terminals. Bridging the wrong terminals can damage the engine computer."
       ],
