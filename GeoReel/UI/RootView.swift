@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import GeoReelCore
 
-/// Trip list. The recorder, timeline and reel screens (Steps 2–6) hang off this.
+/// Trip list. The recorder, the route timeline and (Steps 4–6) the reel screens hang off this.
 struct RootView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \TripSession.startDate, order: .reverse) private var trips: [TripSession]
@@ -14,7 +14,7 @@ struct RootView: View {
         NavigationStack {
             List {
                 ForEach(trips) { trip in
-                    TripRow(trip: trip)
+                    NavigationLink(value: trip) { TripRow(trip: trip) }
                 }
                 .onDelete { offsets in
                     for index in offsets { context.delete(trips[index]) }
@@ -27,6 +27,7 @@ struct RootView: View {
                 }
             }
             .navigationTitle("GeoReel")
+            .navigationDestination(for: TripSession.self) { trip in RouteTimelineView(trip: trip) }
             .sheet(isPresented: $showingRecorder) { TripRecorderView() }
             .fileImporter(isPresented: $showingImporter, allowedContentTypes: [.gpx]) { result in
                 switch result {

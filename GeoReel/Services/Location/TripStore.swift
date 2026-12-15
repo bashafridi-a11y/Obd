@@ -85,6 +85,42 @@ actor TripStore {
         try trip(tripID).pauseIntervals
     }
 
+    /// What `MediaMatcher` needs: the time-ordered route and the pauses.
+    func mediaMatchInput(of tripID: PersistentIdentifier) throws -> (route: [RouteSample], pauses: [DateInterval]) {
+        let trip = try trip(tripID)
+        return (trip.routeSamples, trip.pauseIntervals)
+    }
+
+    /// Makes the trip's media exactly `matched`: items already on the trip (same
+    /// `localIdentifier`) are updated in place, new ones inserted, the rest deleted.
+    func replaceMedia(_ matched: [MatchedMedia], of tripID: PersistentIdentifier) throws {
+        let trip = try trip(tripID)
+        var existing = Dictionary(trip.mediaItems.map { ($0.localIdentifier, $0) }, uniquingKeysWith: { first, _ in first })
+        for match in matched {
+            if let item = existing.removeValue(forKey: match.asset.id) {
+                item.assetTypeRaw = match.asset.kind.rawValue
+                item.timestamp = match.timestamp
+                item.orderIndex = match.orderIndex
+                item.duration = match.asset.duration
+                item.setCoordinate(match.coordinate, source: match.locationSource)
+                item.routePointIndex = match.routeIndex
+                item.routeDistance = match.routeDistance
+                item.isLivePhoto = match.asset.isLivePhoto
+            } else {
+                let item = TripMediaItem(match)
+                modelContext.insert(item)
+                item.trip = trip
+            }
+        }
+        for item in existing.values { modelContext.delete(item) }
+        try modelContext.save()
+    }
+
+    /// Media of a trip in trip order (tests).
+    func media(of tripID: PersistentIdentifier) throws -> [MediaAssetDescriptor] {
+        try trip(tripID).sortedMediaItems.map(\.assetDescriptor)
+    }
+
     /// Route samples of a trip, time-ordered (tests and debugging).
     func routeSamples(of tripID: PersistentIdentifier) throws -> [RouteSample] {
         try trip(tripID).routeSamples

@@ -103,7 +103,7 @@ final class TripSession {
 
 extension TripSession {
     /// Inserts a generated trip (route + media placeholders) for the Simulator, previews and tests.
-    /// Media without embedded GPS are positioned from the route, as `MediaMatcherService` will do.
+    /// Media are placed with `MediaMatcher`, as `MediaMatcherService` does for library assets.
     @discardableResult
     static func insertSimulated(_ simulated: SimulatedTrip, into context: ModelContext) -> TripSession {
         let trip = TripSession(title: simulated.name, startDate: simulated.startDate,
@@ -111,19 +111,8 @@ extension TripSession {
         context.insert(trip)
         trip.routePoints = simulated.samples.map(RoutePoint.init(sample:))
 
-        let timeline = RouteTimeline(samples: simulated.samples)
-        trip.mediaItems = simulated.media.sorted { $0.timestamp < $1.timestamp }.enumerated().map { index, capture in
-            let item = TripMediaItem(localIdentifier: capture.identifier, kind: capture.kind,
-                                     timestamp: capture.timestamp, orderIndex: index, duration: capture.duration)
-            if let coordinate = capture.embeddedCoordinate {
-                item.setCoordinate(coordinate, source: .embedded)
-            } else if let position = timeline.position(at: capture.timestamp) {
-                item.setCoordinate(position.coordinate, source: .interpolatedFromRoute)
-            }
-            item.routePointIndex = capture.embeddedCoordinate.flatMap(timeline.nearestSampleIndex(to:))
-                ?? timeline.nearestSampleIndex(to: capture.timestamp)
-            return item
-        }
+        let matches = MediaMatcher().match(simulated.media.map(MediaAssetDescriptor.init), route: simulated.samples)
+        trip.mediaItems = matches.matched.map(TripMediaItem.init)
         trip.apply(RouteStatistics(samples: simulated.samples))
         return trip
     }

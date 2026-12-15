@@ -49,6 +49,13 @@ final class PermissionsManager {
         photoStatus = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
     }
 
+    /// Re-reads statuses that have no change callback (photo access after the limited picker or
+    /// a trip to Settings).
+    func refresh() {
+        photoStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        microphoneGranted = AVAudioApplication.shared.recordPermission == .granted
+    }
+
     func requestMicrophone() async {
         microphoneGranted = await AVAudioApplication.requestRecordPermission()
     }

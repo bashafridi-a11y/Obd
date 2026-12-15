@@ -2,15 +2,6 @@ import Foundation
 import SwiftData
 import GeoReelCore
 
-/// Where a media item's coordinate came from.
-enum MediaLocationSource: String, Codable {
-    /// The asset's own GPS (`PHAsset.location` / EXIF).
-    case embedded
-    /// No GPS on the asset: position on the route at the capture time.
-    case interpolatedFromRoute
-    case unknown
-}
-
 /// A photo or video from the library, placed on the trip timeline.
 @Model
 final class TripMediaItem {
@@ -27,6 +18,9 @@ final class TripMediaItem {
     var duration: Double?
     /// Index into the trip's time-sorted route the item is pinned to.
     var routePointIndex: Int?
+    /// Meters along the route at the capture time.
+    var routeDistance: Double?
+    var isLivePhoto: Bool = false
     var trip: TripSession?
 
     init(localIdentifier: String, kind: MediaKind, timestamp: Date, orderIndex: Int, duration: Double? = nil) {
@@ -51,5 +45,21 @@ final class TripMediaItem {
         latitude = coordinate?.latitude
         longitude = coordinate?.longitude
         locationSourceRaw = (coordinate == nil ? MediaLocationSource.unknown : source).rawValue
+    }
+
+    /// An item for an asset the matcher placed on the route.
+    convenience init(_ matched: MatchedMedia) {
+        self.init(localIdentifier: matched.asset.id, kind: matched.asset.kind, timestamp: matched.timestamp,
+                  orderIndex: matched.orderIndex, duration: matched.asset.duration)
+        setCoordinate(matched.coordinate, source: matched.locationSource)
+        routePointIndex = matched.routeIndex
+        routeDistance = matched.routeDistance
+        isLivePhoto = matched.asset.isLivePhoto
+    }
+
+    var assetDescriptor: MediaAssetDescriptor {
+        MediaAssetDescriptor(id: localIdentifier, kind: assetType, creationDate: timestamp,
+                             location: locationSource == .embedded ? coordinate : nil,
+                             duration: duration, isLivePhoto: isLivePhoto)
     }
 }
