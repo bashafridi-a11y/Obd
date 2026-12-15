@@ -36,12 +36,53 @@ actor TripStore {
         try modelContext.save()
     }
 
-    func finish(_ tripID: PersistentIdentifier, endDate: Date, statistics: RouteStatistics) throws {
+    func finish(_ tripID: PersistentIdentifier, endDate: Date, statistics: RouteStatistics,
+                pauses: [DateInterval] = []) throws {
         let trip = try trip(tripID)
         trip.endDate = endDate
         trip.status = .finished
         trip.apply(statistics)
+        trip.pauseIntervals = pauses
         try modelContext.save()
+    }
+
+    func addWaypoint(_ waypoint: Waypoint, to tripID: PersistentIdentifier) throws {
+        let trip = try trip(tripID)
+        let model = TripWaypoint(waypoint)
+        modelContext.insert(model)
+        model.trip = trip
+        try modelContext.save()
+    }
+
+    /// Saves a GPX import as a finished trip.
+    func importTrip(_ imported: ImportedTrip, title: String) throws -> PersistentIdentifier {
+        let trip = TripSession(title: title, startDate: imported.startDate, endDate: imported.endDate, status: .finished)
+        trip.mode = imported.mode
+        trip.pauseIntervals = imported.pauses
+        trip.apply(imported.statistics)
+        modelContext.insert(trip)
+        for (index, sample) in imported.samples.enumerated() {
+            let point = RoutePoint(sample: sample)
+            modelContext.insert(point)
+            point.trip = trip
+            // Keep the context's pending changes bounded on long tracks.
+            if index % 5_000 == 4_999 { try modelContext.save() }
+        }
+        for waypoint in imported.waypoints {
+            let model = TripWaypoint(waypoint)
+            modelContext.insert(model)
+            model.trip = trip
+        }
+        try modelContext.save()
+        return trip.persistentModelID
+    }
+
+    func waypoints(of tripID: PersistentIdentifier) throws -> [Waypoint] {
+        try trip(tripID).sortedWaypoints.map(\.waypoint)
+    }
+
+    func pauses(of tripID: PersistentIdentifier) throws -> [DateInterval] {
+        try trip(tripID).pauseIntervals
     }
 
     /// Route samples of a trip, time-ordered (tests and debugging).

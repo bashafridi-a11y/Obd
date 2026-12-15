@@ -9,6 +9,8 @@ struct TripRecorderView: View {
     @State private var mode: TripMode = .driving
     @State private var title = ""
     @State private var startError: String?
+    @State private var showingWaypointPrompt = false
+    @State private var waypointName = ""
 
     var body: some View {
         NavigationStack {
@@ -22,7 +24,17 @@ struct TripRecorderView: View {
                     Section { Text(message).foregroundStyle(.red) }
                 }
             }
-            .navigationTitle(tracking.state == .idle ? "New trip" : "Recording")
+            .navigationTitle(tracking.state == .idle ? "New trip" : tracking.isPaused ? "Paused" : "Recording")
+            .alert("Mark this spot", isPresented: $showingWaypointPrompt) {
+                TextField("Name", text: $waypointName)
+                Button("Save") {
+                    let name = waypointName
+                    Task {
+                        do { try await tracking.markWaypoint(name: name) } catch { startError = error.localizedDescription }
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
             }
@@ -73,6 +85,19 @@ struct TripRecorderView: View {
                 LabeledContent("Climb", value: Measurement(value: stats.elevationGainMeters, unit: UnitLength.meters)
                     .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0)))))
                 LabeledContent("Fixes kept / dropped", value: "\(snapshot.acceptedFixCount) / \(snapshot.rejectedFixCount)")
+                LabeledContent("Waypoints", value: "\(tracking.waypointCount)")
+            }
+            Section {
+                if tracking.isPaused {
+                    Button("Resume", systemImage: "play.circle") { tracking.resume() }
+                } else {
+                    Button("Pause", systemImage: "pause.circle") { tracking.pause() }
+                }
+                Button("Mark this spot", systemImage: "mappin.and.ellipse") {
+                    waypointName = ""
+                    showingWaypointPrompt = true
+                }
+                .disabled(snapshot.coordinate == nil || tracking.state == .finishing)
             }
             Section {
                 Button("Stop and save", systemImage: "stop.circle", role: .destructive) {

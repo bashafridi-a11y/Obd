@@ -59,6 +59,23 @@ public struct KalmanFilter2D: Sendable {
         metersPerDegreeLongitude = metersPerDegreeLatitude * cos(GeoMath.radians(origin.latitude))
     }
 
+    /// How surprising `sample` is: the Mahalanobis distance between it and the predicted position,
+    /// combining prediction and measurement uncertainty (√χ² with 2 degrees of freedom; above 4
+    /// happens for well under 0.1 % of genuine fixes). nil before the first fix.
+    public func normalizedInnovation(for sample: RouteSample) -> Double? {
+        guard var e = east, var n = north, let last = lastTimestamp else { return nil }
+        let dt = sample.timestamp.timeIntervalSince(last)
+        if dt > 0 {
+            let q = accelerationNoise * accelerationNoise
+            e.predict(dt: dt, q: q)
+            n.predict(dt: dt, q: q)
+        }
+        let (x, y) = project(sample.coordinate)
+        let r = max(1, sample.horizontalAccuracy) * max(1, sample.horizontalAccuracy)
+        let dx = x - e.position, dy = y - n.position
+        return sqrt(dx * dx / (e.p00 + r) + dy * dy / (n.p00 + r))
+    }
+
     public mutating func update(with sample: RouteSample) -> Estimate {
         let (x, y) = project(sample.coordinate)
         let r = max(1, sample.horizontalAccuracy) * max(1, sample.horizontalAccuracy)

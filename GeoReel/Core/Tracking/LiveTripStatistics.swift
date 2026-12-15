@@ -76,8 +76,10 @@ public struct LiveTripStatistics: Sendable {
             distanceAnchor = estimate.coordinate
         }
 
-        let altitude = smoothedAltitude.map { $0 + altitudeSmoothing * (raw.altitude - $0) } ?? raw.altitude
+        let altitude = restart ? raw.altitude
+            : smoothedAltitude.map { $0 + altitudeSmoothing * (raw.altitude - $0) } ?? raw.altitude
         smoothedAltitude = altitude
+        if restart { elevationReference = altitude }
         minAltitude = min(minAltitude ?? altitude, altitude)
         maxAltitude = max(maxAltitude ?? altitude, altitude)
         if let reference = elevationReference {

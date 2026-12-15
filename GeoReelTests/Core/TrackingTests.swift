@@ -127,7 +127,9 @@ final class TripRecordingPipelineTests: XCTestCase {
         XCTAssertEqual(pipeline.snapshot.acceptedFixCount, saved.count)
         XCTAssertEqual(pipeline.snapshot.rejectedFixCount, trip.outlierIndices.count)
         XCTAssertGreaterThan(pipeline.snapshot.rejectedFixCounts[.inaccurate] ?? 0, 0)
-        XCTAssertGreaterThan(pipeline.snapshot.rejectedFixCounts[.implausibleJump] ?? 0, 0)
+        // Far-off fixes claiming good accuracy are caught by the innovation gate (or the jump test).
+        let counts = pipeline.snapshot.rejectedFixCounts
+        XCTAssertGreaterThan((counts[.offTrack] ?? 0) + (counts[.implausibleJump] ?? 0), 0)
     }
 
     func testBatchesRespectCountAndInterval() {

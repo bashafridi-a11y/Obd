@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 enum GeoReelSchema {
-    static var models: [any PersistentModel.Type] { [TripSession.self, RoutePoint.self, TripMediaItem.self] }
+    static var models: [any PersistentModel.Type] { [TripSession.self, RoutePoint.self, TripMediaItem.self, TripWaypoint.self] }
 
     static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
         if !inMemory {

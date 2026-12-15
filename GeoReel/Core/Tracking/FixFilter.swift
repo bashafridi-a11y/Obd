@@ -15,6 +15,9 @@ public struct FixFilter: Sendable {
         case implausibleJump
         /// Within the mode's minimum distance of the last accepted fix.
         case tooClose
+        /// Too far from where the smoothed track predicts (see `TripRecordingPipeline.innovationGate`);
+        /// catches outliers that report a good accuracy, or none (imported GPX).
+        case offTrack
     }
 
     public enum Decision: Equatable, Sendable {

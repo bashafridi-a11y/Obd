@@ -17,10 +17,11 @@ beat-synced 1080×1920 60 fps reel, and writes TikTok / YouTube Shorts / Instagr
 
 | Path | What | Builds on |
 |---|---|---|
-| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `ElevationProfile`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`; `Tracking/`: `TripMode`, `LocationProvider`/`ReplayLocationProvider`, `FixFilter`, `KalmanFilter2D`, `LiveTripStatistics`, `TripRecordingPipeline`. Foundation only. | Linux + Apple |
+| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `ElevationProfile`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`; `Tracking/`: `TripMode`, `LocationProvider`/`ReplayLocationProvider`, `FixFilter`, `KalmanFilter2D`, `LiveTripStatistics`, `TripRecordingPipeline` (pause/resume, innovation gate), `GPXTripImporter`. `GPX` reads/writes waypoints and track segments. Foundation only. | Linux + Apple |
 | `GeoReel/App/` | `GeoReelApp` (entry), `AppState`, `PermissionsManager`, `Info.plist` | iOS |
-| `GeoReel/Models/` | SwiftData `@Model`s: `TripSession`, `RoutePoint`, `TripMediaItem`; `GeoReelSchema` | iOS |
+| `GeoReel/Models/` | SwiftData `@Model`s: `TripSession`, `RoutePoint`, `TripMediaItem`, `TripWaypoint`; `GeoReelSchema` | iOS |
 | `GeoReel/Services/Location/` | `LiveLocationProvider` (`CLLocationUpdate.liveUpdates` + `CLBackgroundActivitySession`), `TripStore` (`@ModelActor` batch writer), `LocationTrackingService` (`@MainActor` façade publishing `TrackingSnapshot`s) | iOS |
+| `GeoReel/Services/Import/` | `GPXImportService` — security-scoped read, parse/filter off-main, save via `TripStore` | iOS |
 | `GeoReel/Services/Media/` | `MediaMatcherService` — `PHAsset` window query, GPS or route interpolation (Step 3) | iOS |
 | `GeoReel/Services/MapRenderer/` | `MapTimelapseRenderer` — one large snapshot (or 0.5 s keyframes) animated with Core Image → `AVAssetWriter` (Step 4) | iOS |
 | `GeoReel/Services/VideoEngine/` | `AutoVideoComposer` — beat tracking + cut plan in Core, custom `AVVideoCompositing` compositor, `AVAssetWriter` export (Step 5) | iOS |
@@ -118,7 +119,11 @@ Edit the file directly; never move these into XcodeGen `info:` (it would rewrite
    fixes; the Kalman estimate is for display/stats only. Distance accumulates between Kalman
    estimates while moving, in steps ≥ `TripMode.distanceStepMeters` (tuned: +1 % on the noisy
    fixture across seeds). Persist in batches (≤ 30 s / 50 fixes) through `TripStore`, never one
-   save per fix; create `TripStore` off the main actor (`TripStore.make`).
+   save per fix; create `TripStore` off the main actor (`TripStore.make`). After the cheap checks
+   the pipeline rejects fixes more than 4σ from the Kalman prediction (`offTrack`; re-anchors after
+   5 in a row) — this is what protects GPX imports, which carry no accuracy. Paused fixes are
+   ignored (not rejections); pauses are stored on the trip and the gap adds no distance, moving
+   time or climb. GPX imports replay through the same pipeline; `<trkseg>` gaps become pauses.
 6. **SwiftData**: to-many relationships are unordered — read routes via
    `TripSession.sortedRoutePoints` / `routeSamples` and media via `sortedMediaItems`. Cache
    aggregate stats on `TripSession` (`apply(_:)`) instead of recomputing in list views.

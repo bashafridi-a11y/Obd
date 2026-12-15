@@ -7,6 +7,8 @@ struct RootView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \TripSession.startDate, order: .reverse) private var trips: [TripSession]
     @State private var showingRecorder = false
+    @State private var showingImporter = false
+    @State private var importMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -26,7 +28,21 @@ struct RootView: View {
             }
             .navigationTitle("GeoReel")
             .sheet(isPresented: $showingRecorder) { TripRecorderView() }
+            .fileImporter(isPresented: $showingImporter, allowedContentTypes: [.gpx]) { result in
+                switch result {
+                case .success(let url): importGPX(url)
+                case .failure(let error): importMessage = error.localizedDescription
+                }
+            }
+            .alert("GPX import", isPresented: Binding(get: { importMessage != nil }, set: { if !$0 { importMessage = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(importMessage ?? "")
+            }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Import GPX", systemImage: "square.and.arrow.down") { showingImporter = true }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Record trip", systemImage: "record.circle") { showingRecorder = true }
                 }
@@ -37,6 +53,23 @@ struct RootView: View {
                     }
                 }
                 #endif
+            }
+        }
+    }
+}
+
+extension RootView {
+    private func importGPX(_ url: URL) {
+        let container = context.container
+        Task {
+            do {
+                let result = try await GPXImportService.importFile(at: url, container: container)
+                var message = "Imported “\(result.title)”: \(result.pointCount) points"
+                if result.waypointCount > 0 { message += ", \(result.waypointCount) waypoints" }
+                if result.rejectedFixCount > 0 { message += " (\(result.rejectedFixCount) noisy points dropped)" }
+                importMessage = message + "."
+            } catch {
+                importMessage = GPXImportService.message(for: error)
             }
         }
     }

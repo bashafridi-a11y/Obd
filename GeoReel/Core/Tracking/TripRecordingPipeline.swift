@@ -7,11 +7,12 @@ public struct TrackingSnapshot: Equatable, Sendable {
     public var coordinate: GeoCoordinate?
     public var currentSpeed: Double
     public var isMoving: Bool
+    public var isPaused: Bool
     public var acceptedFixCount: Int
     public var rejectedFixCounts: [FixFilter.Rejection: Int]
 
     public static let empty = TrackingSnapshot(statistics: .empty, coordinate: nil, currentSpeed: 0, isMoving: false,
-                                               acceptedFixCount: 0, rejectedFixCounts: [:])
+                                               isPaused: false, acceptedFixCount: 0, rejectedFixCounts: [:])
 
     public var rejectedFixCount: Int { rejectedFixCounts.values.reduce(0, +) }
 }
@@ -22,7 +23,8 @@ public struct TrackingSnapshot: Equatable, Sendable {
 /// Raw accepted fixes are what gets persisted; the Kalman estimate is only for display and stats.
 public struct TripRecordingPipeline: Sendable {
     public struct Output: Sendable {
-        public var decision: FixFilter.Decision
+        /// nil when the fix was ignored because recording is paused.
+        public var decision: FixFilter.Decision?
         /// Accepted fixes to save now, oldest first; nil when the batch isn't due.
         public var batch: [RouteSample]?
     }
@@ -30,6 +32,11 @@ public struct TripRecordingPipeline: Sendable {
     public let mode: TripMode
     public var maximumBatchCount = 50
     public var maximumBatchInterval: TimeInterval = 30
+    /// Normalized innovation above which a fix is `offTrack`.
+    public var innovationGate = 4.0
+    /// After this many consecutive off-track fixes the track itself must have changed (a missed
+    /// turn, a ferry): accept and restart smoothing.
+    public var reanchorAfterOffTrack = 5
 
     public private(set) var filter: FixFilter
     public private(set) var statistics = LiveTripStatistics()
@@ -38,6 +45,13 @@ public struct TripRecordingPipeline: Sendable {
     private var pending: [RouteSample] = []
     private var acceptedCount = 0
     private var rejections: [FixFilter.Rejection: Int] = [:]
+    public private(set) var isPaused = false
+    /// Completed pauses, in order. A pause still open when recording stops is dropped: the trip
+    /// simply ends at its last fix.
+    public private(set) var pauses: [DateInterval] = []
+    private var pauseStart: Date?
+    private var resumedSinceLastFix = false
+    private var consecutiveOffTrack = 0
 
     public init(mode: TripMode) {
         self.mode = mode
@@ -46,13 +60,30 @@ public struct TripRecordingPipeline: Sendable {
     }
 
     public mutating func process(_ fix: ReceivedFix) -> Output {
-        let decision = filter.evaluate(fix)
+        if isPaused { return Output(decision: nil, batch: nil) }
+        var forceRestart = false
+        let sample = fix.sample
+        if !resumedSinceLastFix, sample.horizontalAccuracy >= 0, sample.horizontalAccuracy <= filter.maximumAccuracy,
+           sample.timestamp > (filter.lastAccepted?.timestamp ?? .distantPast),
+           let surprise = kalman?.normalizedInnovation(for: sample), surprise > innovationGate {
+            consecutiveOffTrack += 1
+            if consecutiveOffTrack < reanchorAfterOffTrack {
+                rejections[.offTrack, default: 0] += 1
+                return Output(decision: .rejected(.offTrack), batch: nil)
+            }
+            forceRestart = true
+        }
+        consecutiveOffTrack = 0
+        var decision = filter.evaluate(fix)
+        if forceRestart, decision == .accepted { decision = .acceptedReanchored }
         switch decision {
         case .rejected(let reason):
             rejections[reason, default: 0] += 1
             return Output(decision: decision, batch: nil)
         case .accepted, .acceptedReanchored:
-            let restart = decision == .acceptedReanchored || kalman == nil
+            // After a re-anchor or a pause the gap counts as no distance, moving time or climb.
+            let restart = decision == .acceptedReanchored || kalman == nil || resumedSinceLastFix
+            resumedSinceLastFix = false
             if restart {
                 kalman = KalmanFilter2D(origin: fix.sample.coordinate, accelerationNoise: mode.accelerationNoise)
             }
@@ -75,6 +106,22 @@ public struct TripRecordingPipeline: Sendable {
         }
     }
 
+    /// Stops taking fixes. Returns the pending batch so it can be saved before the user walks away.
+    public mutating func pause(at date: Date) -> [RouteSample] {
+        guard !isPaused else { return [] }
+        isPaused = true
+        pauseStart = date
+        return flush()
+    }
+
+    public mutating func resume(at date: Date) {
+        guard isPaused, let start = pauseStart else { return }
+        isPaused = false
+        pauseStart = nil
+        pauses.append(DateInterval(start: start, end: max(start, date)))
+        resumedSinceLastFix = true
+    }
+
     /// Everything accepted but not yet handed out; call when recording stops.
     public mutating func flush() -> [RouteSample] {
         defer { pending.removeAll(keepingCapacity: true) }
@@ -83,7 +130,7 @@ public struct TripRecordingPipeline: Sendable {
 
     public var snapshot: TrackingSnapshot {
         TrackingSnapshot(statistics: statistics.statistics, coordinate: lastEstimate?.coordinate,
-                         currentSpeed: statistics.currentSpeed, isMoving: statistics.isMoving,
-                         acceptedFixCount: acceptedCount, rejectedFixCounts: rejections)
+                         currentSpeed: statistics.currentSpeed, isMoving: statistics.isMoving && !isPaused,
+                         isPaused: isPaused, acceptedFixCount: acceptedCount, rejectedFixCounts: rejections)
     }
 }

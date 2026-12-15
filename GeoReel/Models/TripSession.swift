@@ -30,11 +30,18 @@ final class TripSession {
     /// JSON-encoded `SocialCaptionBundle` (Step 6).
     var captionBundleData: Data?
 
+    /// JSON-encoded `[DateInterval]`: recording pauses (or GPX segment gaps). The route has no
+    /// fixes inside them; renderers must not draw a line across one.
+    var pauseIntervalsData: Data?
+
     @Relationship(deleteRule: .cascade, inverse: \RoutePoint.trip)
     var routePoints: [RoutePoint] = []
 
     @Relationship(deleteRule: .cascade, inverse: \TripMediaItem.trip)
     var mediaItems: [TripMediaItem] = []
+
+    @Relationship(deleteRule: .cascade, inverse: \TripWaypoint.trip)
+    var waypoints: [TripWaypoint] = []
 
     init(id: UUID = UUID(), title: String, startDate: Date, endDate: Date? = nil, status: TripStatus = .recording) {
         self.id = id
@@ -65,6 +72,15 @@ final class TripSession {
     var sortedMediaItems: [TripMediaItem] { mediaItems.sorted { $0.orderIndex < $1.orderIndex } }
 
     var routeSamples: [RouteSample] { sortedRoutePoints.map(\.sample) }
+
+    var sortedWaypoints: [TripWaypoint] {
+        waypoints.sorted { ($0.timestamp ?? .distantFuture, $0.name) < ($1.timestamp ?? .distantFuture, $1.name) }
+    }
+
+    var pauseIntervals: [DateInterval] {
+        get { pauseIntervalsData.flatMap { try? JSONDecoder().decode([DateInterval].self, from: $0) } ?? [] }
+        set { pauseIntervalsData = newValue.isEmpty ? nil : try? JSONEncoder().encode(newValue) }
+    }
 
     var captionBundle: SocialCaptionBundle? {
         get { captionBundleData.flatMap { try? JSONDecoder().decode(SocialCaptionBundle.self, from: $0) } }
