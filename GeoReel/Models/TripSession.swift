@@ -22,6 +22,8 @@ final class TripSession {
     var distanceMeters: Double
     var elevationGainMeters: Double
     var elevationLossMeters: Double
+    /// Defaulted so stores from before it existed migrate automatically.
+    var movingTimeSeconds: Double = 0
     var averageSpeedMetersPerSecond: Double
     var maxSpeedMetersPerSecond: Double
 
@@ -73,6 +75,7 @@ final class TripSession {
         distanceMeters = stats.distanceMeters
         elevationGainMeters = stats.elevationGainMeters
         elevationLossMeters = stats.elevationLossMeters
+        movingTimeSeconds = stats.movingTime
         averageSpeedMetersPerSecond = stats.averageSpeed
         maxSpeedMetersPerSecond = stats.maxSpeed
     }

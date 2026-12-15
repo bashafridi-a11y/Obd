@@ -7,7 +7,7 @@ import Foundation
 /// the path several percent longer, and jitter while parked adds phantom meters. Altitude is exponentially smoothed before the elevation hysteresis.
 public struct LiveTripStatistics: Sendable {
     /// Below this speed (m/s) the traveller counts as stationary.
-    public var movingSpeedThreshold = 0.5
+    public var movingSpeedThreshold = RouteStatistics.movingSpeedThreshold
     /// Kalman speed is noisier than Doppler speed; it needs a wider margin.
     public var movingSmoothedSpeedThreshold = 1.0
     public var minimumDistanceStep = 10.0
@@ -17,6 +17,7 @@ public struct LiveTripStatistics: Sendable {
     public private(set) var distanceMeters = 0.0
     public private(set) var elevationGainMeters = 0.0
     public private(set) var elevationLossMeters = 0.0
+    public private(set) var movingTime = 0.0
     public private(set) var maxSpeed = 0.0
     public private(set) var currentSpeed = 0.0
     public private(set) var isMoving = false
@@ -39,7 +40,7 @@ public struct LiveTripStatistics: Sendable {
 
     public var statistics: RouteStatistics {
         RouteStatistics(distanceMeters: distanceMeters, elevationGainMeters: elevationGainMeters,
-                        elevationLossMeters: elevationLossMeters, duration: duration,
+                        elevationLossMeters: elevationLossMeters, duration: duration, movingTime: movingTime,
                         averageSpeed: duration > 0 ? distanceMeters / duration : 0, maxSpeed: maxSpeed,
                         minAltitude: minAltitude, maxAltitude: maxAltitude)
     }
@@ -50,12 +51,20 @@ public struct LiveTripStatistics: Sendable {
     ///   - restart: true after a re-anchor; the gap is not counted as distance.
     public mutating func add(raw: RouteSample, estimate: KalmanFilter2D.Estimate, restart: Bool = false) {
         if firstTimestamp == nil { firstTimestamp = raw.timestamp }
+        let previousTimestamp = lastTimestamp
         lastTimestamp = raw.timestamp
 
         let reported = raw.speed >= 0 ? raw.speed : nil
         currentSpeed = reported ?? estimate.speed
         isMoving = reported.map { $0 >= movingSpeedThreshold } ?? (estimate.speed >= movingSmoothedSpeedThreshold)
-        if isMoving { maxSpeed = max(maxSpeed, currentSpeed) }
+        if isMoving {
+            maxSpeed = max(maxSpeed, currentSpeed)
+            // Gaps over a minute (re-anchors, signal loss) aren't credited as moving time.
+            if let previous = previousTimestamp, !restart {
+                let dt = raw.timestamp.timeIntervalSince(previous)
+                if dt > 0, dt <= 60 { movingTime += dt }
+            }
+        }
 
         if let anchor = distanceAnchor, isMoving, !restart {
             let step = GeoMath.distance(from: anchor, to: estimate.coordinate)

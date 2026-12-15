@@ -17,7 +17,7 @@ beat-synced 1080×1920 60 fps reel, and writes TikTok / YouTube Shorts / Instagr
 
 | Path | What | Builds on |
 |---|---|---|
-| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`; `Tracking/`: `TripMode`, `LocationProvider`/`ReplayLocationProvider`, `FixFilter`, `KalmanFilter2D`, `LiveTripStatistics`, `TripRecordingPipeline`. Foundation only. | Linux + Apple |
+| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `ElevationProfile`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`; `Tracking/`: `TripMode`, `LocationProvider`/`ReplayLocationProvider`, `FixFilter`, `KalmanFilter2D`, `LiveTripStatistics`, `TripRecordingPipeline`. Foundation only. | Linux + Apple |
 | `GeoReel/App/` | `GeoReelApp` (entry), `AppState`, `PermissionsManager`, `Info.plist` | iOS |
 | `GeoReel/Models/` | SwiftData `@Model`s: `TripSession`, `RoutePoint`, `TripMediaItem`; `GeoReelSchema` | iOS |
 | `GeoReel/Services/Location/` | `LiveLocationProvider` (`CLLocationUpdate.liveUpdates` + `CLBackgroundActivitySession`), `TripStore` (`@ModelActor` batch writer), `LocationTrackingService` (`@MainActor` façade publishing `TrackingSnapshot`s) | iOS |

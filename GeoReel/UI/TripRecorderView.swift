@@ -67,6 +67,7 @@ struct TripRecorderView: View {
                 LabeledContent("Distance", value: Measurement(value: stats.distanceMeters, unit: UnitLength.meters)
                     .formatted(.measurement(width: .abbreviated, usage: .road)))
                 LabeledContent("Time", value: Duration.seconds(stats.duration).formatted(.time(pattern: .hourMinuteSecond)))
+                LabeledContent("Moving time", value: Duration.seconds(stats.movingTime).formatted(.time(pattern: .hourMinuteSecond)))
                 LabeledContent("Speed", value: Measurement(value: snapshot.currentSpeed, unit: UnitSpeed.metersPerSecond)
                     .formatted(.measurement(width: .abbreviated, usage: .general, numberFormatStyle: .number.precision(.fractionLength(0)))))
                 LabeledContent("Climb", value: Measurement(value: stats.elevationGainMeters, unit: UnitLength.meters)

@@ -6,6 +6,8 @@ public struct RouteStatistics: Equatable, Sendable {
     public var elevationGainMeters: Double
     public var elevationLossMeters: Double
     public var duration: TimeInterval
+    /// Time spent moving (at or above `movingSpeedThreshold`); stops excluded.
+    public var movingTime: TimeInterval
     /// Distance over elapsed time, stops included, in m/s.
     public var averageSpeed: Double
     /// Highest reported speed, or the highest segment speed when no fix reports one, in m/s.
@@ -15,13 +17,20 @@ public struct RouteStatistics: Equatable, Sendable {
 
     public static let empty = RouteStatistics(samples: [])
 
+    /// m/s; slower than this counts as stopped.
+    public static let movingSpeedThreshold = 0.5
+
+    /// Distance over moving time, in m/s: the pace while actually travelling.
+    public var movingAverageSpeed: Double { movingTime > 0 ? distanceMeters / movingTime : 0 }
+
     public init(distanceMeters: Double, elevationGainMeters: Double, elevationLossMeters: Double,
-                duration: TimeInterval, averageSpeed: Double, maxSpeed: Double,
+                duration: TimeInterval, movingTime: TimeInterval, averageSpeed: Double, maxSpeed: Double,
                 minAltitude: Double?, maxAltitude: Double?) {
         self.distanceMeters = distanceMeters
         self.elevationGainMeters = elevationGainMeters
         self.elevationLossMeters = elevationLossMeters
         self.duration = duration
+        self.movingTime = movingTime
         self.averageSpeed = averageSpeed
         self.maxSpeed = maxSpeed
         self.minAltitude = minAltitude
@@ -51,6 +60,20 @@ public struct RouteStatistics: Equatable, Sendable {
         }
         elevationGainMeters = gain
         elevationLossMeters = loss
+
+        // A segment is moving when its speed (both fixes' Doppler speeds when available, otherwise
+        // distance over time) reaches the threshold.
+        var moving = 0.0
+        for i in samples.indices.dropFirst() {
+            let a = samples[i - 1], b = samples[i]
+            let dt = b.timestamp.timeIntervalSince(a.timestamp)
+            guard dt > 0 else { continue }
+            let speed = a.speed >= 0 && b.speed >= 0
+                ? (a.speed + b.speed) / 2
+                : GeoMath.distance(from: a.coordinate, to: b.coordinate) / dt
+            if speed >= Self.movingSpeedThreshold { moving += dt }
+        }
+        movingTime = moving
 
         let reported = samples.map(\.speed).filter { $0 >= 0 }
         if let maxReported = reported.max() {
