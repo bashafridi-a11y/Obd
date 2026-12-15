@@ -6,6 +6,7 @@ import GeoReelCore
 struct RootView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \TripSession.startDate, order: .reverse) private var trips: [TripSession]
+    @State private var showingRecorder = false
 
     var body: some View {
         NavigationStack {
@@ -24,9 +25,13 @@ struct RootView: View {
                 }
             }
             .navigationTitle("GeoReel")
+            .sheet(isPresented: $showingRecorder) { TripRecorderView() }
             .toolbar {
-                #if DEBUG
                 ToolbarItem(placement: .primaryAction) {
+                    Button("Record trip", systemImage: "record.circle") { showingRecorder = true }
+                }
+                #if DEBUG
+                ToolbarItem(placement: .secondaryAction) {
                     Button("Load simulated trip", systemImage: "wand.and.stars") {
                         TripSession.insertSimulated(SimulatedTripGenerator.trailRidgeRoad(), into: context)
                     }
@@ -64,5 +69,9 @@ private struct TripRow: View {
 #Preview {
     let container = try! GeoReelSchema.makeContainer(inMemory: true)
     TripSession.insertSimulated(SimulatedTripGenerator.trailRidgeRoad(), into: container.mainContext)
-    return RootView().modelContainer(container)
+    return RootView()
+        .modelContainer(container)
+        .environment(PermissionsManager())
+        .environment(LocationTrackingService(container: container,
+                                             provider: ReplayLocationProvider(samples: SimulatedTripGenerator.trailRidgeRoad().samples)))
 }

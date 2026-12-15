@@ -17,18 +17,18 @@ beat-synced 1080×1920 60 fps reel, and writes TikTok / YouTube Shorts / Instagr
 
 | Path | What | Builds on |
 |---|---|---|
-| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`. Foundation only. | Linux + Apple |
+| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`; `Tracking/`: `TripMode`, `LocationProvider`/`ReplayLocationProvider`, `FixFilter`, `KalmanFilter2D`, `LiveTripStatistics`, `TripRecordingPipeline`. Foundation only. | Linux + Apple |
 | `GeoReel/App/` | `GeoReelApp` (entry), `AppState`, `PermissionsManager`, `Info.plist` | iOS |
 | `GeoReel/Models/` | SwiftData `@Model`s: `TripSession`, `RoutePoint`, `TripMediaItem`; `GeoReelSchema` | iOS |
-| `GeoReel/Services/Location/` | `LocationTrackingService` — background GPS, accuracy filter, live stats (Step 2) | iOS |
+| `GeoReel/Services/Location/` | `LiveLocationProvider` (`CLLocationUpdate.liveUpdates` + `CLBackgroundActivitySession`), `TripStore` (`@ModelActor` batch writer), `LocationTrackingService` (`@MainActor` façade publishing `TrackingSnapshot`s) | iOS |
 | `GeoReel/Services/Media/` | `MediaMatcherService` — `PHAsset` window query, GPS or route interpolation (Step 3) | iOS |
 | `GeoReel/Services/MapRenderer/` | `MapTimelapseRenderer` — one large snapshot (or 0.5 s keyframes) animated with Core Image → `AVAssetWriter` (Step 4) | iOS |
 | `GeoReel/Services/VideoEngine/` | `AutoVideoComposer` — beat tracking + cut plan in Core, custom `AVVideoCompositing` compositor, `AVAssetWriter` export (Step 5) | iOS |
 | `GeoReel/Services/SocialAI/` | `SocialMetadataGenerator` — MapKit/`CLGeocoder` reverse geocoding, Foundation Models / cloud LLM / offline templates (Step 6) | iOS |
-| `GeoReel/UI/` | `RootView` now; `TripRecorderView`, `RouteTimelineView`, `ReelPreviewAndExportView` later | iOS |
+| `GeoReel/UI/` | `RootView`, `TripRecorderView`; `RouteTimelineView`, `ReelPreviewAndExportView` later | iOS |
 | `GeoReelTests/Core/` | Pure-logic tests (SwiftPM and Xcode) | Linux + Apple |
 | `GeoReelTests/AppTests/` | SwiftData / app tests, `@testable import GeoReel` (Xcode only; excluded in `Package.swift`) | iOS |
-| `GeoReelTests/Fixtures/` | `MockTripFixture` (Trail Ridge Road: 50 fixes, 6 media, 15-min stop recorded as arrival + departure fixes) + `TrailRidgeRoad.gpx` | — |
+| `GeoReelTests/Fixtures/` | `MockTripFixture` (Trail Ridge Road: 50 fixes, 6 media, 15-min stop recorded as arrival + departure fixes) + `TrailRidgeRoad.gpx`; `NoisyTripFixture` (seeded 1 Hz version with GPS noise and 5 % outliers) | — |
 | `georeel.yml` | XcodeGen spec → `GeoReel.xcodeproj` (generated, git-ignored) | — |
 
 Put any logic that does not need an Apple framework in `GeoReel/Core` so it is tested on Linux CI.
@@ -70,7 +70,9 @@ Bundle id: `com.bashafridi.georeel.app`.
 Simulated drive in the Simulator: boot it, run the app, then either
 * Xcode → Debug → Simulate Location → add `GeoReelTests/Fixtures/TrailRidgeRoad.gpx`, or
 * `xcrun simctl location booted start --speed=30 40.3772,-105.5217 40.4126,-105.7390 40.2522,-105.8233`
-In DEBUG builds the trip list's wand button inserts the whole simulated trip into SwiftData.
+In DEBUG builds the trip list's wand button inserts the whole simulated trip into SwiftData, and the
+scheme environment variable `GEOREEL_REPLAY=1` makes the recorder replay that drive (5 fixes/s)
+instead of using GPS.
 
 CI (`.github/workflows/ci.yml`): the `linux` job runs `swift test` (GeoReelCore included); the
 `georeel-ios` job runs `tools/georeel_test.sh test` on macOS and checks the built Info.plist.
@@ -108,11 +110,15 @@ Edit the file directly; never move these into XcodeGen `info:` (it would rewrite
    after export or save. Write with `AVAssetReader`/`AVAssetWriter` and explicit settings, not
    `AVAssetExportSession` presets. Keep Apple Maps attribution on map frames and text out of the
    platform UI safe zones (bottom 20 %, right 12 %).
-5. **Location**: `CLLocationUpdate.liveUpdates` kept alive by `CLBackgroundActivitySession`
-   (`BestForNavigation` when driving, `.best` + 5 m distance filter on foot/bike); drop fixes with
-   `horizontalAccuracy < 0 || > 25`, older than 10 s, or implying > 85 m/s. Store raw accepted
-   fixes; Kalman smoothing is for display/stats only. Persist in batches (≤ 30 s / 50 fixes)
-   through a `ModelActor`, never one save per fix.
+5. **Location**: `CLLocationUpdate.liveUpdates` (car `.automotiveNavigation`, bike
+   `.otherNavigation`, foot `.fitness`) kept alive by `CLBackgroundActivitySession`; on foot/bike
+   fixes within 5 m of the last are dropped. `FixFilter` drops fixes with
+   `horizontalAccuracy < 0 || > 25`, older than 10 s, out of order, or implying > 85 m/s (after
+   allowing both fixes' accuracy), and re-anchors after 5 consecutive jumps. Store raw accepted
+   fixes; the Kalman estimate is for display/stats only. Distance accumulates between Kalman
+   estimates while moving, in steps ≥ `TripMode.distanceStepMeters` (tuned: +1 % on the noisy
+   fixture across seeds). Persist in batches (≤ 30 s / 50 fixes) through `TripStore`, never one
+   save per fix; create `TripStore` off the main actor (`TripStore.make`).
 6. **SwiftData**: to-many relationships are unordered — read routes via
    `TripSession.sortedRoutePoints` / `routeSamples` and media via `sortedMediaItems`. Cache
    aggregate stats on `TripSession` (`apply(_:)`) instead of recomputing in list views.

@@ -15,6 +15,8 @@ final class TripSession {
     var startDate: Date
     var endDate: Date?
     var statusRaw: String
+    /// `TripMode` raw value; defaulted so stores from before it existed migrate automatically.
+    var modeRaw: String = TripMode.driving.rawValue
 
     // Cached RouteStatistics so trip lists never load every fix.
     var distanceMeters: Double
@@ -51,6 +53,11 @@ final class TripSession {
     }
 
     /// SwiftData does not keep to-many order: always read the route through this.
+    var mode: TripMode {
+        get { TripMode(rawValue: modeRaw) ?? .driving }
+        set { modeRaw = newValue.rawValue }
+    }
+
     var sortedRoutePoints: [RoutePoint] { routePoints.sorted { $0.timestamp < $1.timestamp } }
 
     var sortedMediaItems: [TripMediaItem] { mediaItems.sorted { $0.orderIndex < $1.orderIndex } }

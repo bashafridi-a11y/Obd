@@ -15,6 +15,19 @@ public struct RouteStatistics: Equatable, Sendable {
 
     public static let empty = RouteStatistics(samples: [])
 
+    public init(distanceMeters: Double, elevationGainMeters: Double, elevationLossMeters: Double,
+                duration: TimeInterval, averageSpeed: Double, maxSpeed: Double,
+                minAltitude: Double?, maxAltitude: Double?) {
+        self.distanceMeters = distanceMeters
+        self.elevationGainMeters = elevationGainMeters
+        self.elevationLossMeters = elevationLossMeters
+        self.duration = duration
+        self.averageSpeed = averageSpeed
+        self.maxSpeed = maxSpeed
+        self.minAltitude = minAltitude
+        self.maxAltitude = maxAltitude
+    }
+
     /// - Parameter elevationNoiseThreshold: GPS altitude jitters by several meters; a climb or
     ///   descent only counts once it exceeds this hysteresis band, so noise doesn't inflate gain.
     public init(samples unsorted: [RouteSample], elevationNoiseThreshold: Double = 3) {
