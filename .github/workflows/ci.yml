@@ -42,3 +42,28 @@ jobs:
           plist=$(find build -name Info.plist -path "*OBD.app/Info.plist" | head -1)
           plutil -p "$plist" | grep -E "NSBluetoothAlwaysUsageDescription|NSLocalNetworkUsageDescription|CarPlaySceneDelegate"
           test $(plutil -p "$plist" | grep -cE "NSBluetoothAlwaysUsageDescription|NSLocalNetworkUsageDescription|CarPlaySceneDelegate") -eq 3
+
+  georeel-ios:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and unit-test GeoReel on the iOS Simulator
+        run: |
+          brew install xcodegen
+          tools/georeel_test.sh test
+      - name: Info.plist untouched by xcodegen and carries the required keys
+        run: |
+          git diff --exit-code GeoReel/App/Info.plist
+          plist=$(find build/GeoReel -name Info.plist -path "*GeoReel.app/Info.plist" | head -1)
+          plutil -p "$plist"
+          for key in NSLocationWhenInUseUsageDescription NSLocationAlwaysAndWhenInUseUsageDescription \
+                     NSPhotoLibraryUsageDescription NSMicrophoneUsageDescription; do
+            plutil -extract "$key" raw "$plist" > /dev/null
+          done
+          test "$(plutil -extract UIBackgroundModes.0 raw "$plist")" = location
+      - name: Upload xcodebuild log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: georeel-xcodebuild-log
+          path: build/georeel-xcodebuild.log

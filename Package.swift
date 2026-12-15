@@ -8,6 +8,8 @@ let package = Package(
         .library(name: "OBDKit", targets: ["OBDKit"]),
         // SwiftUI screens + CarPlay scene. iOS only; compiles to an empty module elsewhere.
         .library(name: "OBDUI", targets: ["OBDUI"]),
+        // GeoReel: platform-neutral route math, GPX and caption types (see CLAUDE.md).
+        .library(name: "GeoReelCore", targets: ["GeoReelCore"]),
     ],
     targets: [
         .target(
@@ -29,6 +31,17 @@ let package = Package(
             dependencies: ["OBDKit"],
             path: "Tests/OBDKitTests",
             exclude: ["Fixtures"]
-        )
+        ),
+        .target(
+            name: "GeoReelCore",
+            path: "GeoReel/Core"
+        ),
+        // Runs on Linux and macOS. AppTests (SwiftData, needs the app) run only through xcodebuild.
+        .testTarget(
+            name: "GeoReelTests",
+            dependencies: ["GeoReelCore"],
+            path: "GeoReelTests",
+            exclude: ["AppTests", "Fixtures/TrailRidgeRoad.gpx"]
+        ),
     ]
 )
