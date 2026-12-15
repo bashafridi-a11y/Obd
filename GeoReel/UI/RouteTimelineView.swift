@@ -19,6 +19,7 @@ struct RouteTimelineView: View {
     @State private var selectedMediaID: String?
     @State private var isMatching = false
     @State private var matchMessage: String?
+    @State private var showingFlyover = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -35,6 +36,10 @@ struct RouteTimelineView: View {
         .navigationTitle(trip.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .secondaryAction) {
+                Button("Map flyover", systemImage: "film") { showingFlyover = true }
+                    .disabled(overlay == nil)
+            }
             ToolbarItem(placement: .primaryAction) {
                 if isMatching {
                     ProgressView()
@@ -53,6 +58,7 @@ struct RouteTimelineView: View {
         } message: {
             Text(matchMessage ?? "")
         }
+        .sheet(isPresented: $showingFlyover) { FlyoverPreviewView(trip: trip) }
         .task(id: trip.persistentModelID) { await loadOverlay() }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
             Task { await MediaThumbnailLoader.shared.purge() }

@@ -17,16 +17,16 @@ beat-synced 1080×1920 60 fps reel, and writes TikTok / YouTube Shorts / Instagr
 
 | Path | What | Builds on |
 |---|---|---|
-| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `ElevationProfile`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`; `Tracking/`: `TripMode`, `LocationProvider`/`ReplayLocationProvider`, `FixFilter`, `KalmanFilter2D`, `LiveTripStatistics`, `TripRecordingPipeline` (pause/resume, innovation gate), `GPXTripImporter`; `Media/`: `MediaMatcher` (`MediaLibrary` protocol, `MediaAssetDescriptor`, `InMemoryMediaLibrary`), `RouteDisplay` (pause segments, elevation-banded map lines). `GPX` reads/writes waypoints and track segments. Foundation only. | Linux + Apple |
+| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `ElevationProfile`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`; `Tracking/`: `TripMode`, `LocationProvider`/`ReplayLocationProvider`, `FixFilter`, `KalmanFilter2D`, `LiveTripStatistics`, `TripRecordingPipeline` (pause/resume, innovation gate), `GPXTripImporter`; `Media/`: `MediaMatcher` (`MediaLibrary` protocol, `MediaAssetDescriptor`, `InMemoryMediaLibrary`), `RouteDisplay` (pause segments, elevation-banded map lines); `MapTimelapse/`: `WebMercator`, `MapTimelapsePlan` (snapshot framing, camera path, constant-speed reveal, pin pop-in — the whole flyover as per-frame geometry). `GPX` reads/writes waypoints and track segments. Foundation only. | Linux + Apple |
 | `GeoReel/App/` | `GeoReelApp` (entry), `AppState`, `PermissionsManager`, `Info.plist` | iOS |
 | `GeoReel/Models/` | SwiftData `@Model`s: `TripSession`, `RoutePoint`, `TripMediaItem`, `TripWaypoint`; `GeoReelSchema` | iOS |
 | `GeoReel/Services/Location/` | `LiveLocationProvider` (`CLLocationUpdate.liveUpdates` + `CLBackgroundActivitySession`), `TripStore` (`@ModelActor` batch writer), `LocationTrackingService` (`@MainActor` façade publishing `TrackingSnapshot`s) | iOS |
 | `GeoReel/Services/Import/` | `GPXImportService` — security-scoped read, parse/filter off-main, save via `TripStore` | iOS |
 | `GeoReel/Services/Media/` | `PhotoKitMediaLibrary` (metadata-only `PHAsset` fetch), `MediaMatcherService` (match off-main, upsert via `TripStore.replaceMedia`), `MediaThumbnailLoader` (`PHCachingImageManager`, target-size only, iCloud progress, purge on memory warning) | iOS |
-| `GeoReel/Services/MapRenderer/` | `MapTimelapseRenderer` — one large snapshot (or 0.5 s keyframes) animated with Core Image → `AVAssetWriter` (Step 4) | iOS |
+| `GeoReel/Services/MapRenderer/` | `MapSnapshotProviding` (`MapKitSnapshotProvider` at 2×, `DiskCachedSnapshotProvider` JPEG cache in Caches), `MapTimelapseRenderer` actor: one snapshot cropped per frame with Core Image + Core Graphics overlays → `AVAssetWriter`, progress as `AsyncThrowingStream<MapTimelapseEvent>` | iOS |
 | `GeoReel/Services/VideoEngine/` | `AutoVideoComposer` — beat tracking + cut plan in Core, custom `AVVideoCompositing` compositor, `AVAssetWriter` export (Step 5) | iOS |
 | `GeoReel/Services/SocialAI/` | `SocialMetadataGenerator` — MapKit/`CLGeocoder` reverse geocoding, Foundation Models / cloud LLM / offline templates (Step 6) | iOS |
-| `GeoReel/UI/` | `RootView`, `TripRecorderView`, `RouteTimelineView` (elevation-coloured route, media pins, scrubbable elevation chart, media strip, limited-library picker), `AssetThumbnailView`; `ReelPreviewAndExportView` later | iOS |
+| `GeoReel/UI/` | `RootView`, `TripRecorderView`, `RouteTimelineView` (elevation-coloured route, media pins, scrubbable elevation chart, media strip, limited-library picker), `AssetThumbnailView`, `FlyoverPreviewView` (render + play the map flyover); `ReelPreviewAndExportView` later | iOS |
 | `GeoReelTests/Core/` | Pure-logic tests (SwiftPM and Xcode) | Linux + Apple |
 | `GeoReelTests/AppTests/` | SwiftData / app tests, `@testable import GeoReel` (Xcode only; excluded in `Package.swift`) | iOS |
 | `GeoReelTests/Fixtures/` | `MockTripFixture` (Trail Ridge Road: 50 fixes, 6 media, 15-min stop recorded as arrival + departure fixes) + `TrailRidgeRoad.gpx`; `NoisyTripFixture` (seeded 1 Hz version with GPS noise and 5 % outliers) | — |
@@ -128,6 +128,10 @@ Edit the file directly; never move these into XcodeGen `info:` (it would rewrite
    as `farFromRoute` beyond 5 km), else the route position at `creationDate` — never interpolated
    across a pause (pinned to the fix before it); screenshots excluded; order by (route index,
    creation date, identifier). Store `routePointIndex` + `routeDistance` on every item.
+   Map flyover (2D): one `MKMapSnapshotter` image of the padded route box at the output aspect,
+   4096 px tall (cached on disk), never one snapshot per frame. The follow camera crops exactly
+   1 snapshot px per output px (no upscaling). Apple's logo/legal corners of the snapshot are
+   copied onto every frame just above the bottom 20 % safe zone.
 6. **SwiftData**: to-many relationships are unordered — read routes via
    `TripSession.sortedRoutePoints` / `routeSamples` and media via `sortedMediaItems`. Cache
    aggregate stats on `TripSession` (`apply(_:)`) instead of recomputing in list views.
