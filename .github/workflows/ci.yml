@@ -44,7 +44,7 @@ jobs:
           test $(plutil -p "$plist" | grep -cE "NSBluetoothAlwaysUsageDescription|NSLocalNetworkUsageDescription|CarPlaySceneDelegate") -eq 3
 
   georeel-ios:
-    runs-on: macos-15-intel
+    runs-on: macos-15   # arm64 (Apple Silicon, like the dev Mac); the Intel pool kept timing out
     steps:
       - uses: actions/checkout@v4
       - name: Build and unit-test GeoReel on the iOS Simulator
