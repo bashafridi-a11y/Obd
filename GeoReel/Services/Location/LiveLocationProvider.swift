@@ -8,15 +8,15 @@ import GeoReelCore
 /// "Always" authorization, which `PermissionsManager` asks for, and `UIBackgroundModes: location`.
 struct LiveLocationProvider: LocationProvider {
     func fixes(for mode: TripMode) -> AsyncStream<ReceivedFix> {
-        let configuration: CLLocationUpdate.LiveConfiguration = switch mode {
-        case .driving: .automotiveNavigation
-        case .cycling: .otherNavigation
-        case .walking: .fitness
-        }
-        return AsyncStream { continuation in
+        AsyncStream { continuation in
             let task = Task {
-                // Created and released inside this task so the non-Sendable session never crosses
-                // an isolation boundary.
+                // The configuration and the session aren't Sendable: create both inside this task so
+                // neither crosses an isolation boundary (only `mode` and the continuation do).
+                let configuration: CLLocationUpdate.LiveConfiguration = switch mode {
+                case .driving: .automotiveNavigation
+                case .cycling: .otherNavigation
+                case .walking: .fitness
+                }
                 let session = CLBackgroundActivitySession()
                 defer { session.invalidate() }
                 do {
