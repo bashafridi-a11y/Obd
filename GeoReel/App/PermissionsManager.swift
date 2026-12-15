@@ -7,21 +7,30 @@ import Photos
 /// Background tracking needs "Always": iOS only offers it after "When In Use" was granted.
 @MainActor
 @Observable
-final class PermissionsManager: NSObject {
+final class PermissionsManager {
     private(set) var locationStatus: CLAuthorizationStatus
     private(set) var photoStatus: PHAuthorizationStatus
     private(set) var microphoneGranted: Bool
 
-    @ObservationIgnored private let locationManager: CLLocationManager
+    private let locationManager: CLLocationManager
+    /// CLLocationManager holds its delegate weakly.
+    private let authorizationObserver: AuthorizationObserver
 
-    override init() {
+    init() {
         let manager = CLLocationManager()
+        let (statuses, continuation) = AsyncStream.makeStream(of: CLAuthorizationStatus.self)
+        let observer = AuthorizationObserver(continuation: continuation)
+        manager.delegate = observer
+
         locationManager = manager
+        authorizationObserver = observer
         locationStatus = manager.authorizationStatus
         photoStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
         microphoneGranted = AVAudioApplication.shared.recordPermission == .granted
-        super.init()
-        manager.delegate = self
+
+        Task { [weak self] in
+            for await status in statuses { self?.locationStatus = status }
+        }
     }
 
     var canTrackInBackground: Bool { locationStatus == .authorizedAlways }
@@ -45,9 +54,19 @@ final class PermissionsManager: NSObject {
     }
 }
 
-extension PermissionsManager: CLLocationManagerDelegate {
-    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        let status = manager.authorizationStatus
-        Task { @MainActor in self.locationStatus = status }
+/// Forwards authorization changes (delivered on the thread that created the manager) as a stream,
+/// so the main-actor manager never needs a nonisolated delegate method.
+private final class AuthorizationObserver: NSObject, CLLocationManagerDelegate, Sendable {
+    let continuation: AsyncStream<CLAuthorizationStatus>.Continuation
+
+    init(continuation: AsyncStream<CLAuthorizationStatus>.Continuation) {
+        self.continuation = continuation
+        super.init()
+    }
+
+    deinit { continuation.finish() }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        continuation.yield(manager.authorizationStatus)
     }
 }

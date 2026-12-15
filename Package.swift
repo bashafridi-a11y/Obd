@@ -1,4 +1,4 @@
-// swift-tools-version:5.9
+// swift-tools-version:6.0
 import PackageDescription
 
 let package = Package(
@@ -34,14 +34,18 @@ let package = Package(
         ),
         .target(
             name: "GeoReelCore",
-            path: "GeoReel/Core"
+            path: "GeoReel/Core",
+            swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         // Runs on Linux and macOS. AppTests (SwiftData, needs the app) run only through xcodebuild.
         .testTarget(
             name: "GeoReelTests",
             dependencies: ["GeoReelCore"],
             path: "GeoReelTests",
-            exclude: ["AppTests", "Fixtures/TrailRidgeRoad.gpx"]
+            exclude: ["AppTests", "Fixtures/TrailRidgeRoad.gpx"],
+            swiftSettings: [.swiftLanguageMode(.v6)]
         ),
-    ]
+    ],
+    // OBDKit/OBDUI stay in Swift 5 mode; GeoReel targets opt into Swift 6 above.
+    swiftLanguageModes: [.v5]
 )

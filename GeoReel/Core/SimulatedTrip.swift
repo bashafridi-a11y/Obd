@@ -54,11 +54,14 @@ public enum SimulatedTripGenerator {
     public static let defaultStartDate = Date(timeIntervalSince1970: 1_751_468_400)
 
     /// - Parameters:
-    ///   - pointCount: fixes, evenly spaced by distance along the road.
-    ///   - stopDuration: dwell at the Alpine Visitor Center (a "notable stop").
+    ///   - pointCount: fixes in total. All but one are evenly spaced by distance along the road; the
+    ///     extra one is the departure fix of the stop.
+    ///   - stopDuration: dwell at the Alpine Visitor Center (a "notable stop"), recorded as an
+    ///     arrival fix and a departure fix a few meters apart, both with speed 0.
     public static func trailRidgeRoad(startDate: Date = defaultStartDate, pointCount: Int = 50,
                                       stopDuration: TimeInterval = 15 * 60) -> SimulatedTrip {
-        precondition(pointCount >= 2)
+        precondition(pointCount >= 3)
+        let movingCount = pointCount - 1
         let waypoints = trailRidgeRoad
         var cumulative = [0.0]
         for i in 1..<waypoints.count {
@@ -69,8 +72,8 @@ public enum SimulatedTripGenerator {
         // Resample evenly by distance.
         var points: [(coordinate: GeoCoordinate, altitude: Double)] = []
         var segment = 0
-        for i in 0..<pointCount {
-            let target = total * Double(i) / Double(pointCount - 1)
+        for i in 0..<movingCount {
+            let target = total * Double(i) / Double(movingCount - 1)
             while segment < waypoints.count - 2 && cumulative[segment + 1] < target { segment += 1 }
             let length = cumulative[segment + 1] - cumulative[segment]
             let t = length > 0 ? min(1, (target - cumulative[segment]) / length) : 0
@@ -79,20 +82,25 @@ public enum SimulatedTripGenerator {
                            a.altitude + (b.altitude - a.altitude) * t))
         }
 
-        // The fix nearest the visitor center becomes a stop: speed 0 there, then a dwell.
+        // The fix nearest the visitor center is the arrival; a departure fix ~4 m away follows.
         let stopIndex = points.indices.min {
             GeoMath.distance(from: points[$0].coordinate, to: alpineVisitorCenter) < GeoMath.distance(from: points[$1].coordinate, to: alpineVisitorCenter)
         }!
+        let arrival = points[stopIndex]
+        points.insert((GeoCoordinate(latitude: arrival.coordinate.latitude + 0.00003,
+                                     longitude: arrival.coordinate.longitude + 0.00003), arrival.altitude),
+                      at: stopIndex + 1)
 
-        // Mountain-road speeds oscillating between ~32 and ~61 km/h.
-        let speeds = points.indices.map { $0 == stopIndex ? 0 : 13 + 4 * sin(Double($0) * 0.37) }
+        // Mountain-road speeds oscillating between ~32 and ~61 km/h; 0 while stopped.
+        let speeds = points.indices.map { $0 == stopIndex || $0 == stopIndex + 1 ? 0 : 13 + 4 * sin(Double($0) * 0.37) }
         var samples: [RouteSample] = []
         var time = startDate
         for i in points.indices {
-            if i > 0 {
+            if i == stopIndex + 1 {
+                time += stopDuration
+            } else if i > 0 {
                 let distance = GeoMath.distance(from: points[i - 1].coordinate, to: points[i].coordinate)
                 time += distance / max(3, (speeds[i - 1] + speeds[i]) / 2)
-                if i - 1 == stopIndex { time += stopDuration }
             }
             // Whole seconds keep GPX round-trips exact.
             time = Date(timeIntervalSince1970: time.timeIntervalSince1970.rounded())

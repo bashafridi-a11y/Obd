@@ -7,7 +7,9 @@ This repository holds two independent projects:
 
 # GeoReel
 
-Native iOS 17+ app (Swift 5.9+, SwiftUI, SwiftData). Records a trip with background GPS, renders
+Native iOS 17+ app (Swift 6 language mode with complete strict concurrency, SwiftUI, SwiftData;
+the OBD targets stay in Swift 5 mode via `swiftLanguageModes` in `Package.swift`). Full build spec
+and per-step acceptance criteria: `docs/GEOREEL_PROMPT.md`. Records a trip with background GPS, renders
 a map flyover timelapse, places the trip's photos/videos on the route, cuts them into a
 beat-synced 1080×1920 60 fps reel, and writes TikTok / YouTube Shorts / Instagram Reels copy.
 
@@ -15,18 +17,18 @@ beat-synced 1080×1920 60 fps reel, and writes TikTok / YouTube Shorts / Instagr
 
 | Path | What | Builds on |
 |---|---|---|
-| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`. Foundation only. | Linux + Apple |
+| `GeoReel/Core/` | **GeoReelCore** SwiftPM target (`Package.swift`): `GeoCoordinate`, `RouteSample`, `GeoMath`, `RouteStatistics`, `RouteTimeline`, `PolylineSimplifier`, `StopDetector`/`TripStop`, `GPX`, `SocialCaptionBundle`, `SimulatedTripGenerator`. Foundation only. | Linux + Apple |
 | `GeoReel/App/` | `GeoReelApp` (entry), `AppState`, `PermissionsManager`, `Info.plist` | iOS |
 | `GeoReel/Models/` | SwiftData `@Model`s: `TripSession`, `RoutePoint`, `TripMediaItem`; `GeoReelSchema` | iOS |
 | `GeoReel/Services/Location/` | `LocationTrackingService` — background GPS, accuracy filter, live stats (Step 2) | iOS |
 | `GeoReel/Services/Media/` | `MediaMatcherService` — `PHAsset` window query, GPS or route interpolation (Step 3) | iOS |
-| `GeoReel/Services/MapRenderer/` | `MapTimelapseRenderer` — `MKMapSnapshotter` frames → `AVAssetWriter` (Step 4) | iOS |
-| `GeoReel/Services/VideoEngine/` | `AutoVideoComposer` — vDSP onset detection, `AVMutableComposition` (Step 5) | iOS |
-| `GeoReel/Services/SocialAI/` | `SocialMetadataGenerator` — `CLGeocoder`, LLM + offline templates (Step 6) | iOS |
+| `GeoReel/Services/MapRenderer/` | `MapTimelapseRenderer` — one large snapshot (or 0.5 s keyframes) animated with Core Image → `AVAssetWriter` (Step 4) | iOS |
+| `GeoReel/Services/VideoEngine/` | `AutoVideoComposer` — beat tracking + cut plan in Core, custom `AVVideoCompositing` compositor, `AVAssetWriter` export (Step 5) | iOS |
+| `GeoReel/Services/SocialAI/` | `SocialMetadataGenerator` — MapKit/`CLGeocoder` reverse geocoding, Foundation Models / cloud LLM / offline templates (Step 6) | iOS |
 | `GeoReel/UI/` | `RootView` now; `TripRecorderView`, `RouteTimelineView`, `ReelPreviewAndExportView` later | iOS |
 | `GeoReelTests/Core/` | Pure-logic tests (SwiftPM and Xcode) | Linux + Apple |
 | `GeoReelTests/AppTests/` | SwiftData / app tests, `@testable import GeoReel` (Xcode only; excluded in `Package.swift`) | iOS |
-| `GeoReelTests/Fixtures/` | `MockTripFixture` (Trail Ridge Road: 50 fixes, 6 media, 15-min stop) + `TrailRidgeRoad.gpx` | — |
+| `GeoReelTests/Fixtures/` | `MockTripFixture` (Trail Ridge Road: 50 fixes, 6 media, 15-min stop recorded as arrival + departure fixes) + `TrailRidgeRoad.gpx` | — |
 | `georeel.yml` | XcodeGen spec → `GeoReel.xcodeproj` (generated, git-ignored) | — |
 
 Put any logic that does not need an Apple framework in `GeoReel/Core` so it is tested on Linux CI.
@@ -101,16 +103,23 @@ Edit the file directly; never move these into XcodeGen `info:` (it would rewrite
    writer adaptor, `autoreleasepool` per frame, and back-pressure on
    `isReadyForMoreMediaData`. Watch `UIApplication.didReceiveMemoryWarningNotification` and drop
    thumbnail caches. Keep at most a few seconds of decoded frames alive.
-4. **Output format**: 1080×1920, 60 fps (map timelapse may render at 30 and be retimed),
-   H.264/HEVC in `.mp4`, written to `FileManager.default.temporaryDirectory`, cleaned up after
-   export or save.
-5. **Location**: `kCLLocationAccuracyBestForNavigation`, `allowsBackgroundLocationUpdates = true`,
-   `pausesLocationUpdatesAutomatically = false`; drop fixes with `horizontalAccuracy < 0 || > 25`.
-   Persist fixes in batches, not one save per fix.
+4. **Output format**: 1080×1920, 60 fps CFR, H.264 High ~16 Mbps, SDR Rec.709 (HDR sources
+   tone-mapped), AAC 48 kHz stereo, `.mp4` in `FileManager.default.temporaryDirectory`, cleaned up
+   after export or save. Write with `AVAssetReader`/`AVAssetWriter` and explicit settings, not
+   `AVAssetExportSession` presets. Keep Apple Maps attribution on map frames and text out of the
+   platform UI safe zones (bottom 20 %, right 12 %).
+5. **Location**: `CLLocationUpdate.liveUpdates` kept alive by `CLBackgroundActivitySession`
+   (`BestForNavigation` when driving, `.best` + 5 m distance filter on foot/bike); drop fixes with
+   `horizontalAccuracy < 0 || > 25`, older than 10 s, or implying > 85 m/s. Store raw accepted
+   fixes; Kalman smoothing is for display/stats only. Persist in batches (≤ 30 s / 50 fixes)
+   through a `ModelActor`, never one save per fix.
 6. **SwiftData**: to-many relationships are unordered — read routes via
    `TripSession.sortedRoutePoints` / `routeSamples` and media via `sortedMediaItems`. Cache
    aggregate stats on `TripSession` (`apply(_:)`) instead of recomputing in list views.
 7. **Secrets**: LLM API tokens live in the Keychain only — never in `UserDefaults`, plists, logs or
    the repository. The offline template generator must always work without a network.
-8. **Tests**: every Core change gets a Linux-runnable test; use `MockTripFixture` /
+8. **Concurrency**: no `@unchecked Sendable` / `nonisolated(unsafe)` without a comment saying why it
+   is safe. Bridge delegate callbacks into `@MainActor` types with `AsyncStream` (see
+   `PermissionsManager`) rather than nonisolated delegate methods.
+9. **Tests**: every Core change gets a Linux-runnable test; use `MockTripFixture` /
    `SimulatedTripGenerator` rather than ad-hoc coordinates. Keep generators deterministic.

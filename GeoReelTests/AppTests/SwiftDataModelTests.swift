@@ -6,14 +6,15 @@ import GeoReelCore
 /// Runs through xcodebuild only (needs SwiftData and the app module).
 @MainActor
 final class SwiftDataModelTests: XCTestCase {
-    private var container: ModelContainer!
-    private var context: ModelContext { container.mainContext }
-
-    override func setUpWithError() throws {
-        container = try GeoReelSchema.makeContainer(inMemory: true)
+    /// Each test owns its store. Tests keep the container alive while using its main context.
+    private func makeStore() throws -> (ModelContainer, ModelContext) {
+        let container = try GeoReelSchema.makeContainer(inMemory: true)
+        return (container, container.mainContext)
     }
 
     func testInsertSimulatedTripPersistsRouteMediaAndStats() throws {
+        let (container, context) = try makeStore()
+        defer { withExtendedLifetime(container) {} }
         let trip = TripSession.insertSimulated(MockTripFixture.trip, into: context)
         try context.save()
 
@@ -27,6 +28,8 @@ final class SwiftDataModelTests: XCTestCase {
     }
 
     func testMediaOrderedAndLocated() throws {
+        let (container, context) = try makeStore()
+        defer { withExtendedLifetime(container) {} }
         let trip = TripSession.insertSimulated(MockTripFixture.trip, into: context)
         let media = trip.sortedMediaItems
         XCTAssertEqual(media.map(\.orderIndex), Array(0..<6))
@@ -38,6 +41,8 @@ final class SwiftDataModelTests: XCTestCase {
     }
 
     func testDeletingTripCascades() throws {
+        let (container, context) = try makeStore()
+        defer { withExtendedLifetime(container) {} }
         let trip = TripSession.insertSimulated(MockTripFixture.trip, into: context)
         try context.save()
         context.delete(trip)
@@ -47,6 +52,8 @@ final class SwiftDataModelTests: XCTestCase {
     }
 
     func testCaptionBundleRoundTripsThroughData() throws {
+        let (container, context) = try makeStore()
+        defer { withExtendedLifetime(container) {} }
         let trip = TripSession(title: "T", startDate: .now)
         context.insert(trip)
         let bundle = SocialCaptionBundle(generatedAt: Date(timeIntervalSince1970: 0), source: .offlineTemplate,
