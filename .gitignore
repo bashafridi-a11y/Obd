@@ -6,5 +6,4 @@ xcuserdata/
 __pycache__/
 *.pyc
 OBD.xcodeproj/
-GeoReel.xcodeproj/
 build/
